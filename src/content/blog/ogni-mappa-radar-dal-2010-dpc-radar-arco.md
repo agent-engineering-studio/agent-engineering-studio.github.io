@@ -1,0 +1,127 @@
+---
+title: "Ogni mappa del radar dal 2010: l'archivio che mancava a dpc-radar"
+description: "Aggiornamento della prima puntata della rubrica Open Data. L'ARCO Data Hub conserva le mappe radar della Protezione Civile dal 2010 a dieci minuti fa: che cosa contiene, dove può ingannare e come lo legge dpc-radar 0.6."
+pubDate: 2026-11-28
+author: "Giuseppe Zileni"
+tags: ["open-data", "dpc-radar", "protezione-civile", "meteo", "python"]
+series: "opendata"
+project:
+  name: "dpc-radar"
+  repo: "https://github.com/agent-engineering-studio/dpc-radar"
+  docs: "https://agentengineering.it/dpc-radar/"
+draft: true
+---
+
+Nella prima puntata scrivevo che il Dipartimento della Protezione Civile conserva le mappe del radar per circa cinque mesi, e che quello che non salvi in tempo sparisce. Dieci giorni dopo, un lettore mi ha scritto in un commento che le mappe non spariscono affatto: qualcuno le conserva tutte, dal 2010.
+
+Aveva ragione. Il 28 novembre 2026 ho chiesto a quell'archivio la mappa della pioggia delle 3 del mattino del 10 ottobre, la notte di Melito di Porto Salvo, e l'ho confrontata con quella che avevo salvato io dalle API del Dipartimento. Sono uguali, quadretto per quadretto.
+
+Questa puntata racconta che cosa c'è in quell'archivio e come si legge con la versione 0.6 di dpc-radar.
+
+## Il dato in breve
+
+L'archivio si chiama **ARCO Data Hub**. Lo gestisce la Fondazione Bruno Kessler di Trento, sui dati del Dipartimento della Protezione Civile, dentro il progetto europeo IT4LIA AI Factory.
+
+Contiene le mappe nazionali del radar, e cresce ogni cinque minuti. Il 28 novembre l'ultima mappa disponibile aveva tra dieci e dodici minuti.
+
+Le mappe dell'intensità di pioggia partono dal **1° gennaio 2010**. Le altre partono più tardi: la pioggia dell'ultima ora da luglio 2018, quasi tutti gli altri prodotti dal 2018, alcuni dal 2022.
+
+La licenza è la stessa dei dati del Dipartimento, CC BY-SA 4.0. Chi li usa cita «FBK in cooperation with Dipartimento Protezione Civile Nazionale».
+
+Una differenza conta più delle altre. Le API del Dipartimento sono aperte a chiunque, senza registrarsi. **Questo archivio chiede un account gratuito**, e l'iscrizione a ogni raccolta di dati che si vuole leggere. Chiede anche un uso corretto: prima di scaricare molto, bisogna avvisare.
+
+## Che cosa misura davvero
+
+Dentro ci sono due tipi di mappe.
+
+Le prime sono quelle che la libreria leggeva già: l'intensità della pioggia in questo momento e la pioggia dell'ultima ora. Qui l'archivio aggiunge il tempo, non il contenuto.
+
+Le seconde sono nuove. Non misurano la pioggia a terra, ma il temporale visto in altezza.
+
+La **riflettività** è la forza dell'eco che torna al radar. Si misura in dBZ: più è alta, più acqua c'è lassù. L'archivio la dà in due modi: il valore più alto di tutta la colonna d'aria sopra un punto, e il valore a una quota fissa, da 2.000 a 8.000 metri.
+
+L'**altezza dell'eco** dice fino a dove arriva il temporale. Alle 13:40 del 28 novembre il punto più alto d'Italia era a 6.740 metri.
+
+L'**acqua nella colonna** dice quanta acqua liquida c'è sopra un punto, in millimetri, se cadesse tutta insieme.
+
+C'è infine una mappa che esce dall'Italia: la riflettività di tutta l'Europa, a quadretti di due chilometri, da luglio 2024. Serve a vedere la pioggia che sta arrivando da fuori, dove il mosaico italiano finisce.
+
+## Dove può ingannare
+
+Leggere questo archivio ha insegnato cinque cose.
+
+**«Nessuna eco» non è «nessun dato».** La prima puntata diceva che un vuoto non è uno zero. Qui i vuoti sono due. Uno vuol dire che il radar non guardava quel punto. L'altro vuol dire che guardava, e non c'era niente. Nella mappa delle 13:50 del 28 novembre il 49,8% dei quadretti era fuori dalla vista del radar, il 48,9% era visto e vuoto, e solo l'1,3% aveva un'eco. La libreria tiene distinti i tre casi.
+
+**Nei dati più vecchi quella distinzione si perde.** Prima del 30 aprile 2026 «nessuna eco» era scritto come zero dBZ. Ma zero dBZ è anche un'eco debole, vera. In quelle mappe i due casi non si possono separare, e la libreria li lascia come sono.
+
+**Il tempo non ha un passo fisso.** Nel 2010 l'intensità di pioggia ha una mappa ogni quindici minuti, oggi una ogni cinque. La pioggia dell'ultima ora ha una mappa all'ora fino a luglio 2020. Chi calcola la posizione di una mappa contando i passi, sbaglia mappa. Bisogna chiedere all'archivio quali esistono.
+
+**La pioggia dell'ultima ora non è il «Merging».** Speravo che questo archivio contenesse lo storico della pioggia corretta con i pluviometri. Non è così. Su dieci episodi tra giugno e novembre 2026, la somma di tre ore di questo prodotto è andata dal 43% al 118% del «Merging» delle stesse tre ore. Lo storico del «Merging» non esiste nemmeno qui: l'unico modo di averlo resta salvarlo ogni notte.
+
+**Due descrizioni dello stesso dato non coincidono.** L'archivio chiama la pioggia dell'ultima ora «corretta con i pluviometri». Le mappe sono identiche a quelle che il Dipartimento serve con il nome SRT1, che la libreria descrive come «solo radar». Una delle due descrizioni è imprecisa, e non so ancora quale. Il README lo dice.
+
+## Che cosa ci costruisci
+
+Dalla versione 0.6 la libreria legge l'archivio una mappa per volta.
+
+```bash
+pip install "dpc-radar[arco]"
+```
+
+Il nome utente e la chiave dell'account stanno in due variabili d'ambiente, `ARCODATAHUB_USERNAME` e `ARCODATAHUB_ACCESS_KEY`.
+
+```python
+import asyncio
+from datetime import UTC, datetime
+
+from dpc_radar.arco import ArcoClient
+
+async def main() -> None:
+    async with ArcoClient() as arco:
+        # la pioggia di un'ora del 2019, su tutta l'Italia
+        pioggia = await arco.frame("SRT1", datetime(2019, 10, 21, 18, tzinfo=UTC))
+        # l'ultima mappa della riflettività: ha pochi minuti
+        ultima = await arco.last("VMI")
+        eco = await arco.frame("VMI", ultima)
+    print(pioggia.sample([(8.93, 44.41)]))   # millimetri a Genova, oppure None
+
+asyncio.run(main())
+```
+
+Quello che torna è lo stesso oggetto delle altre mappe della libreria. Tutto ciò che già funzionava sulla pioggia di oggi, quindi, funziona su quella di sette anni fa.
+
+Una mappa d'Italia si legge in circa mezzo secondo, e la libreria scarica solo quella: non serve copiare l'archivio. Per non pesare su chi lo offre, una richiesta si ferma a 288 mappe, cioè un giorno, salvo dirle esplicitamente di andare oltre.
+
+Con questo si possono fare tre cose che prima non si potevano.
+
+**Guardare un evento del passato.** L'alluvione di un certo giorno del 2019, la grandinata di un'estate: la mappa c'è, e si legge in una riga.
+
+**Sapere quanto è rara una pioggia con lo stesso strumento che la misura.** Oggi la libreria confronta la pioggia di adesso con otto anni di intensità. Con la pioggia dell'ultima ora dal 2018, il confronto si potrà fare tra grandezze uguali.
+
+**Descrivere un temporale, non solo la sua pioggia.** Quanto è alto, quanta acqua porta. Sono i dati con cui si riconosce un temporale violento prima che scarichi.
+
+## I limiti, detti chiaramente
+
+**Non è una fonte del Dipartimento.** La gestisce una fondazione di ricerca. Non c'è una garanzia di servizio, e le pagine non dicono che sia una distribuzione ufficiale.
+
+**Serve un account.** È l'unica parte di dpc-radar che non funziona senza registrarsi. Per questo è un'aggiunta facoltativa: nient'altro nella libreria ne dipende.
+
+**Non contiene il «Merging».** Per i totali di pioggia del passato, il dato migliore resta quello che hai salvato tu.
+
+**Le mappe d'Europa non sono pioggia.** Sono riflettività, su un'altra griglia. Non si confrontano con le mappe italiane così come sono.
+
+**Non è un sistema di allerta.** Vale quello che valeva nella prima puntata: l'allerta ufficiale è il bollettino di criticità.
+
+## Perché ne vale la pena
+
+Sedici anni di mappe sono la memoria della pioggia di un Paese. Chi studia le frane può chiedere quanto è piovuto prima di ogni frana datata. Chi allena un modello di previsione ha su che cosa allenarlo. Chi amministra un Comune può confrontare il temporale di ieri con quelli degli ultimi anni.
+
+Questa puntata esiste perché un lettore ha corretto la precedente. È il modo in cui i dati aperti dovrebbero funzionare: qualcuno pubblica, qualcun altro sa una cosa in più, e il lavoro di tutti migliora.
+
+---
+
+**Per approfondire:** la [pagina di riferimento del modulo](https://agentengineering.it/dpc-radar/api/arco/), il [codice su GitHub](https://github.com/agent-engineering-studio/dpc-radar), l'[ARCO Data Hub](https://arcodatahub.com/) e la [prima puntata](/blog/pioggia-radar-protezione-civile-dpc-radar).
+
+**Partecipa:** hai trovato una trappola nell'archivio, o sai quale delle due descrizioni di SRT1 è quella giusta? Raccontalo nelle [discussioni su GitHub](https://github.com/orgs/agent-engineering-studio/discussions).
+
+*Dati radar © Dipartimento della Protezione Civile; archivio a cura della Fondazione Bruno Kessler in collaborazione con il Dipartimento, CC BY-SA 4.0. Questo articolo e la libreria non sono affiliati né al Dipartimento né alla Fondazione.*
