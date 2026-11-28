@@ -89,9 +89,9 @@ On top of this there are three uses.
 
 **A page for a public body.** The project includes a **fire danger diary**, in Italian, with the design kit of the Italian public administration. The body pastes the weather of one place, one row per day. The page shows the chain, the class of each day and, for a chosen day, what moved it. It marks the days when the chain is still spinning up. It downloads no weather, shows no fires and no perimeters, and makes no forecast.
 
-![The diary page: for 7 May 1985 the bars of memory, wind, humidity, temperature and rain](https://raw.githubusercontent.com/agent-engineering-studio/fwi-chain/main/docs/images/diario-che-cosa-ha-mosso.png)
+![The diary page: for 15 July 2025 the bars of memory, wind, humidity, temperature and rain](https://raw.githubusercontent.com/agent-engineering-studio/fwi-chain/main/docs/images/diario-che-cosa-ha-mosso.png)
 
-*The diary open on the sample that comes with it: Canada, 1985. It is not data of an Italian territory.*
+*The diary open on the sample that comes with it: Gioia del Colle, 15 July 2025, the index from 46.3 to 66.6, almost all of it from the wind. Weather rebuilt by the ERA5 reanalysis, distributed by Open-Meteo (CC BY 4.0): a model, not a station.*
 
 **An AI assistant that does not invent the numbers.** The library also gives its answers as data, and includes an MCP server, a standard way to give tools to an assistant such as Claude. There is one rule: the numbers come from the calculation; the model may explain them, never invent them. A check of the text finds numbers that are invented, rounded wrong or in the wrong unit, such as "27%" where the wind was 27 kilometres an hour. It is tested on eight answers written on purpose: the four correct ones pass, and in the four wrong ones it finds the errors put there.
 
@@ -101,7 +101,7 @@ On top of this there are three uses.
 
 **It does not see the fuel, the slope, the ignition.** A meadow and a pine wood with the same weather have the same index.
 
-**It does not give the same digits as the reference implementation, and until yesterday we said it did.** The documentation claimed the library was verified against cffdrs, the reference package in R, to nine decimal places. That was not accurate: those values were our own. Measured on the 48 test days, the difference reaches 0.25 FWI points. The cause is known: two constants printed differently in the program of 1985 and in the report of 1987. With those two constants changed, the digits agree. The danger class is the same on all 48 days. The documentation has been corrected, and the comparison now runs on every change.
+**It does not give the same digits as the reference implementation, and until yesterday we said it did.** The documentation claimed the library was verified against cffdrs, the reference package in R, to nine decimal places. That was not accurate: those values were our own. Measured on the 48 test days, the difference reaches 0.25 FWI points. The cause is known: two constants printed differently in the program of 1985 and in the report of 1987. With those two constants changed, the digits agree: since version 1.4.0 that is an option, for whoever wants cffdrs's digits. The default stays the report. The danger class is the same on all 48 days. The documentation has been corrected, and the comparison now runs on every change.
 
 ![Two FWI curves on top of each other for 48 days and, below, their difference, never above 0.25 points](https://raw.githubusercontent.com/agent-engineering-studio/fwi-chain/main/docs/images/blog/against-cffdrs-en.png)
 

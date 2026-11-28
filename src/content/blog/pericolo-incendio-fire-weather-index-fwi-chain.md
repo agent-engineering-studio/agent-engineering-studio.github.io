@@ -88,9 +88,9 @@ Sopra questo ci sono tre usi.
 
 **Una pagina per l'ente.** Il progetto include un **diario del pericolo d'incendio**, in italiano, con il kit grafico della Pubblica Amministrazione. L'ente incolla il meteo di una località, una riga per giorno. La pagina mostra la catena, la classe di ogni giorno e, scelto un giorno, che cosa lo ha mosso. Segna i giorni in cui la catena è ancora in avviamento. Non scarica meteo, non mostra incendi né perimetri, non fa previsioni.
 
-![La pagina del diario: per il 7 maggio 1985 le barre della memoria, del vento, dell'umidità, della temperatura e della pioggia](https://raw.githubusercontent.com/agent-engineering-studio/fwi-chain/main/docs/images/diario-che-cosa-ha-mosso.png)
+![La pagina del diario: per il 15 luglio 2025 le barre della memoria, del vento, dell'umidità, della temperatura e della pioggia](https://raw.githubusercontent.com/agent-engineering-studio/fwi-chain/main/docs/images/diario-che-cosa-ha-mosso.png)
 
-*Il diario aperto sull'esempio incluso: Canada, 1985. Non sono dati di un territorio italiano.*
+*Il diario aperto sull'esempio incluso: Gioia del Colle, 15 luglio 2025, l'indice da 46,3 a 66,6, quasi tutto per il vento. Meteo ricostruito dalla rianalisi ERA5, distribuito da Open-Meteo (CC BY 4.0): un modello, non una stazione.*
 
 **Un assistente AI che non inventa i numeri.** La libreria dà le sue risposte anche come dati, e include un server MCP, un modo standard per dare strumenti a un assistente come Claude. La regola è una: i numeri vengono dal calcolo; il modello può spiegarli, mai inventarli. Un controllo del testo trova i numeri inventati, arrotondati male o con l'unità sbagliata, come «27%» dove il vento era a 27 chilometri l'ora. È provato su otto risposte scritte apposta: le quattro corrette passano, nelle quattro sbagliate trova gli errori messi.
 
@@ -100,7 +100,7 @@ Sopra questo ci sono tre usi.
 
 **Non vede il combustibile, la pendenza, l'innesco.** Un prato e una pineta con lo stesso meteo hanno lo stesso indice.
 
-**Non dà le stesse cifre dell'implementazione di riferimento, e fino a ieri dicevamo di sì.** La documentazione sosteneva che la libreria fosse verificata su cffdrs, il pacchetto di riferimento in R, fino a nove cifre decimali. Non era esatto: quei valori erano i nostri. Misurata sui 48 giorni di prova, la differenza arriva a 0,25 punti di FWI. La causa è nota: due costanti stampate in modo diverso nel programma del 1985 e nel rapporto del 1987. Con quelle due costanti cambiate, le cifre coincidono. La classe di pericolo è la stessa in tutti i 48 giorni. La documentazione è stata corretta, e il confronto ora gira a ogni modifica.
+**Non dà le stesse cifre dell'implementazione di riferimento, e fino a ieri dicevamo di sì.** La documentazione sosteneva che la libreria fosse verificata su cffdrs, il pacchetto di riferimento in R, fino a nove cifre decimali. Non era esatto: quei valori erano i nostri. Misurata sui 48 giorni di prova, la differenza arriva a 0,25 punti di FWI. La causa è nota: due costanti stampate in modo diverso nel programma del 1985 e nel rapporto del 1987. Con quelle due costanti cambiate, le cifre coincidono: dalla versione 1.4.0 è un'opzione, per chi vuole le cifre di cffdrs. Il valore predefinito resta il rapporto. La classe di pericolo è la stessa in tutti i 48 giorni. La documentazione è stata corretta, e il confronto ora gira a ogni modifica.
 
 ![Due curve dell'FWI sovrapposte per 48 giorni e, sotto, la loro differenza, che non supera 0,25 punti](https://raw.githubusercontent.com/agent-engineering-studio/fwi-chain/main/docs/images/blog/against-cffdrs-it.png)
 
