@@ -105,7 +105,7 @@ The count by region uses landslides up to 2021, measured at rain gauges. On rada
 
 The 44 published thresholds are there to compare. The library does not apply them: a threshold for an alert zone needs the boundary of the zone, which the library does not have. And two thresholds for the same region need not agree: in 24 hours the one published for Calabria asks 31.7 millimetres, ours for the South 27.1.
 
-The fourth notebook, the one that joins the landslides of ISPRA with the radar rain, is rewritten for the new versions but has not been run again: on 28 November the ISPRA service did not answer. It is saved without results, and says so at the top.
+The fourth notebook joins the landslides of ISPRA with the radar rain. On 28 November it read 7 landslides dated since July 2026: of the 6 with a rain event, 5 had it above the threshold. Seven landslides are an anecdote, not a measure. And 5 events touch the edge of the 48 hours read: they may be longer, and the notebook marks it.
 
 The measures already published in the repository were made before the end-of-day rule. I have not recomputed them: next to each one it is written which rule it used.
 

@@ -104,7 +104,7 @@ Il conteggio per regione usa le frane fino al 2021, misurate al pluviometro. Su 
 
 Le 44 soglie pubblicate sono lì per il confronto. La libreria non le applica: una soglia per zona di allerta ha bisogno del confine della zona, che la libreria non ha. E due soglie per la stessa regione non devono coincidere: in 24 ore quella pubblicata per la Calabria chiede 31,7 millimetri, la nostra del Sud 27,1.
 
-Il quarto notebook, quello che unisce le frane dell'ISPRA alla pioggia del radar, è riscritto per le nuove versioni ma non è stato rieseguito: il 28 novembre il servizio dell'ISPRA non rispondeva. È salvato senza risultati, e lo dice in cima.
+Il quarto notebook unisce le frane dell'ISPRA alla pioggia del radar. Il 28 novembre ha letto 7 frane datate da luglio 2026: delle 6 con un evento di pioggia, 5 lo avevano sopra la soglia. Sette frane sono un aneddoto, non una misura. E 5 eventi toccano il bordo delle 48 ore lette: possono essere più lunghi, e il notebook lo segna.
 
 Le misure già pubblicate nel repository sono nate prima della regola sulla fine del giorno. Non le ho ricalcolate: accanto a ognuna è scritto quale regola ha usato.
 
