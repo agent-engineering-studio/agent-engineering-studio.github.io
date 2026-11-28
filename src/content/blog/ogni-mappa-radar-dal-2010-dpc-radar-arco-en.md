@@ -1,6 +1,6 @@
 ---
 title: "Every radar map since 2010: the archive dpc-radar was missing"
-description: "An update to the first episode of the Open Data series. The ARCO Data Hub keeps the Italian Civil Protection radar maps from 2010 to ten minutes ago: what it holds, where it can mislead, and how dpc-radar 0.6 reads it."
+description: "An update to the first episode of the Open Data series. The Italian Civil Protection radar maps now have three archives: the one you keep, fifteen years of history, and the ARCO Data Hub from 2010 to ten minutes ago. How they work, which to use, and how dpc-radar 0.6 reads them."
 pubDate: 2026-11-28
 author: "Giuseppe Zileni"
 tags: ["open-data", "dpc-radar", "civil-protection", "weather", "python"]
@@ -104,6 +104,18 @@ This makes three things possible that were not before.
 **Knowing how rare a rain is with the same instrument that measures it.** Today the library compares the rain of now with eight years of intensity. With the rain of the last hour since 2018, the comparison can be made between like quantities.
 
 **Describing a storm, not only its rain.** How high it is, how much water it carries. These are the data that tell a violent storm before it unloads.
+
+## Three archives, and which to use
+
+With version 0.6 the library reads the rain of the past from three archives. They differ in what they hold, in how you get them and in how far they can be trusted.
+
+**Your own archive of the "Merging".** It is the only way to keep, over time, the rain corrected with the rain gauges, which the Department deletes after about five months and nobody keeps for you. You build it: `dpc-radar archive` downloads every night the maps it lacks, about 35 MB a day, and skips those already saved. It keeps two: the three-hour rain corrected with the gauges and the hourly rain of the radar alone. From those two it works out the rain of each single hour at a place: the gauges say how much fell in the three hours, the radar says how that rain was spread across them. Read this way, the night of Melito gives 47.4 millimetres in the hour to 01:00 and 63 in the hour to 02:00. Its one limit: it starts on the day you switch it on.
+
+**The 2010–2025 history.** It is the IT-DPC-SRI archive that Fondazione Bruno Kessler published on Zenodo: fifteen years of the radar mosaic, a million maps. It was one 50 GB file that downloaded at 0.1 MB a second: days. Since version 0.5 the library copies it file by file from an ECMWF store instead, where each map comes in about 0.14 seconds: `dpc-radar init --history` puts it on your disk in a few hours, can stop and resume, and from there it is read with no network. Two warnings. It is radar only, so it under-estimates heavy rain. And it is not one series: until 2017 the mosaic read about two thirds of what it reads since 2018, so a threshold or a trend that crosses that year compares two different instruments. About one map in a thousand is broken, 752 of 1,039,785, and the library reads it as "not measured".
+
+**The ARCO Data Hub.** It is the one this episode is about: from 2010 to a few minutes ago, with nothing to download, one map at a time, with an account. It covers the same years as the history and goes beyond them, and it adds the products that describe the storm in height. It does not hold the "Merging".
+
+So which one. To know how much really fell in the last weeks, corrected with the gauges, you need your own archive. To study years of storms without depending on the network, the history on your disk. To look at any day, yesterday included, or at the products in height, the ARCO Data Hub. The three live in the library's own folder, shared with the other libraries of the project, and `dpc-radar init` downloads in one go what it takes to work offline.
 
 ## The limits, stated plainly
 

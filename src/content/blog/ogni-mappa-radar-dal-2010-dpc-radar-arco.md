@@ -1,6 +1,6 @@
 ---
 title: "Ogni mappa del radar dal 2010: l'archivio che mancava a dpc-radar"
-description: "Aggiornamento della prima puntata della rubrica Open Data. L'ARCO Data Hub conserva le mappe radar della Protezione Civile dal 2010 a dieci minuti fa: che cosa contiene, dove può ingannare e come lo legge dpc-radar 0.6."
+description: "Aggiornamento della prima puntata della rubrica Open Data. Le mappe radar della Protezione Civile ora hanno tre archivi: quello che salvi tu, quindici anni di storico, e l'ARCO Data Hub dal 2010 a dieci minuti fa. Come funzionano, quale usare, e come li legge dpc-radar 0.6."
 pubDate: 2026-11-28
 author: "Giuseppe Zileni"
 tags: ["open-data", "dpc-radar", "protezione-civile", "meteo", "python"]
@@ -103,6 +103,18 @@ Con questo si possono fare tre cose che prima non si potevano.
 **Sapere quanto è rara una pioggia con lo stesso strumento che la misura.** Oggi la libreria confronta la pioggia di adesso con otto anni di intensità. Con la pioggia dell'ultima ora dal 2018, il confronto si potrà fare tra grandezze uguali.
 
 **Descrivere un temporale, non solo la sua pioggia.** Quanto è alto, quanta acqua porta. Sono i dati con cui si riconosce un temporale violento prima che scarichi.
+
+## Tre archivi, e quale usare
+
+Con la versione 0.6 la libreria legge la pioggia del passato da tre archivi. Sono diversi per quello che contengono, per come si ottengono e per quanto ci si può fidare.
+
+**Il tuo archivio del «Merging».** È l'unico modo di avere nel tempo la pioggia corretta con i pluviometri, che il Dipartimento cancella dopo circa cinque mesi e che nessuno conserva per te. Lo costruisci tu: `dpc-radar archive` scarica ogni notte le mappe che mancano, circa 35 MB al giorno, e salta quelle già salvate. Ne tiene due: la pioggia di tre ore corretta con i pluviometri e la pioggia di ogni ora del solo radar. Da queste due ricava la pioggia di ogni singola ora in un punto: i pluviometri dicono quanto è piovuto nelle tre ore, il radar dice come quella pioggia si è distribuita fra le tre. La notte di Melito, letta così, dà 47,4 millimetri nell'ora delle 01:00 e 63 in quella delle 02:00. Il limite è uno: comincia il giorno in cui accendi il salvataggio.
+
+**Lo storico 2010–2025.** È l'archivio IT-DPC-SRI che la Fondazione Bruno Kessler ha pubblicato su Zenodo: quindici anni di mosaico radar, un milione di mappe. Era un unico file da 50 GB, che si scaricava a 0,1 MB al secondo: giorni. Dalla versione 0.5 la libreria lo copia invece file per file da un archivio di ECMWF, dove ogni mappa arriva in circa 0,14 secondi: `dpc-radar init --history` lo porta sul tuo disco in qualche ora, si può interrompere e riprendere, e da lì si legge senza rete. Due avvertenze. È solo radar, quindi sottostima la pioggia forte. E non è una serie sola: fino al 2017 il mosaico leggeva circa due terzi di quello che legge dal 2018, quindi una soglia o una tendenza che attraversa quell'anno confronta due strumenti diversi. Una mappa su mille circa è guasta, 752 su 1.039.785, e la libreria la legge come «non misurata».
+
+**L'ARCO Data Hub.** È quello raccontato in questa puntata: dal 2010 a pochi minuti fa, senza scaricare nulla, una mappa per volta, con un account. Copre lo stesso periodo dello storico e va oltre, e aggiunge i prodotti del temporale in altezza. Non contiene il «Merging».
+
+Quale usare, allora. Per sapere quanto è piovuto davvero nelle ultime settimane, con la correzione dei pluviometri, serve il tuo archivio. Per studiare anni di temporali senza dipendere dalla rete, lo storico sul disco. Per guardare un giorno qualsiasi, anche di ieri, o i prodotti in altezza, l'ARCO Data Hub. I tre archivi vivono nella stessa cartella della libreria, condivisa con le altre librerie del progetto, e `dpc-radar init` scarica in un colpo ciò che serve per lavorare senza rete.
 
 ## I limiti, detti chiaramente
 
