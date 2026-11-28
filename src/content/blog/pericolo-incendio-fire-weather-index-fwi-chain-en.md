@@ -91,7 +91,7 @@ On top of this there are three uses.
 
 ![The diary page: for 15 July 2025 the bars of memory, wind, humidity, temperature and rain](https://raw.githubusercontent.com/agent-engineering-studio/fwi-chain/main/docs/images/diario-che-cosa-ha-mosso.png)
 
-*The diary open on the sample that comes with it: Gioia del Colle, 15 July 2025, the index from 46.3 to 66.6, almost all of it from the wind. Weather rebuilt by the ERA5 reanalysis, distributed by Open-Meteo (CC BY 4.0): a model, not a station.*
+*The diary open on the sample that comes with it: Gioia del Colle, 15 July 2025, the index from 46.3 to 66.6, mostly from the wind (+25.9 points). Weather rebuilt by the ERA5 reanalysis, distributed by Open-Meteo (CC BY 4.0): a model, not a station.*
 
 **An AI assistant that does not invent the numbers.** The library also gives its answers as data, and includes an MCP server, a standard way to give tools to an assistant such as Claude. There is one rule: the numbers come from the calculation; the model may explain them, never invent them. A check of the text finds numbers that are invented, rounded wrong or in the wrong unit, such as "27%" where the wind was 27 kilometres an hour. It is tested on eight answers written on purpose: the four correct ones pass, and in the four wrong ones it finds the errors put there.
 

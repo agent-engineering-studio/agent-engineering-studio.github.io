@@ -90,7 +90,7 @@ Sopra questo ci sono tre usi.
 
 ![La pagina del diario: per il 15 luglio 2025 le barre della memoria, del vento, dell'umidità, della temperatura e della pioggia](https://raw.githubusercontent.com/agent-engineering-studio/fwi-chain/main/docs/images/diario-che-cosa-ha-mosso.png)
 
-*Il diario aperto sull'esempio incluso: Gioia del Colle, 15 luglio 2025, l'indice da 46,3 a 66,6, quasi tutto per il vento. Meteo ricostruito dalla rianalisi ERA5, distribuito da Open-Meteo (CC BY 4.0): un modello, non una stazione.*
+*Il diario aperto sull'esempio incluso: Gioia del Colle, 15 luglio 2025, l'indice da 46,3 a 66,6, soprattutto per il vento (+25,9 punti). Meteo ricostruito dalla rianalisi ERA5, distribuito da Open-Meteo (CC BY 4.0): un modello, non una stazione.*
 
 **Un assistente AI che non inventa i numeri.** La libreria dà le sue risposte anche come dati, e include un server MCP, un modo standard per dare strumenti a un assistente come Claude. La regola è una: i numeri vengono dal calcolo; il modello può spiegarli, mai inventarli. Un controllo del testo trova i numeri inventati, arrotondati male o con l'unità sbagliata, come «27%» dove il vento era a 27 chilometri l'ora. È provato su otto risposte scritte apposta: le quattro corrette passano, nelle quattro sbagliate trova gli errori messi.
 
