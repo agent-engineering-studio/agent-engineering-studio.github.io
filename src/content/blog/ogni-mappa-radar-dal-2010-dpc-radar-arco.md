@@ -44,6 +44,10 @@ L'**altezza dell'eco** dice fino a dove arriva il temporale. Alle 13:40 del 28 n
 
 L'**acqua nella colonna** dice quanta acqua liquida c'è sopra un punto, in millimetri, se cadesse tutta insieme.
 
+![La stessa ora del 10 ottobre 2026 sull'area di Melito di Porto Salvo, in quattro mappe: pioggia dell'ora, eco più forte nella colonna, altezza dell'eco, acqua nella colonna](https://raw.githubusercontent.com/agent-engineering-studio/dpc-radar/main/docs/images/arco-four-readings.png)
+
+*La notte di Melito, alle 02:00 UTC del 10 ottobre 2026, letta in quattro modi dall'archivio ARCO: la pioggia dell'ultima ora, l'eco più forte della colonna d'aria, l'altezza a cui arriva, l'acqua liquida che contiene. In grigio, dove il radar guardava e non c'era niente. Dati: ARCO Data Hub, FBK con il Dipartimento della Protezione Civile, CC BY-SA 4.0.*
+
 C'è infine una mappa che esce dall'Italia: la riflettività di tutta l'Europa, a quadretti di due chilometri, da luglio 2024. Serve a vedere la pioggia che sta arrivando da fuori, dove il mosaico italiano finisce.
 
 ## Dove può ingannare

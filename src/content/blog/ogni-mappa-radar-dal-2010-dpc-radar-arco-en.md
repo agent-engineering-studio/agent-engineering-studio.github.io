@@ -45,6 +45,10 @@ The **echo top** says how high the storm reaches. At 13:40 on 28 November the hi
 
 The **water in the column** says how much liquid water is above a point, in millimetres, if it all fell at once.
 
+![The same hour of 10 October 2026 over Melito di Porto Salvo, in four maps: rain of the hour, strongest echo in the column, top of the echo, liquid water in the column](https://raw.githubusercontent.com/agent-engineering-studio/dpc-radar/main/docs/images/arco-four-readings.png)
+
+*The night of Melito, at 02:00 UTC on 10 October 2026, read four ways from the ARCO archive: the rain of the last hour, the strongest echo of the column of air, how high it reaches, the liquid water it holds. In grey, where the radar was looking and nothing was there. Data: ARCO Data Hub, FBK with the Civil Protection Department, CC BY-SA 4.0.*
+
 Last, one map leaves Italy: the reflectivity of all of Europe, in two-kilometre pixels, since July 2024. It shows the rain coming in from outside, where the Italian mosaic ends.
 
 ## Where it can mislead
