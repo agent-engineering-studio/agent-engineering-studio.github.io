@@ -93,7 +93,7 @@ On top of this there are three uses.
 
 *The diary open on the sample that comes with it: Gioia del Colle, 15 July 2025, the index from 46.3 to 66.6, mostly from the wind (+25.9 points). Weather rebuilt by the ERA5 reanalysis, distributed by Open-Meteo (CC BY 4.0): a model, not a station.*
 
-**An AI assistant that does not invent the numbers.** The library also gives its answers as data, and includes an MCP server, a standard way to give tools to an assistant such as Claude. There is one rule: the numbers come from the calculation; the model may explain them, never invent them. A check of the text finds numbers that are invented, rounded wrong or in the wrong unit, such as "27%" where the wind was 27 kilometres an hour. It is tested on eight answers written on purpose: the four correct ones pass, and in the four wrong ones it finds the errors put there.
+**An AI assistant that does not invent the numbers.** The library also gives its answers as data, for an assistant such as Claude: they are Python functions, in `fwi_chain.facts`, such as `walk_readings_facts` and `explain_day_facts`. The rules to give the model are a constant, `ANSWER_RULES`. The server for assistants will be a single one for the whole project, in Limen's AI module: it is being built. There is one rule: the numbers come from the calculation; the model may explain them, never invent them. A check of the text, `check_answer` in `fwi_chain.check`, finds numbers that are invented, rounded wrong or in the wrong unit, such as "27%" where the wind was 27 kilometres an hour. It is tested on eight answers written on purpose: the four correct ones pass, and in the four wrong ones it finds the errors put there.
 
 ## The limits, stated plainly
 

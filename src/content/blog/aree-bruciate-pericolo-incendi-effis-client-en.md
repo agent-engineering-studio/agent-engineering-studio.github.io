@@ -91,7 +91,7 @@ For a **municipality** there is a ready page, which starts with Docker and one l
 
 *The page for the site of a municipality (in Italian). Data: EFFIS, Copernicus EMS, CC BY 4.0; background map © OpenStreetMap.*
 
-For those who use an **AI assistant** there is an MCP server with three tools. There is one rule: the numbers come from the data. A model may explain them, not invent them. A check reads a text again and says which numbers are not in the data. We measured it on answers written by hand, right and wrong. It sees the invented number. It does not see the true number said of the wrong thing: an answer with 3 wrong numbers out of 6 passes the check, because all three are somewhere in the sheet. A text about a fire still needs a person to read it.
+For those who use an **AI assistant** the readings are methods of the `Facts` class, in `effis_client.facts`. The rules to give the model are a constant, `ANSWER_RULES`. The server for assistants will be a single one for the whole project, in Limen's AI module: it is being built. There is one rule: the numbers come from the data. A model may explain them, not invent them. A check, `check_text` in `effis_client.check`, reads a text again and says which numbers are not in the data. We measured it on answers written by hand, right and wrong. It sees the invented number. It does not see the true number said of the wrong thing: an answer with 3 wrong numbers out of 6 passes the check, because all three are somewhere in the sheet. A text about a fire still needs a person to read it.
 
 ## The limits, stated plainly
 

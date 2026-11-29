@@ -104,7 +104,7 @@ A notebook of the project puts them together: it takes the landslides ISPRA date
 
 **A page to understand.** The library's site has [a page to try](https://agentengineering.it/rainfall-thresholds/explainer/): pick a region, a duration and the rain that fell, and see where it stands against the threshold and the landslides of the past. It runs in the browser, with no server. Good for a school or a public meeting.
 
-**An AI assistant that does not swap units.** The library includes an MCP server, a standard way to give tools to an assistant like Claude. The easiest mistake with thresholds is swapping the total for the intensity: writing "30.9 millimetres per hour" where the threshold asks for 30.9 millimetres in all. A check of the text finds numbers that are invented, badly rounded or in the wrong unit. It is tested on eight answers written on purpose: the four correct ones pass, and in the four wrong ones it finds exactly the mistakes put there.
+**An AI assistant that does not swap units.** For an assistant like Claude the library has Python functions, in `rainfall_thresholds.facts`, such as `threshold_facts` and `assess_facts`. The rules to give the model are a constant, `ANSWER_RULES`. The server for assistants will be a single one for the whole project, in Limen's AI module: it is being built. The easiest mistake with thresholds is swapping the total for the intensity: writing "30.9 millimetres per hour" where the threshold asks for 30.9 millimetres in all. A check of the text, `check_answer`, finds numbers that are invented, badly rounded or in the wrong unit. It is tested on eight answers written on purpose: the four correct ones pass, and in the four wrong ones it finds exactly the mistakes put there.
 
 ## The limits, said plainly
 

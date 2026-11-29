@@ -103,7 +103,7 @@ Un notebook del progetto le mette insieme: prende le frane datate dall'ISPRA da 
 
 **Una pagina per capire.** Sul sito della libreria c'è [una pagina da provare](https://agentengineering.it/rainfall-thresholds/explainer/): si sceglie una regione, una durata e la pioggia caduta, e si vede dove cade rispetto alla soglia e alle frane del passato. Gira nel browser, senza server. Va bene per una scuola o un incontro pubblico.
 
-**Un assistente AI che non scambia le unità.** La libreria include un server MCP, un modo standard per dare strumenti a un assistente come Claude. L'errore più facile, con le soglie, è scambiare il totale con l'intensità: scrivere «30,9 millimetri all'ora» dove la soglia chiede 30,9 millimetri in tutto. Un controllo del testo trova i numeri inventati, arrotondati male o con l'unità sbagliata. È provato su otto risposte scritte apposta: le quattro corrette passano, nelle quattro sbagliate trova esattamente gli errori messi.
+**Un assistente AI che non scambia le unità.** Per un assistente come Claude la libreria ha funzioni Python, in `rainfall_thresholds.facts`, come `threshold_facts` e `assess_facts`. Le regole da dare al modello sono una costante, `ANSWER_RULES`. Il server per gli assistenti sarà uno solo per tutto il progetto, nel modulo AI di Limen: è in preparazione. L'errore più facile, con le soglie, è scambiare il totale con l'intensità: scrivere «30,9 millimetri all'ora» dove la soglia chiede 30,9 millimetri in tutto. Un controllo del testo, `check_answer`, trova i numeri inventati, arrotondati male o con l'unità sbagliata. È provato su otto risposte scritte apposta: le quattro corrette passano, nelle quattro sbagliate trova esattamente gli errori messi.
 
 ## I limiti, detti chiaramente
 
