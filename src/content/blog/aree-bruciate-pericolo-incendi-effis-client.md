@@ -90,7 +90,7 @@ Per un **Comune** c'è una pagina pronta, che parte con Docker e una riga di con
 
 *La pagina per il sito di un Comune. Dati: EFFIS, Copernicus EMS, CC BY 4.0; mappa di sfondo © OpenStreetMap.*
 
-Per chi usa un **assistente AI** c'è un server MCP con tre strumenti. La regola è una: i numeri vengono dai dati. Un modello può spiegarli, non inventarli. Un controllo rilegge un testo e dice quali numeri non sono nei dati. L'abbiamo misurato su risposte scritte a mano, giuste e sbagliate. Vede il numero inventato. Non vede il numero vero detto della cosa sbagliata: una risposta con 3 numeri sbagliati su 6 passa il controllo, perché tutti e tre stanno da qualche parte nella scheda. Un testo su un incendio va ancora riletto da una persona.
+Per chi usa un **assistente AI** le letture sono metodi della classe `Facts`, in `effis_client.facts`. Le regole da dare al modello sono una costante, `ANSWER_RULES`. Il server per gli assistenti sarà uno solo per tutto il progetto, nel modulo AI di Limen: è in preparazione. La regola è una: i numeri vengono dai dati. Un modello può spiegarli, non inventarli. Un controllo, `check_text` in `effis_client.check`, rilegge un testo e dice quali numeri non sono nei dati. L'abbiamo misurato su risposte scritte a mano, giuste e sbagliate. Vede il numero inventato. Non vede il numero vero detto della cosa sbagliata: una risposta con 3 numeri sbagliati su 6 passa il controllo, perché tutti e tre stanno da qualche parte nella scheda. Un testo su un incendio va ancora riletto da una persona.
 
 ## I limiti, detti chiaramente
 
