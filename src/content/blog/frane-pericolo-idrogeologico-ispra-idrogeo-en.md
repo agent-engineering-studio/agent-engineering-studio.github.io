@@ -98,7 +98,7 @@ And then there are two uses that go beyond the script.
 
 *How Italian towns fall into the five classes. Data: ISPRA IdroGEO, risk indicators, CC BY 4.0.*
 
-**An AI assistant that does not invent numbers.** The library includes an MCP server, a standard way to give an assistant such as Claude tools to read the data: nineteen of them, from the hazard at a point to rankings of towns, down to how far the data can be trusted in a place. There is only one rule: numbers come from the data, words from the model. Every answer carries its source, its licence and the time the data was read, and a check compares every number of a text with the data it was written from: a number that no tool returned is flagged.
+**An AI assistant that does not invent numbers.** The library gives an assistant such as Claude nineteen functions to read the data, from the hazard at a point to rankings of towns, down to how far the data can be trusted in a place. There is only one rule: numbers come from the data, words from the model. Every answer carries its source, its licence and the time the data was read, and a check compares every number of a text with the data it was written from: a number that no function returned is flagged.
 
 I put it to the test with real questions, whose right answer is computed again from the data at every run: how many people live in flood hazard in Bari, how many landslides Trivento has, what the map says about Venice. In a first round of five questions the assistant answered all five right and cited ISPRA every time, for 23 dollar cents. But it never used the number check, although the instructions asked for it: with an answer made of one number, it goes straight to the answer. That is the next thing to improve.
 
@@ -125,5 +125,7 @@ The code is open, the data is open, the limits are written down. The rest is bui
 **To learn more:** the [ispra-idrogeo website](https://agentengineering.it/ispra-idrogeo/), the [code on GitHub](https://github.com/agent-engineering-studio/ispra-idrogeo), the page on [reuse in public administration](https://agentengineering.it/ispra-idrogeo/riuso/) (in Italian) and the [test notebook](https://github.com/agent-engineering-studio/ispra-idrogeo/tree/main/examples).
 
 **Join in:** found a trap in the data, or built something with ispra-idrogeo? Tell us in the [GitHub discussions](https://github.com/orgs/agent-engineering-studio/discussions).
+
+*Update, 29 November 2026.* This episode described an MCP server inside ispra-idrogeo, and the five-question test was run on it. Since version 0.17 the server is gone: the library handles data only, and the same nineteen readings are Python functions (`ispra_idrogeo.facts`), with the rules for the assistant written next to them (`ANSWER_RULES`). There will be a single server for assistants, for the whole project; it is being built. What has changed since is in the [update to this episode](/en/blog/stessa-frana-contata-due-volte-ispra-idrogeo/).
 
 *Data © ISPRA — IdroGEO: IFFI inventory and events CC BY-SA 4.0, 2024 landslide hazard map and risk indicators CC BY 4.0. This article and the library are not affiliated with ISPRA.*

@@ -1,6 +1,6 @@
 ---
 title: "Ogni mappa del radar dal 2010: l'archivio che mancava a dpc-radar"
-description: "Aggiornamento della prima puntata della rubrica Open Data. Le mappe radar della Protezione Civile ora hanno tre archivi: quello che salvi tu, quindici anni di storico, e l'ARCO Data Hub dal 2010 a dieci minuti fa. Come funzionano, quale usare, e come li legge dpc-radar 0.6."
+description: "Aggiornamento della prima puntata della rubrica Open Data. Le mappe radar della Protezione Civile ora hanno tre archivi: quello che salvi tu, quindici anni di storico, e l'ARCO Data Hub dal 2010 a dieci minuti fa. Come funzionano, quale usare, e come li legge dpc-radar. In più, dalla 0.7, una libreria che fa solo i dati."
 pubDate: 2026-11-28
 author: "Giuseppe Zileni"
 tags: ["open-data", "dpc-radar", "protezione-civile", "meteo", "python"]
@@ -16,7 +16,7 @@ Nella prima puntata scrivevo che il Dipartimento della Protezione Civile conserv
 
 Aveva ragione. Il 28 novembre 2026 ho chiesto a quell'archivio la mappa della pioggia delle 3 del mattino del 10 ottobre, la notte di Melito di Porto Salvo, e l'ho confrontata con quella che avevo salvato io dalle API del Dipartimento. Sono uguali, quadretto per quadretto.
 
-Questa puntata racconta che cosa c'è in quell'archivio e come si legge con la versione 0.6 di dpc-radar.
+Questa puntata racconta che cosa c'è in quell'archivio e come si legge con la versione 0.6 di dpc-radar. In fondo, una cosa che dalla 0.7 la libreria non fa più.
 
 ## Il dato in breve
 
@@ -115,6 +115,22 @@ Con la versione 0.6 la libreria legge la pioggia del passato da tre archivi. Son
 **L'ARCO Data Hub.** È quello raccontato in questa puntata: dal 2010 a pochi minuti fa, senza scaricare nulla, una mappa per volta, con un account. Copre lo stesso periodo dello storico e va oltre, e aggiunge i prodotti del temporale in altezza. Non contiene il «Merging».
 
 Quale usare, allora. Per sapere quanto è piovuto davvero nelle ultime settimane, con la correzione dei pluviometri, serve il tuo archivio. Per studiare anni di temporali senza dipendere dalla rete, lo storico sul disco. Per guardare un giorno qualsiasi, anche di ieri, o i prodotti in altezza, l'ARCO Data Hub. I tre archivi vivono nella stessa cartella della libreria, condivisa con le altre librerie del progetto, e `dpc-radar init` scarica in un colpo ciò che serve per lavorare senza rete.
+
+## Una cosa in meno: il server per gli assistenti
+
+La prima puntata raccontava un server MCP dentro dpc-radar: un modo standard per dare a un assistente come Claude degli strumenti per leggere la pioggia. Dalla versione 0.7 non c'è più.
+
+Non è sparito niente di quello che faceva. Gli otto strumenti erano già metodi di una classe della libreria, `Facts`, e restano lì: la pioggia in un punto, su un'area, i temporali in corso, la pioggia dell'ora dopo, l'allerta ufficiale, quanto è rara una pioggia, quali radar sono accesi. Ogni risposta dice ancora da quale mappa viene. Le istruzioni che il server dava al modello sono ora una costante della libreria, `ANSWER_RULES`: i numeri vengono dalle mappe, un vuoto non è uno zero, niente qui è un'allerta.
+
+```python
+from dpc_radar import RadarClient
+from dpc_radar.facts import ANSWER_RULES, Facts
+
+async with RadarClient() as radar:
+    print(await Facts(radar).rain_at(15.55, 38.19, hours=3))  # Messina, ultime tre ore
+```
+
+Il motivo è di ordine. Le librerie del progetto sono dieci, e ognuna aveva il suo server: dieci programmi da avviare e configurare per un assistente solo. Ora le librerie si occupano dei dati. Il server per gli assistenti sarà uno solo, nel modulo AI di Limen, e chiamerà queste funzioni: è in preparazione. Nel frattempo chi usava `dpc-radar mcp` può costruirsi il suo su `Facts`, in poche righe.
 
 ## I limiti, detti chiaramente
 
