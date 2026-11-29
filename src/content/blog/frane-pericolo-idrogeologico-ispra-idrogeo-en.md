@@ -13,6 +13,8 @@ draft: false
 lang: "en"
 ---
 
+*Before we start, what is new since the first episode.* Since the [episode on the Civil Protection radars](/en/blog/pioggia-radar-protezione-civile-dpc-radar/), dpc-radar has gone from version 0.3 to 0.7. The radar maps are not gone after five months, as I wrote: an archive keeps them since 2010, and the library reads it. The 2010-2025 history downloads in a few hours instead of days. A new check finds true numbers said of the wrong thing. And the library no longer has a server for assistants: it does data only. It is all in the [update to the first episode](/en/blog/novita-dpc-radar-dalla-prima-puntata/). It matters here for one reason: the rain of the past is what you compare with the dated landslides this episode is about.
+
 On 26 November 2022, just after five in the morning, a mudflow came down Mount Epomeo onto Casamicciola Terme, on the island of Ischia. Twelve people died.
 
 The national landslide inventory had already mapped 213 landslides in that town. The map had long said **where** the mountain had come down before. It could not say **when** it would happen again.
@@ -126,6 +128,6 @@ The code is open, the data is open, the limits are written down. The rest is bui
 
 **Join in:** found a trap in the data, or built something with ispra-idrogeo? Tell us in the [GitHub discussions](https://github.com/orgs/agent-engineering-studio/discussions).
 
-*Update, 29 November 2026.* This episode described an MCP server inside ispra-idrogeo, and the five-question test was run on it. Since version 0.17 the server is gone: the library handles data only, and the same nineteen readings are Python functions (`ispra_idrogeo.facts`), with the rules for the assistant written next to them (`ANSWER_RULES`). There will be a single server for assistants, for the whole project; it is being built. What has changed since is in the [update to this episode](/en/blog/stessa-frana-contata-due-volte-ispra-idrogeo/).
+*Update, 29 November 2026.* This episode described an MCP server inside ispra-idrogeo, and the five-question test was run on it. Since version 0.17 the server is gone: the library handles data only, and the same nineteen readings are Python functions (`ispra_idrogeo.facts`), with the rules for the assistant written next to them (`ANSWER_RULES`). There is now a single server for assistants, for the whole project: [limen-agents](https://agentengineering.it/limen-agents/), the AI module of Limen. What has changed since will be told in an update to this episode.
 
 *Data © ISPRA — IdroGEO: IFFI inventory and events CC BY-SA 4.0, 2024 landslide hazard map and risk indicators CC BY 4.0. This article and the library are not affiliated with ISPRA.*

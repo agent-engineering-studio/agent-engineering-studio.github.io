@@ -131,6 +131,6 @@ Il codice è aperto, i dati sono aperti, i limiti sono scritti. Il resto lo cost
 
 **Partecipa:** hai trovato una trappola nei dati, o hai costruito qualcosa con dpc-radar? Raccontalo nelle [discussioni su GitHub](https://github.com/orgs/agent-engineering-studio/discussions).
 
-*Aggiornamento del 29 novembre 2026.* Questa puntata descriveva un server MCP dentro dpc-radar. Dalla versione 0.7 non c'è più: la libreria si occupa solo dei dati, e offre gli stessi fatti come funzioni Python (`dpc_radar.facts`), con le regole per l'assistente scritte accanto (`ANSWER_RULES`). Il server per gli assistenti sarà uno solo, per tutto il progetto, ed è in preparazione. Che cosa è cambiato da allora, compreso l'archivio delle mappe dal 2010, è nell'[aggiornamento di questa puntata](/blog/ogni-mappa-radar-dal-2010-dpc-radar-arco/).
+*Aggiornamento del 29 novembre 2026.* Questa puntata descriveva un server MCP dentro dpc-radar. Dalla versione 0.7 non c'è più: la libreria si occupa solo dei dati, e offre gli stessi fatti come funzioni Python (`dpc_radar.facts`), con le regole per l'assistente scritte accanto (`ANSWER_RULES`). Il server per gli assistenti ora è uno solo, per tutto il progetto: [limen-agents](https://agentengineering.it/limen-agents/), il modulo AI di Limen. Che cosa è cambiato da allora, compreso l'archivio delle mappe dal 2010, è nell'[aggiornamento di questa puntata](/blog/novita-dpc-radar-dalla-prima-puntata/).
 
 *Dati radar © Dipartimento della Protezione Civile, CC BY-SA 4.0. Questo articolo e la libreria non sono affiliati al Dipartimento.*

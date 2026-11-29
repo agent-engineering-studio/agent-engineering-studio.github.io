@@ -12,6 +12,8 @@ project:
 draft: false
 ---
 
+*Prima di cominciare, le novità della prima puntata.* Dalla [puntata sui radar della Protezione Civile](/blog/pioggia-radar-protezione-civile-dpc-radar/) dpc-radar è passata dalla versione 0.3 alla 0.7. Le mappe del radar non spariscono dopo cinque mesi, come avevo scritto: un archivio le conserva dal 2010, e la libreria le legge. Lo storico 2010-2025 si scarica in qualche ora invece che in giorni. Un controllo nuovo trova i numeri veri attribuiti alla cosa sbagliata. E la libreria non ha più un server per gli assistenti: fa solo i dati. È tutto nell'[aggiornamento della prima puntata](/blog/novita-dpc-radar-dalla-prima-puntata/). Qui conta per una ragione: la pioggia del passato è quella da confrontare con le frane datate di cui parla questa puntata.
+
 Il 26 novembre 2022, poco dopo le cinque del mattino, una colata di fango scese dal monte Epomeo su Casamicciola Terme, a Ischia. Morirono dodici persone.
 
 Su quel Comune l'inventario nazionale delle frane ne aveva già censite 213. La mappa diceva da tempo **dove** la montagna era già scesa. Non poteva dire **quando** sarebbe successo di nuovo.
@@ -125,6 +127,6 @@ Il codice è aperto, i dati sono aperti, i limiti sono scritti. Il resto lo cost
 
 **Partecipa:** hai trovato una trappola nei dati, o hai costruito qualcosa con ispra-idrogeo? Raccontalo nelle [discussioni su GitHub](https://github.com/orgs/agent-engineering-studio/discussions).
 
-*Aggiornamento del 29 novembre 2026.* Questa puntata descriveva un server MCP dentro ispra-idrogeo, e la prova delle cinque domande è stata fatta su quello. Dalla versione 0.17 il server non c'è più: la libreria si occupa solo dei dati, e le stesse diciannove letture sono funzioni Python (`ispra_idrogeo.facts`), con le regole per l'assistente scritte accanto (`ANSWER_RULES`). Il server per gli assistenti sarà uno solo, per tutto il progetto, ed è in preparazione. Che cosa è cambiato da allora è nell'[aggiornamento di questa puntata](/blog/stessa-frana-contata-due-volte-ispra-idrogeo/).
+*Aggiornamento del 29 novembre 2026.* Questa puntata descriveva un server MCP dentro ispra-idrogeo, e la prova delle cinque domande è stata fatta su quello. Dalla versione 0.17 il server non c'è più: la libreria si occupa solo dei dati, e le stesse diciannove letture sono funzioni Python (`ispra_idrogeo.facts`), con le regole per l'assistente scritte accanto (`ANSWER_RULES`). Il server per gli assistenti ora è uno solo, per tutto il progetto: [limen-agents](https://agentengineering.it/limen-agents/), il modulo AI di Limen. Che cosa è cambiato da allora sarà raccontato in un aggiornamento di questa puntata.
 
 *Dati © ISPRA — IdroGEO: inventario IFFI ed eventi CC BY-SA 4.0, mappa di pericolo frana 2024 e indicatori di rischio CC BY 4.0. Questo articolo e la libreria non sono affiliati all'ISPRA.*
