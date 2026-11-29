@@ -107,7 +107,7 @@ E poi ci sono tre usi che vanno oltre lo script.
 
 ![La pagina della pioggia aperta sul Comune di Gioia del Colle](https://raw.githubusercontent.com/agent-engineering-studio/dpc-radar/main/docs/images/demo-comune.png)
 
-**Un assistente AI che non inventa i numeri.** dpc-radar include un server MCP: un modo standard per dare a un assistente come Claude degli strumenti per leggere i dati. Alla domanda «quanto ha piovuto a Messina nelle ultime tre ore?» l'assistente risponde con il numero calcolato sulla mappa di quel momento, e dice da quale mappa viene. E quando la libreria scrive il resoconto di un evento, ogni numero del testo viene confrontato con i dati prima di essere salvato: un numero che non c'è, viene rifiutato.
+**Un assistente AI che non inventa i numeri.** dpc-radar dà a un assistente come Claude i fatti già calcolati, ciascuno con la mappa da cui viene, e le regole per parlarne. Alla domanda «quanto ha piovuto a Messina nelle ultime tre ore?» l'assistente risponde con il numero calcolato sulla mappa di quel momento, e dice da quale mappa viene. E quando la libreria scrive il resoconto di un evento, ogni numero del testo viene confrontato con i dati prima di essere salvato: un numero che non c'è, viene rifiutato.
 
 ## I limiti, detti chiaramente
 
@@ -130,5 +130,7 @@ Il codice è aperto, i dati sono aperti, i limiti sono scritti. Il resto lo cost
 **Per approfondire:** il [sito di dpc-radar](https://agentengineering.it/dpc-radar/), il [codice su GitHub](https://github.com/agent-engineering-studio/dpc-radar), i [cinque notebook](https://github.com/agent-engineering-studio/dpc-radar/tree/main/notebooks) e la pagina sul [riuso nella Pubblica Amministrazione](https://github.com/agent-engineering-studio/dpc-radar/blob/main/docs/riuso.md).
 
 **Partecipa:** hai trovato una trappola nei dati, o hai costruito qualcosa con dpc-radar? Raccontalo nelle [discussioni su GitHub](https://github.com/orgs/agent-engineering-studio/discussions).
+
+*Aggiornamento del 29 novembre 2026.* Questa puntata descriveva un server MCP dentro dpc-radar. Dalla versione 0.7 non c'è più: la libreria si occupa solo dei dati, e offre gli stessi fatti come funzioni Python (`dpc_radar.facts`), con le regole per l'assistente scritte accanto (`ANSWER_RULES`). Il server per gli assistenti sarà uno solo, per tutto il progetto, ed è in preparazione. Che cosa è cambiato da allora, compreso l'archivio delle mappe dal 2010, è nell'[aggiornamento di questa puntata](/blog/ogni-mappa-radar-dal-2010-dpc-radar-arco/).
 
 *Dati radar © Dipartimento della Protezione Civile, CC BY-SA 4.0. Questo articolo e la libreria non sono affiliati al Dipartimento.*

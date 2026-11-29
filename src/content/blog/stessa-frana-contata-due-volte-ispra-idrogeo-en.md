@@ -1,6 +1,6 @@
 ---
 title: "The same landslide, counted twice: what changed in ispra-idrogeo"
-description: "An update to the episode on the ISPRA IdroGEO data. Landslides that sit in two archives, places where the inventory is thin for the hazard mapped, the time to give a landslide that only has a day, and a clearer map for towns."
+description: "An update to the episode on the ISPRA IdroGEO data. Landslides that sit in two archives, places where the inventory is thin for the hazard mapped, the time to give a landslide that only has a day, what set it off, a clearer map for towns, and a library that now does data only."
 pubDate: 2026-11-28
 author: "Giuseppe Zileni"
 tags: ["open-data", "ispra-idrogeo", "ispra", "landslides", "hydrogeological-hazard", "python"]
@@ -17,7 +17,7 @@ On 28 November 2026 I counted Italy's landslides dated to the day since 2018, wi
 
 One hundred and thirteen landslides counted twice, 3.6%. It is not a number that changes the story. But anyone checking a rainfall threshold on those landslides was giving them double weight, without knowing.
 
-This is an update to the [episode on ispra-idrogeo](/en/blog/frane-pericolo-idrogeologico-ispra-idrogeo/), the open library that reads ISPRA's data on landslides and hazard. Since then the library went from version 0.10 to 0.15. Here are the four things the data taught me, and what changed for those who use it.
+This is an update to the [episode on ispra-idrogeo](/en/blog/frane-pericolo-idrogeologico-ispra-idrogeo/), the open library that reads ISPRA's data on landslides and hazard. Since then the library went from version 0.10 to 0.17. Here are the things the data taught me, and what changed for those who use it.
 
 ## The data in short
 
@@ -55,6 +55,10 @@ Now a municipality is judged by its province. The province of Salerno has 28.4 l
 
 It is the last moment it can have happened. The limit is written down: if the landslide came down at three in the morning, the afternoon rain is counted even though it fell later.
 
+**What set a landslide off.** For many dated landslides the inventory also records the cause, and which of the causes triggered it. Since version 0.16 the library reads it: rain, earthquake, works, other, or unknown. On 28 November, 43% of the landslides dated to the day marked a triggering cause, and in four cases out of five it was rain. The events of the other archive have none. The reading is done with a table of codes, not with a model. Two traps are written next to it: the same field is sometimes true and false, sometimes the text "true" and "false", and one code, 65, is not in the code list.
+
+It matters to whoever checks a rain threshold. A landslide set off by an earthquake or a dig says nothing about rain, and can now be left out of the count.
+
 **A true number said of the wrong thing.** In the first episode I wrote that the check on an AI assistant's text verifies that a number exists in the data, not that it is said of the right thing. "Bari has 4,038 residents" passed, because 4,038 exists: it is the people in flood hazard. Now a second check reads what the number is about. On 18 answers labelled by hand, the first check found 0 swaps out of 6. With the second, 5 out of 6, and no false alarm on the 8 good answers.
 
 ## What you can build
@@ -83,13 +87,23 @@ for landslide in landslides[:3]:
     print(landslide.start, instant_utc(landslide))  # the day, and the instant in UTC
 ```
 
-Three things changed for those who build.
+Four things changed for those who build.
 
 **Plain records.** Every dated landslide also comes as a record of basic types only, with sixteen fixed keys, and as an event of a schema shared with the other libraries of the project. A program can join ISPRA's landslides with the radar's rain without knowing the classes of either. A test checks that the library imports none of the others: each one stands alone.
 
 **Everything in one command.** `idrogeo init` downloads the national data needed to work offline, and asks again only for the files ISPRA has changed.
 
-**A clearer map for towns.** The map for a town's website now fills the window. Next to it stay the two predisposition classes, and the rest is in four tabs: people and assets exposed, landslides, data, AI assistants. The last one explains how to ask an assistant the same questions. The page itself uses no model: it only shows the data.
+**A clearer map for towns.** The map for a town's website now fills the window. Next to it stay the two predisposition classes, and the rest is in four tabs: people and assets exposed, landslides, data, AI assistants. The last one explains how to ask an assistant the same questions. The page itself uses no model: it only shows the data. And when ISPRA is slow it no longer hangs: it reads Italy once an hour, and after twenty seconds says "not yet available" instead of making you wait. On 28 November a request had waited more than 280 seconds.
+
+**No more server for assistants.** The first episode described an MCP server inside the library: nineteen tools an assistant such as Claude could call. Since version 0.17 it is gone. The library handles data only, and those nineteen readings are Python functions, in `ispra_idrogeo.facts`, each with the source and the time of the reading. Next to them are the rules to give the model, `ANSWER_RULES`, and the check on the numbers of a text, `check_answer`. The server for assistants will be a single one for all the project's libraries, in Limen's AI module, and will call these functions: it is being built. There is a cost: the test with real questions, the 23-cent one, ran on the old server and was removed with it. It will have to be run again on the new one.
+
+```python
+from ispra_idrogeo import IdroGEO
+from ispra_idrogeo.facts import ANSWER_RULES, landslides_near
+
+async with IdroGEO() as idrogeo:
+    nearby = await landslides_near(idrogeo, 40.74, 13.90, radius_m=1000)  # Casamicciola
+```
 
 ## The limits, said clearly
 
@@ -101,11 +115,13 @@ Three things changed for those who build.
 
 **The rain measurements must be redone.** Limen, the project that joins rain, thresholds and hazard, already uses the landslides without the twins. Its published measurement of the threshold on radar rain is from 23 November, though, with the 113 double landslides inside. It has to be run again.
 
+**The assistant test is gone.** Until the new server, no measure says how well an assistant answers with these functions.
+
 **It is not a warning system.** As before: no rain, no alert. What counts is the criticality bulletin of the Civil Protection Department and of the Region.
 
 ## Why it is worth it
 
-A public inventory is worth more when you know how far to trust it, place by place. This month I added no data: I added three sentences the data allowed me to write. These two landslides are probably the same one. Here the landslides mapped are few for the hazard mapped. This landslide only has a day, and its hour is a convention.
+A public inventory is worth more when you know how far to trust it, place by place. This month I added no data: I added four sentences the data allowed me to write. These two landslides are probably the same one. Here the landslides mapped are few for the hazard mapped. This landslide only has a day, and its hour is a convention. This landslide was set off by rain, according to whoever mapped it.
 
 They are small sentences. But whoever studies a rainfall threshold in Sardinia, or prepares the civil protection plan in Cagliari, now finds them written next to the number.
 
@@ -115,4 +131,4 @@ They are small sentences. But whoever studies a rainfall threshold in Sardinia, 
 
 **Take part:** do you know a municipality where the note on the thin inventory is wrong? Tell us in the [GitHub discussions](https://github.com/orgs/agent-engineering-studio/discussions).
 
-*Data © ISPRA — IdroGEO: IFFI inventory and events CC BY-SA 4.0, 2024 landslide hazard map and risk indicators CC BY 4.0. Counts of 28 November 2026. This article and the library are not affiliated with ISPRA.*
+*Data © ISPRA — IdroGEO: IFFI inventory and events CC BY-SA 4.0, 2024 landslide hazard map and risk indicators CC BY 4.0. Counts of 28 November 2026, library 0.17. This article and the library are not affiliated with ISPRA.*

@@ -97,7 +97,7 @@ E poi ci sono due usi che vanno oltre lo script.
 
 *Come si distribuiscono i Comuni italiani nelle cinque classi. Dati: ISPRA IdroGEO, indicatori di rischio, CC BY 4.0.*
 
-**Un assistente AI che non inventa i numeri.** La libreria include un server MCP, un modo standard per dare a un assistente come Claude degli strumenti per leggere i dati: diciannove, dal pericolo in un punto alla classifica dei Comuni, fino a quanto fidarsi dei dati in un posto. La regola è una sola: i numeri vengono dai dati, le parole dal modello. Ogni risposta porta con sé la fonte, la licenza e l'ora in cui il dato è stato letto, e un controllo confronta ogni numero di un testo con i dati da cui è stato scritto: un numero che nessuno strumento ha restituito viene segnalato.
+**Un assistente AI che non inventa i numeri.** La libreria dà a un assistente come Claude diciannove funzioni per leggere i dati, dal pericolo in un punto alla classifica dei Comuni, fino a quanto fidarsi dei dati in un posto. La regola è una sola: i numeri vengono dai dati, le parole dal modello. Ogni risposta porta con sé la fonte, la licenza e l'ora in cui il dato è stato letto, e un controllo confronta ogni numero di un testo con i dati da cui è stato scritto: un numero che nessuna funzione ha restituito viene segnalato.
 
 L'ho messo alla prova con domande vere, la cui risposta giusta si ricalcola dai dati a ogni giro: quante persone vivono in pericolo alluvione a Bari, quante frane ha Trivento, che cosa dice la mappa su Venezia. In un primo giro di cinque domande l'assistente ha risposto bene a tutte e cinque e ha citato l'ISPRA ogni volta, per una spesa di 23 centesimi di dollaro. Ma non ha mai usato il controllo dei numeri, anche se le istruzioni glielo chiedevano: con una risposta di un solo numero, va dritto alla risposta. È il prossimo punto da migliorare.
 
@@ -124,5 +124,7 @@ Il codice è aperto, i dati sono aperti, i limiti sono scritti. Il resto lo cost
 **Per approfondire:** il [sito di ispra-idrogeo](https://agentengineering.it/ispra-idrogeo/), il [codice su GitHub](https://github.com/agent-engineering-studio/ispra-idrogeo), la pagina sul [riuso nella Pubblica Amministrazione](https://agentengineering.it/ispra-idrogeo/riuso/) e il [notebook di prova](https://github.com/agent-engineering-studio/ispra-idrogeo/tree/main/examples).
 
 **Partecipa:** hai trovato una trappola nei dati, o hai costruito qualcosa con ispra-idrogeo? Raccontalo nelle [discussioni su GitHub](https://github.com/orgs/agent-engineering-studio/discussions).
+
+*Aggiornamento del 29 novembre 2026.* Questa puntata descriveva un server MCP dentro ispra-idrogeo, e la prova delle cinque domande è stata fatta su quello. Dalla versione 0.17 il server non c'è più: la libreria si occupa solo dei dati, e le stesse diciannove letture sono funzioni Python (`ispra_idrogeo.facts`), con le regole per l'assistente scritte accanto (`ANSWER_RULES`). Il server per gli assistenti sarà uno solo, per tutto il progetto, ed è in preparazione. Che cosa è cambiato da allora è nell'[aggiornamento di questa puntata](/blog/stessa-frana-contata-due-volte-ispra-idrogeo/).
 
 *Dati © ISPRA — IdroGEO: inventario IFFI ed eventi CC BY-SA 4.0, mappa di pericolo frana 2024 e indicatori di rischio CC BY 4.0. Questo articolo e la libreria non sono affiliati all'ISPRA.*

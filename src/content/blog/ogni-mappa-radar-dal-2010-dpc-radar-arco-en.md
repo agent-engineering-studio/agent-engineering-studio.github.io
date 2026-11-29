@@ -1,6 +1,6 @@
 ---
 title: "Every radar map since 2010: the archive dpc-radar was missing"
-description: "An update to the first episode of the Open Data series. The Italian Civil Protection radar maps now have three archives: the one you keep, fifteen years of history, and the ARCO Data Hub from 2010 to ten minutes ago. How they work, which to use, and how dpc-radar 0.6 reads them."
+description: "An update to the first episode of the Open Data series. The Italian Civil Protection radar maps now have three archives: the one you keep, fifteen years of history, and the ARCO Data Hub from 2010 to ten minutes ago. How they work, which to use, and how dpc-radar reads them. Plus, since 0.7, a library that does data only."
 pubDate: 2026-11-28
 author: "Giuseppe Zileni"
 tags: ["open-data", "dpc-radar", "civil-protection", "weather", "python"]
@@ -17,7 +17,7 @@ In the first episode I wrote that the Italian Civil Protection Department keeps 
 
 He was right. On 28 November 2026 I asked that archive for the rain map of 3 a.m. on 10 October, the night of Melito di Porto Salvo, and compared it with the one I had saved from the Department's API. They are the same, pixel by pixel.
 
-This episode is about what that archive holds and how to read it with version 0.6 of dpc-radar.
+This episode is about what that archive holds and how to read it with version 0.6 of dpc-radar. At the end, one thing the library no longer does since 0.7.
 
 ## The data in brief
 
@@ -116,6 +116,22 @@ With version 0.6 the library reads the rain of the past from three archives. The
 **The ARCO Data Hub.** It is the one this episode is about: from 2010 to a few minutes ago, with nothing to download, one map at a time, with an account. It covers the same years as the history and goes beyond them, and it adds the products that describe the storm in height. It does not hold the "Merging".
 
 So which one. To know how much really fell in the last weeks, corrected with the gauges, you need your own archive. To study years of storms without depending on the network, the history on your disk. To look at any day, yesterday included, or at the products in height, the ARCO Data Hub. The three live in the library's own folder, shared with the other libraries of the project, and `dpc-radar init` downloads in one go what it takes to work offline.
+
+## One thing less: the server for assistants
+
+The first episode described an MCP server inside dpc-radar: a standard way to give an assistant like Claude tools to read the rain. Since version 0.7 it is gone.
+
+Nothing it did has disappeared. The eight tools were already methods of a class of the library, `Facts`, and they stay there: the rain at a point, over an area, the storms under way, the rain of the next hour, the official alert, how rare a rain is, which radars are on. Every answer still says which map it comes from. The instructions the server gave the model are now a constant of the library, `ANSWER_RULES`: numbers come from the maps, a gap is not a zero, nothing here is an alert.
+
+```python
+from dpc_radar import RadarClient
+from dpc_radar.facts import ANSWER_RULES, Facts
+
+async with RadarClient() as radar:
+    print(await Facts(radar).rain_at(15.55, 38.19, hours=3))  # Messina, last three hours
+```
+
+The reason is order. The project has ten libraries, and each had its own server: ten programs to start and configure for a single assistant. Now the libraries handle the data. The server for assistants will be a single one, in Limen's AI module, and will call these functions: it is being built. Meanwhile, whoever used `dpc-radar mcp` can build their own on `Facts` in a few lines.
 
 ## The limits, stated plainly
 

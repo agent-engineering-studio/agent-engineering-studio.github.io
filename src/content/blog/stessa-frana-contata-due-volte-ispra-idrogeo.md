@@ -1,6 +1,6 @@
 ---
 title: "La stessa frana, contata due volte: che cosa è cambiato in ispra-idrogeo"
-description: "Aggiornamento della puntata sui dati ISPRA IdroGEO. Le frane presenti in due archivi, i posti dove l'inventario è scarso per il pericolo mappato, l'ora da dare a una frana che ha solo il giorno, e una mappa per i Comuni più leggibile."
+description: "Aggiornamento della puntata sui dati ISPRA IdroGEO. Le frane presenti in due archivi, i posti dove l'inventario è scarso per il pericolo mappato, l'ora da dare a una frana che ha solo il giorno, che cosa l'ha fatta scendere, una mappa per i Comuni più leggibile, e una libreria che ora fa solo i dati."
 pubDate: 2026-11-28
 author: "Giuseppe Zileni"
 tags: ["open-data", "ispra-idrogeo", "ispra", "frane", "dissesto-idrogeologico", "python"]
@@ -16,7 +16,7 @@ Il 28 novembre 2026 ho contato le frane italiane datate al giorno dal 2018 in po
 
 Centotredici frane contate doppie, il 3,6%. Non è un numero che cambia la storia. Ma chi verifica una soglia di pioggia su quelle frane le stava pesando il doppio, senza saperlo.
 
-Questo è un aggiornamento della [puntata su ispra-idrogeo](/blog/frane-pericolo-idrogeologico-ispra-idrogeo/), la libreria aperta che legge i dati dell'ISPRA su frane e pericolo. Da allora la libreria è passata dalla versione 0.10 alla 0.15. Racconto le quattro cose che ho imparato dai dati, e che cosa è cambiato per chi la usa.
+Questo è un aggiornamento della [puntata su ispra-idrogeo](/blog/frane-pericolo-idrogeologico-ispra-idrogeo/), la libreria aperta che legge i dati dell'ISPRA su frane e pericolo. Da allora la libreria è passata dalla versione 0.10 alla 0.17. Racconto le cose che ho imparato dai dati, e che cosa è cambiato per chi la usa.
 
 ## Il dato in breve
 
@@ -54,6 +54,10 @@ Ora un Comune si giudica dalla sua provincia. La provincia di Salerno ha 28,4 fr
 
 È l'ultimo momento in cui può essere successa. Il limite è scritto: se la frana è scesa alle tre del mattino, la pioggia del pomeriggio entra nel conto anche se è caduta dopo.
 
+**Che cosa ha fatto scendere una frana.** Per molte frane datate l'inventario segna anche la causa, e quale delle cause l'ha innescata. Dalla versione 0.16 la libreria la legge: pioggia, terremoto, lavori, altro, o sconosciuta. Il 28 novembre il 43% delle frane datate al giorno indicava una causa scatenante, e in quattro casi su cinque era la pioggia. Gli eventi dell'altro archivio non ne hanno nessuna. La lettura è fatta con una tabella di codici, non con un modello. Due trappole sono scritte accanto: lo stesso campo vale a volte vero e falso, a volte il testo «true» e «false», e un codice, il 65, non è nell'elenco dei codici.
+
+Conta per chi verifica una soglia di pioggia. Una frana scesa per un terremoto o per uno scavo non dice niente sulla pioggia, e ora si può togliere dal conto.
+
 **Un numero vero detto della cosa sbagliata.** Nella prima puntata scrivevo che il controllo sui testi di un assistente AI verifica che un numero esista nei dati, non che sia detto della cosa giusta. «Bari ha 4.038 residenti» passava, perché 4.038 esiste: sono le persone in pericolo alluvione. Ora c'è un secondo controllo che legge di che cosa si parla. Su 18 risposte etichettate a mano, il primo controllo trovava 0 scambi su 6. Con il secondo, 5 su 6, e nessun falso allarme sulle 8 risposte buone.
 
 ## Che cosa ci costruisci
@@ -82,13 +86,23 @@ for frana in frane[:3]:
     print(frana.start, instant_utc(frana))  # il giorno, e l'istante in UTC
 ```
 
-Tre cose sono cambiate per chi costruisce.
+Quattro cose sono cambiate per chi costruisce.
 
 **Record semplici.** Ogni frana datata esce anche come un record di soli tipi di base, con sedici chiavi fisse, e come evento di uno schema comune alle altre librerie del progetto. Un programma può unire le frane dell'ISPRA alla pioggia del radar senza conoscere le classi di nessuna delle due. Un test controlla che la libreria non importi le altre: ognuna sta in piedi da sola.
 
 **Tutto in un comando.** `idrogeo init` scarica i dati nazionali che servono per lavorare senza rete, e richiede solo i file che l'ISPRA ha cambiato.
 
-**Una mappa più leggibile per i Comuni.** La mappa per il sito di un Comune ora occupa tutta la finestra. Accanto restano le due classi di predisposizione, e il resto sta in quattro schede: persone e beni esposti, frane, dati, assistenti AI. L'ultima spiega come fare le stesse domande a un assistente. La pagina, da parte sua, non usa nessun modello: mostra solo i dati.
+**Una mappa più leggibile per i Comuni.** La mappa per il sito di un Comune ora occupa tutta la finestra. Accanto restano le due classi di predisposizione, e il resto sta in quattro schede: persone e beni esposti, frane, dati, assistenti AI. L'ultima spiega come fare le stesse domande a un assistente. La pagina, da parte sua, non usa nessun modello: mostra solo i dati. E quando l'ISPRA è lenta non si blocca più: legge l'Italia una volta l'ora, e dopo venti secondi dice «non ancora disponibile» invece di far aspettare. Il 28 novembre una richiesta aveva aspettato più di 280 secondi.
+
+**Niente più server per gli assistenti.** La prima puntata raccontava un server MCP dentro la libreria: diciannove strumenti che un assistente come Claude poteva chiamare. Dalla versione 0.17 non c'è più. La libreria si occupa solo dei dati, e quelle diciannove letture sono funzioni Python, in `ispra_idrogeo.facts`, ciascuna con la fonte e l'ora della lettura. Accanto ci sono le regole da dare al modello, `ANSWER_RULES`, e il controllo dei numeri di un testo, `check_answer`. Il server per gli assistenti sarà uno solo per tutte le librerie del progetto, nel modulo AI di Limen, e chiamerà queste funzioni: è in preparazione. Un costo c'è: la prova delle domande vere, quella dei 23 centesimi, girava sul vecchio server, ed è stata tolta con lui. Andrà rifatta sul server nuovo.
+
+```python
+from ispra_idrogeo import IdroGEO
+from ispra_idrogeo.facts import ANSWER_RULES, landslides_near
+
+async with IdroGEO() as idrogeo:
+    vicine = await landslides_near(idrogeo, 40.74, 13.90, radius_m=1000)  # Casamicciola
+```
 
 ## I limiti, detti chiaramente
 
@@ -100,11 +114,13 @@ Tre cose sono cambiate per chi costruisce.
 
 **Le misure sulla pioggia vanno rifatte.** Limen, il progetto che unisce pioggia, soglie e pericolo, usa già le frane senza gemelle. La sua misura pubblicata della soglia sul radar è però del 23 novembre, con le 113 frane doppie dentro. Va rilanciata.
 
+**La prova dell'assistente non c'è più.** Fino al server nuovo, nessuna misura dice quanto bene un assistente risponde con queste funzioni.
+
 **Non è un sistema di allerta.** Come prima: nessuna pioggia, nessuna allerta. Vale il bollettino di criticità della Protezione Civile e della Regione.
 
 ## Perché ne vale la pena
 
-Un inventario pubblico vale di più quando si sa quanto fidarsi, posto per posto. In questo mese non ho aggiunto dati: ho aggiunto tre frasi che i dati permettevano di scrivere. Queste due frane sono probabilmente la stessa. Qui le frane censite sono poche per il pericolo mappato. Questa frana ha solo il giorno, e l'ora è una convenzione.
+Un inventario pubblico vale di più quando si sa quanto fidarsi, posto per posto. In questo mese non ho aggiunto dati: ho aggiunto quattro frasi che i dati permettevano di scrivere. Queste due frane sono probabilmente la stessa. Qui le frane censite sono poche per il pericolo mappato. Questa frana ha solo il giorno, e l'ora è una convenzione. Questa frana l'ha fatta scendere la pioggia, secondo chi l'ha rilevata.
 
 Sono frasi piccole. Ma chi studia una soglia di pioggia in Sardegna, o prepara il piano di protezione civile a Cagliari, ora le trova scritte accanto al numero.
 
@@ -114,4 +130,4 @@ Sono frasi piccole. Ma chi studia una soglia di pioggia in Sardegna, o prepara i
 
 **Partecipa:** conosci un Comune dove la nota sull'inventario scarso sbaglia? Raccontalo nelle [discussioni su GitHub](https://github.com/orgs/agent-engineering-studio/discussions).
 
-*Dati © ISPRA — IdroGEO: inventario IFFI ed eventi CC BY-SA 4.0, mappa di pericolo frana 2024 e indicatori di rischio CC BY 4.0. Conteggi del 28 novembre 2026. Questo articolo e la libreria non sono affiliati all'ISPRA.*
+*Dati © ISPRA — IdroGEO: inventario IFFI ed eventi CC BY-SA 4.0, mappa di pericolo frana 2024 e indicatori di rischio CC BY 4.0. Conteggi del 28 novembre 2026, libreria 0.17. Questo articolo e la libreria non sono affiliati all'ISPRA.*
