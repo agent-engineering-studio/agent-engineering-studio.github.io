@@ -9,7 +9,7 @@ project:
   name: "dpc-radar"
   repo: "https://github.com/agent-engineering-studio/dpc-radar"
   docs: "https://agentengineering.it/dpc-radar/"
-draft: true
+draft: false
 lang: "en"
 ---
 

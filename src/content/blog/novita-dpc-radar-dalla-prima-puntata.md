@@ -9,7 +9,7 @@ project:
   name: "dpc-radar"
   repo: "https://github.com/agent-engineering-studio/dpc-radar"
   docs: "https://agentengineering.it/dpc-radar/"
-draft: true
+draft: false
 ---
 
 La [prima puntata](/blog/pioggia-radar-protezione-civile-dpc-radar/) di questa rubrica è uscita il 18 novembre e raccontava la versione 0.3 di dpc-radar. Undici giorni dopo la libreria è alla 0.7. Quattro versioni in meno di due settimane sono tante, e alcune cambiano cose che quella puntata dava per certe.
