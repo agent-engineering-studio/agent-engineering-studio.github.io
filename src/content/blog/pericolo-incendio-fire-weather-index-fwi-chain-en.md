@@ -55,6 +55,8 @@ From the three codes and the wind come three more numbers, and the last is the F
 
 **The hour matters.** "Noon" is the sun's, which in Italy falls around 11 universal time. In Limen, reading the weather at that hour instead of an hour later, the mean gap from the FWI of Copernicus came down from 3.2 to 1.3 points too high, and the days in the same class rose from 51 to 56%. It was measured between 15 September and 14 October 2026.
 
+**A missing hour is not a dry hour.** A model's weather comes hour by hour, and the noon reading has to be taken from it. Limen took the nearest hour, however far: in one test case, 5 in the morning counted as noon. And it summed the rain of the hours that were there, so a missing hour counted as an hour without rain. Since version 1.3 the library takes this reading itself, and always says which hour it read and how many hours of rain are missing. How far from noon to accept, and how many missing hours, is up to the user: there is no default.
+
 **The same number does not mean the same everywhere.** An FWI of 30 is an ordinary August day in Sicily and a rare day in the Alps. The class is a convention. To know whether a value is unusual in a place you need its history: the library sums up years of chain in 21 numbers per month and says where today's value falls.
 
 ## What you can build
@@ -101,7 +103,7 @@ On top of this there are three uses.
 
 **It does not see the fuel, the slope, the ignition.** A meadow and a pine wood with the same weather have the same index.
 
-**It does not give the same digits as the reference implementation, and until yesterday we said it did.** The documentation claimed the library was verified against cffdrs, the reference package in R, to nine decimal places. That was not accurate: those values were our own. Measured on the 48 test days, the difference reaches 0.25 FWI points. The cause is known: two constants printed differently in the program of 1985 and in the report of 1987. With those two constants changed, the digits agree: since version 1.4.0 that is an option, for whoever wants cffdrs's digits. The default stays the report. The danger class is the same on all 48 days. The documentation has been corrected, and the comparison now runs on every change.
+**It does not give the same digits as the reference implementation, and until yesterday we said it did.** The documentation claimed the library was verified against cffdrs, the reference package in R, to nine decimal places. That was not accurate: those values were our own. Measured on the 48 test days, the difference reaches 0.25 FWI points. The cause is known: two constants printed differently in the program of 1985 and in the report of 1987. With those two constants changed, the digits agree: since version 1.4.0 that is an option, for whoever wants cffdrs's digits. The default stays the report. The danger class is the same on all 48 days. The documentation has been corrected, and the comparison now runs on every change. The cffdrs test files are no longer in the repository: they are under the GPL-2 licence, and the library is Apache-2.0. The benchmark downloads them from a fixed address and refuses a file different from the one recorded. With no network the comparison reads "skipped", never "passed".
 
 ![Two FWI curves on top of each other for 48 days and, below, their difference, never above 0.25 points](https://raw.githubusercontent.com/agent-engineering-studio/fwi-chain/main/docs/images/blog/against-cffdrs-en.png)
 

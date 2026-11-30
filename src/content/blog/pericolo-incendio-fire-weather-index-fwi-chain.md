@@ -54,6 +54,8 @@ Dai tre codici e dal vento escono altri tre numeri, e l'ultimo è l'FWI. EFFIS l
 
 **L'ora conta.** «Mezzogiorno» è quello del sole, che in Italia cade verso le 11 del tempo universale. In Limen, leggendo il meteo a quell'ora invece che un'ora dopo, lo scarto medio dall'FWI di Copernicus è sceso da 3,2 a 1,3 punti in più, e i giorni nella stessa classe sono saliti dal 51 al 56%. È una misura fatta fra il 15 settembre e il 14 ottobre 2026.
 
+**Un'ora che manca non è un'ora asciutta.** Il meteo di un modello arriva ora per ora, e da lì bisogna ricavare la lettura di mezzogiorno. Limen prendeva l'ora più vicina, anche se era lontana: in un caso di prova, le 5 del mattino valevano come mezzogiorno. E sommava la pioggia delle ore che c'erano, così un'ora mancante contava come un'ora senza pioggia. Dalla versione 1.3 la libreria fa questa lettura da sé, e dice sempre quale ora ha letto e quante ore di pioggia mancano. Quanto lontano da mezzogiorno accettare, e quante ore mancanti, lo decide chi la usa: non c'è un valore predefinito.
+
 **Lo stesso numero non vuol dire lo stesso dappertutto.** Un FWI di 30 è un giorno d'agosto qualunque in Sicilia e un giorno raro sulle Alpi. La classe è una convenzione. Per sapere se un valore è insolito in un posto serve la sua storia: la libreria riassume anni di catena in 21 numeri per mese e dice a che punto cade il valore di oggi.
 
 ## Che cosa ci costruisci
@@ -100,7 +102,7 @@ Sopra questo ci sono tre usi.
 
 **Non vede il combustibile, la pendenza, l'innesco.** Un prato e una pineta con lo stesso meteo hanno lo stesso indice.
 
-**Non dà le stesse cifre dell'implementazione di riferimento, e fino a ieri dicevamo di sì.** La documentazione sosteneva che la libreria fosse verificata su cffdrs, il pacchetto di riferimento in R, fino a nove cifre decimali. Non era esatto: quei valori erano i nostri. Misurata sui 48 giorni di prova, la differenza arriva a 0,25 punti di FWI. La causa è nota: due costanti stampate in modo diverso nel programma del 1985 e nel rapporto del 1987. Con quelle due costanti cambiate, le cifre coincidono: dalla versione 1.4.0 è un'opzione, per chi vuole le cifre di cffdrs. Il valore predefinito resta il rapporto. La classe di pericolo è la stessa in tutti i 48 giorni. La documentazione è stata corretta, e il confronto ora gira a ogni modifica.
+**Non dà le stesse cifre dell'implementazione di riferimento, e fino a ieri dicevamo di sì.** La documentazione sosteneva che la libreria fosse verificata su cffdrs, il pacchetto di riferimento in R, fino a nove cifre decimali. Non era esatto: quei valori erano i nostri. Misurata sui 48 giorni di prova, la differenza arriva a 0,25 punti di FWI. La causa è nota: due costanti stampate in modo diverso nel programma del 1985 e nel rapporto del 1987. Con quelle due costanti cambiate, le cifre coincidono: dalla versione 1.4.0 è un'opzione, per chi vuole le cifre di cffdrs. Il valore predefinito resta il rapporto. La classe di pericolo è la stessa in tutti i 48 giorni. La documentazione è stata corretta, e il confronto ora gira a ogni modifica. I file di prova di cffdrs non stanno più nel repository: sono sotto licenza GPL-2, la libreria è Apache-2.0. Il banco di prova li scarica da un indirizzo fisso e rifiuta un file diverso da quello registrato. Senza rete il confronto risulta «saltato», mai «superato».
 
 ![Due curve dell'FWI sovrapposte per 48 giorni e, sotto, la loro differenza, che non supera 0,25 punti](https://raw.githubusercontent.com/agent-engineering-studio/fwi-chain/main/docs/images/blog/against-cffdrs-it.png)
 
