@@ -13,7 +13,7 @@ draft: false
 lang: "en"
 ---
 
-*Before we start, what is new since the first episode.* Since the [episode on the Civil Protection radars](/en/blog/pioggia-radar-protezione-civile-dpc-radar/), dpc-radar has gone from version 0.3 to 0.7. The radar maps are not gone after five months, as I wrote: an archive keeps them since 2010, and the library reads it. The 2010-2025 history downloads in a few hours instead of days. A new check finds true numbers said of the wrong thing. And the library no longer has a server for assistants: it does data only. It is all in the [update to the first episode](/en/blog/novita-dpc-radar-dalla-prima-puntata/). It matters here for one reason: the rain of the past is what you compare with the dated landslides this episode is about.
+*Before we start, what is new since the first episode.* Since the [episode on the Civil Protection radars](/en/blog/pioggia-radar-protezione-civile-dpc-radar/), dpc-radar has gone from version 0.3 to 0.7. The radar maps are not gone after five months, as I wrote: an archive keeps them since 2010, and the library reads it. The 2010-2025 history downloads in a few hours instead of days. A new check finds true numbers said of the wrong thing. And the library no longer has a server for assistants: it does data only. What is new in both libraries, with an example that joins them, is in the [update to the first two episodes](/en/blog/pioggia-prima-della-frana-dpc-radar-ispra-idrogeo/). It matters here for one reason: the rain of the past is what you compare with the dated landslides this episode is about.
 
 On 26 November 2022, just after five in the morning, a mudflow came down Mount Epomeo onto Casamicciola Terme, on the island of Ischia. Twelve people died.
 
