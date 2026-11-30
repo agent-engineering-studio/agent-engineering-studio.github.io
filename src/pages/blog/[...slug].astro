@@ -20,6 +20,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const projects = [post.data.project ?? []].flat();
 
 const formatDate = (d: Date) =>
   d.toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -58,16 +59,16 @@ const enHref = enCounterpart ? `/en/blog/${post.id}` : null;
       <div class="tags">
         {post.data.tags.map(tag => <span class="tag">{tag}</span>)}
       </div>
-      {post.data.project && (
-        <div class="project-box">
-          <span class="project-box__label">Il progetto</span>
-          <span class="project-box__name">{post.data.project.name}</span>
-          {post.data.project.docs && (
-            <a href={post.data.project.docs} class="project-box__link project-box__link--main">Sito e documentazione &rarr;</a>
-          )}
-          <a href={post.data.project.repo} target="_blank" rel="noopener noreferrer" class="project-box__link">Codice su GitHub</a>
-        </div>
-      )}
+      {projects.map(project => (
+          <div class="project-box">
+            <span class="project-box__label">Il progetto</span>
+            <span class="project-box__name">{project.name}</span>
+            {project.docs && (
+              <a href={project.docs} class="project-box__link project-box__link--main">Sito e documentazione &rarr;</a>
+            )}
+            <a href={project.repo} target="_blank" rel="noopener noreferrer" class="project-box__link">Codice su GitHub</a>
+          </div>
+      ))}
     </div>
   </header>
 

@@ -1,6 +1,12 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const projectSchema = z.object({
+  name: z.string(),
+  repo: z.string().url(),
+  docs: z.string().url().optional(),
+});
+
 const blog = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
   schema: z.object({
@@ -14,11 +20,8 @@ const blog = defineCollection({
     /** Rubrica a cui appartiene l'articolo (es. 'opendata'). Facoltativo. */
     series: z.string().optional(),
     /** Progetto open source raccontato dall'articolo: repository e sito GitHub Pages. */
-    project: z.object({
-      name: z.string(),
-      repo: z.string().url(),
-      docs: z.string().url().optional(),
-    }).optional(),
+    /** Uno o più progetti: un aggiornamento comune a più librerie li elenca tutti. */
+    project: z.union([projectSchema, z.array(projectSchema).min(1)]).optional(),
   }),
 });
 

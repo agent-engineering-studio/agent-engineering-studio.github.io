@@ -6,9 +6,12 @@ author: "Giuseppe Zileni"
 tags: ["open-data", "dpc-radar", "ispra-idrogeo", "protezione-civile", "ispra", "frane", "meteo", "python"]
 series: "opendata"
 project:
-  name: "dpc-radar"
-  repo: "https://github.com/agent-engineering-studio/dpc-radar"
-  docs: "https://agentengineering.it/dpc-radar/"
+  - name: "dpc-radar"
+    repo: "https://github.com/agent-engineering-studio/dpc-radar"
+    docs: "https://agentengineering.it/dpc-radar/"
+  - name: "ispra-idrogeo"
+    repo: "https://github.com/agent-engineering-studio/ispra-idrogeo"
+    docs: "https://agentengineering.it/ispra-idrogeo/"
 draft: false
 ---
 
