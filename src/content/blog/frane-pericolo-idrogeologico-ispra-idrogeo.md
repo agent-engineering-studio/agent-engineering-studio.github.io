@@ -15,27 +15,23 @@ project:
 draft: false
 ---
 
-*Puntata aggiornata il 30 novembre 2026.* In fondo trovi l'[aggiornamento](#aggiornamento-del-30-novembre-la-pioggia-prima-della-frana): le novità di ispra-idrogeo e di dpc-radar, la libreria della [prima puntata](/blog/pioggia-radar-protezione-civile-dpc-radar/), con un esempio che le unisce, la pioggia caduta prima di ogni frana.
+*Aggiornata il 30 novembre 2026: in fondo trovi [la pioggia caduta prima di ogni frana](#aggiornamento-del-30-novembre-la-pioggia-prima-della-frana), con le novità di ispra-idrogeo e dpc-radar.*
 
-Il 26 novembre 2022, poco dopo le cinque del mattino, una colata di fango scese dal monte Epomeo su Casamicciola Terme, a Ischia. Morirono dodici persone.
+Il 26 novembre 2022 una colata di fango scese dal monte Epomeo su Casamicciola Terme, a Ischia, e uccise dodici persone. In quel Comune l'inventario nazionale delle frane ne contava già 213. La mappa sapeva **dove**. Non poteva sapere **quando**.
 
-Su quel Comune l'inventario nazionale delle frane ne aveva già censite 213. La mappa diceva da tempo **dove** la montagna era già scesa. Non poteva dire **quando** sarebbe successo di nuovo.
-
-Questa differenza, tra dove e quando, è il filo di questa seconda puntata. Il dato è dell'ISPRA, è pubblico e gratuito, e racconta il dissesto idrogeologico italiano meglio di quasi ogni altra fonte. Bisogna solo sapere che cosa dice, e che cosa no.
-
-È anche un modo diverso di guardare il territorio. La [prima puntata](/blog/pioggia-radar-protezione-civile-dpc-radar/), sui radar della Protezione Civile, raccontava un monitoraggio in tempo reale: la pioggia misurata ogni cinque minuti, mentre cade, che dice che cosa sta succedendo adesso. L'inventario delle frane e le mappe di pericolo sono l'opposto: cambiano in anni, non in minuti, e dicono dove il suolo è già fragile. Il radar risponde al quando, l'ISPRA al dove. Nessuno dei due, da solo, basta a prevedere una frana.
+È questa la differenza da tenere a mente. Nella [prima puntata](/blog/pioggia-radar-protezione-civile-dpc-radar/) il radar della Protezione Civile ci diceva quanto piove, ogni cinque minuti. I dati dell'ISPRA raccontano l'altra metà: dove il suolo è già fragile. Sono pubblici, gratuiti, e sono il ritratto più completo del dissesto italiano. Basta sapere che cosa dicono, e che cosa no.
 
 ## Il dato in breve
 
-L'ISPRA, l'istituto nazionale per l'ambiente, pubblica sulla piattaforma **IdroGEO** tre cose diverse.
+L'[ISPRA](https://www.isprambiente.gov.it/), l'istituto nazionale per l'ambiente, pubblica sulla piattaforma **[IdroGEO](https://idrogeo.isprambiente.it/)** tre cose diverse.
 
-La prima è l'**Inventario dei Fenomeni Franosi in Italia**, IFFI: tutte le frane che l'ISPRA e le Regioni hanno trovato e cartografato in decenni di rilievi. Oggi sono **721.457**. Ogni frana ha un punto, spesso un contorno, il tipo di movimento e il Comune.
+La prima è l'**[Inventario dei Fenomeni Franosi in Italia](https://www.progettoiffi.isprambiente.it/)**, IFFI: tutte le frane che l'ISPRA e le Regioni hanno trovato e cartografato in decenni di rilievi. Oggi sono **721.457**. Ogni frana ha un punto, spesso un contorno, il tipo di movimento e il Comune.
 
-La seconda sono le **mappe di pericolo**, cioè dove il terreno può franare o i fiumi possono esondare. Le disegnano le Autorità di bacino nei Piani di Assetto Idrogeologico, i PAI, in classi da P1 (moderato) a P4 (molto elevato). L'ISPRA le unisce in mappe nazionali chiamate mosaicature. Secondo l'ultima, del 2024, il **9,5% dell'Italia** è in pericolo frana elevato o molto elevato.
+La seconda sono le **mappe di pericolo**, cioè dove il terreno può franare o i fiumi possono esondare. Le disegnano le Autorità di bacino nei Piani di Assetto Idrogeologico, i PAI, in classi da P1 (moderato) a P4 (molto elevato). L'ISPRA le unisce in mappe nazionali chiamate mosaicature. Secondo [l'ultima, del 2024](https://www.isprambiente.gov.it/it/pubblicazioni/rapporti/dissesto-idrogeologico-in-italia-pericolosita-e-indicatori-di-rischio-edizione-2024), il **9,5% dell'Italia** è in pericolo frana elevato o molto elevato.
 
-La terza sono gli **indicatori di rischio**: incrociando le mappe con il censimento, l'ISPRA conta le persone, gli edifici e i beni culturali in ogni classe di pericolo, Comune per Comune. In pericolo frana elevato o molto elevato vivono **1,28 milioni** di persone. In aree che possono allagarsi una volta ogni 100-200 anni, **6,8 milioni**.
+La terza sono gli **[indicatori di rischio](https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/dissesto-idrogeologico/indicatori-di-rischio)**: incrociando le mappe con il censimento, l'ISPRA conta le persone, gli edifici e i beni culturali in ogni classe di pericolo, Comune per Comune. In pericolo frana elevato o molto elevato vivono **1,28 milioni** di persone. In aree che possono allagarsi una volta ogni 100-200 anni, **6,8 milioni**.
 
-Non serve un account né una chiave. Le licenze vanno lette bene, perché non sono tutte uguali: l'inventario delle frane è **CC BY-SA 4.0**, con una citazione diversa per ogni Regione, e chi pubblica dati derivati li deve condividere con la stessa licenza. La mappa di pericolo 2024 e gli indicatori sono **CC BY 4.0**, più liberi.
+Non serve un account né una chiave. Le licenze vanno lette bene, perché non sono tutte uguali: l'inventario delle frane è **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it)**, con una citazione diversa per ogni Regione, e chi pubblica dati derivati li deve condividere con la stessa licenza. La mappa di pericolo 2024 e gli indicatori sono **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it)**, più liberi.
 
 ![L'inventario IFFI regione per regione: una casella per Regione, colorata per frane ogni 100 km²](https://raw.githubusercontent.com/agent-engineering-studio/ispra-idrogeo/main/docs/images/map.svg)
 
@@ -71,24 +67,53 @@ E un caso che fa capire i tempi: il 10 ottobre 2026 un nubifragio ha colpito Mel
 
 ## Che cosa ci costruisci
 
-**[ispra-idrogeo](https://agentengineering.it/ispra-idrogeo/)** è una libreria Python aperta, con licenza Apache-2.0, che fa il lavoro noioso e tiene il conto delle trappole: scarica i file nazionali e li aggiorna solo quando l'ISPRA li cambia, legge gli indicatori di ogni Comune, interroga le mappe in un punto.
+Tutto quello che ho raccontato finora si può leggere su IdroGEO, con il browser. Il problema arriva quando servono risposte precise, o tante: il pericolo di cento indirizzi, i numeri di tutti i Comuni di una provincia, le frane con una data per uno studio. A mano vuol dire cliccare sulla mappa un punto alla volta, scaricare file da un gigabyte e decifrare colonne piene di codici.
+
+**[ispra-idrogeo](https://agentengineering.it/ispra-idrogeo/)** fa questo lavoro al posto tuo. È un programma gratuito e aperto, scritto in Python con licenza Apache-2.0: gli fai una domanda, lui chiede i dati all'ISPRA e ti dà la risposta già pronta, con la fonte accanto. Si installa con una riga:
 
 ```bash
 pip install ispra-idrogeo
 ```
 
-C'è anche un comando, `idrogeo`. Per sapere il pericolo sulle colline sopra Sarno:
+Poi si usa con il comando `idrogeo`, oppure dentro un proprio programma. Ecco le domande a cui risponde, con le risposte vere su Sarno, il paese della colata del 1998.
+
+**Questo posto è in una zona di pericolo?** Si danno le coordinate di un punto, per esempio una casa o un cantiere:
 
 ```bash
 idrogeo hazard 40.829 14.617
-# pericolo frana P4, Comune di Sarno, pendenza 12,3 gradi
 ```
 
-Sopra i dati di base, la libreria risponde alle domande che vengono subito dopo:
+La risposta, in parole: pericolo frana **P4**, la classe più alta. Il punto non è in un'area a pericolo alluvione. Comune di Sarno, pendenza 12,3 gradi. Ci vuole circa un secondo, senza scaricare la mappa nazionale.
 
-- **quali frane hanno una data, e quanto è precisa?** Le raccoglie dall'inventario e dagli eventi, ciascuna con la precisione della data (ora, giorno o intervallo) e del punto, così uno studio può tenere solo quelle di cui si fida;
-- **quanto posso fidarmi dell'inventario in questo Comune?** Per ognuno dei 7.899 Comuni dice quante frane sono datate, quanto è aggiornato l'archivio e che cosa nessuno ha misurato;
-- **quando l'ISPRA ha cambiato questi file?** Lo chiede senza scaricarli: l'inventario si rigenera ogni giorno, le mappe di pericolo ogni qualche anno.
+**Ci sono frane qui vicino?**
+
+```bash
+idrogeo near 40.838 14.630
+```
+
+La più vicina è a 398 metri: una colata rapida, lo stesso tipo di frana del 1998, censita nel Comune confinante di Quindici. Il programma restituisce tutte le frane entro il raggio scelto, dalla più vicina, con la distanza misurata dal loro contorno vero.
+
+**Che cosa dicono i dati ufficiali del mio Comune?**
+
+```bash
+idrogeo report Sarno
+```
+
+Esce una pagina in italiano, pronta da leggere o da mettere sul sito: a Sarno il 43,4% del territorio è in pericolo frana elevato o molto elevato, ci vivono 1.109 persone su 30.652 e ci sono 348 edifici. In pericolo alluvione vivono altre 872 persone. Ogni numero viene controllato sui dati prima di essere scritto, e la pagina elenca le fonti con le loro licenze.
+
+**Quanto mi posso fidare di questi numeri, qui?**
+
+```bash
+idrogeo reliability comuni 65135
+```
+
+È la domanda che il sito non fa. A Sarno 14 frane su 53 hanno una data precisa al giorno. Dal 2018 l'inventario non ne ha datata nessuna. E il programma elenca anche quello che nessuno ha misurato, per esempio quanto sono precise le posizioni delle frane.
+
+**Che cosa è cambiato dall'ultima volta?** `idrogeo digest` dice quali file, quali frane e quali eventi l'ISPRA ha aggiornato. Chi tiene una copia dei dati, in un ufficio tecnico o in un sistema GIS, scarica solo quello che è cambiato: l'inventario si rigenera ogni giorno, le mappe di pericolo ogni qualche anno.
+
+**Quali frane hanno una data, e quanto è precisa?** È la domanda di chi studia il legame fra pioggia e frane. Il programma raccoglie le frane datate dall'inventario e dagli eventi, e per ognuna dice se si conosce l'ora, il giorno o solo un intervallo, così uno studio può tenere solo quelle di cui si fida.
+
+Chi lo usa, in pratica: il tecnico comunale che prepara il piano di protezione civile e vuole i numeri del suo territorio senza cercarli a mano; il ricercatore che deve sapere su quali frane contare; il giornalista che vuole controllare un dato in un minuto; lo sviluppatore che vuole mettere il pericolo di un indirizzo dentro un'applicazione.
 
 E poi ci sono due usi che vanno oltre lo script.
 
@@ -110,13 +135,13 @@ C'è anche un limite da dire: il controllo verifica che un numero esista nei dat
 
 ## I limiti, detti chiaramente
 
-**Non è un sistema di allerta.** La libreria non legge la pioggia: quella la misura [dpc-radar](https://agentengineering.it/dpc-radar/), dalla prima puntata. L'allerta ufficiale è il bollettino di criticità del Dipartimento della Protezione Civile e della Regione. La classe di predisposizione dice quanta parte del territorio è in pericolo, non se una frana sta per arrivare.
+**Non è un sistema di allerta.** La libreria non legge la pioggia: quella la misura [dpc-radar](https://agentengineering.it/dpc-radar/), dalla prima puntata. L'allerta ufficiale è il [bollettino di criticità](https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/) del Dipartimento della Protezione Civile e della Regione. La classe di predisposizione dice quanta parte del territorio è in pericolo, non se una frana sta per arrivare.
 
 **Una mappa di pericolo non è una perizia.** Non dice se una casa è sicura: per un edificio servono studi specifici e le carte ufficiali dell'Autorità di bacino.
 
 **L'inventario è incompleto in modo diseguale.** Dove ci sono poche frane censite può esserci poco pericolo, o poco rilievo. Il dato non distingue.
 
-**Le date sono poche.** Per questo, chi vuole unire le frane alla pioggia deve dichiarare quante ne ha usate e dove. In Agent Engineering Studio lo fa Limen, il progetto che mette insieme pioggia, soglie e pericolo: ispra-idrogeo gli dà le frane e la misura di quanto fidarsi, non prende decisioni al suo posto.
+**Le date sono poche.** Per questo, chi vuole unire le frane alla pioggia deve dichiarare quante ne ha usate e dove. In Agent Engineering Studio lo fa [Limen](https://agentengineering.it/limen/), il progetto che mette insieme pioggia, soglie e pericolo: ispra-idrogeo gli dà le frane e la misura di quanto fidarsi, non prende decisioni al suo posto.
 
 ## Perché ne vale la pena
 
@@ -126,7 +151,7 @@ Il codice è aperto, i dati sono aperti, i limiti sono scritti. Il resto lo cost
 
 ## Aggiornamento del 30 novembre: la pioggia prima della frana
 
-Il 22 ottobre 2019 una frana scese su un versante dell'Appennino in provincia di Genova. L'inventario nazionale la registra con il giorno e con una causa: la pioggia. Nelle 72 ore prima, in quel punto, il radar della Protezione Civile aveva misurato **502 millimetri**, con un'ora da 51.
+Il 22 ottobre 2019 una frana scese su un versante dell'Appennino in provincia di Genova. L'inventario nazionale la registra con il giorno e con una causa: la pioggia. Nelle 72 ore prima, in quel punto, il [radar della Protezione Civile](https://radar.protezionecivile.gov.it/) aveva misurato **502 millimetri**, con un'ora da 51.
 
 Quei due numeri vengono da due librerie diverse. La data e la causa da [ispra-idrogeo](https://agentengineering.it/ispra-idrogeo/), che legge l'inventario delle frane dell'ISPRA. La pioggia da [dpc-radar](/blog/pioggia-radar-protezione-civile-dpc-radar/), che legge i radar del Dipartimento della Protezione Civile. Erano le prime due puntate di questa rubrica: una diceva **quando** piove, l'altra **dove** il suolo è fragile.
 
@@ -145,13 +170,13 @@ In due settimane tutte e due sono cambiate molto. dpc-radar è passata dalla ver
 
 Le fonti sono le stesse delle prime puntate, con un'aggiunta importante.
 
-**Per la pioggia, gli archivi sono diventati tre.** Il primo è quello del «Merging», la pioggia corretta con i pluviometri: il Dipartimento la cancella dopo circa cinque mesi, e l'unico modo di averla nel tempo è salvarla ogni notte. Il secondo è lo **storico IT-DPC-SRI**, quindici anni di mosaico radar dal 2010 al 2025, pubblicato dalla Fondazione Bruno Kessler di Trento. Il terzo è nuovo: l'**ARCO Data Hub**, gestito dalla stessa Fondazione dentro il progetto europeo IT4LIA AI Factory, che conserva le mappe nazionali del radar dal 2010 a pochi minuti fa.
+**Per la pioggia, gli archivi sono diventati tre.** Il primo è quello del «Merging», la pioggia corretta con i pluviometri: il Dipartimento la cancella dopo circa cinque mesi, e l'unico modo di averla nel tempo è salvarla ogni notte. Il secondo è lo **[storico IT-DPC-SRI](https://doi.org/10.5281/zenodo.18637608)**, quindici anni di mosaico radar dal 2010 al 2025, pubblicato dalla [Fondazione Bruno Kessler](https://www.fbk.eu/) di Trento. Il terzo è nuovo: l'**[ARCO Data Hub](https://arcodatahub.com/)**, gestito dalla stessa Fondazione dentro il progetto europeo [IT4LIA AI Factory](https://it4lia-aifactory.eu/), che conserva le mappe nazionali del radar dal 2010 a pochi minuti fa.
 
 La nuova fonte l'ha segnalata un lettore. Nella prima puntata avevo scritto che le mappe sparivano dopo cinque mesi. Mi ha scritto che qualcuno le conserva tutte. Il 28 novembre ho chiesto all'ARCO Data Hub la mappa delle 3 del mattino del 10 ottobre, la notte di Melito di Porto Salvo, e l'ho confrontata con quella che avevo salvato io dalle API del Dipartimento. Sono uguali, quadretto per quadretto.
 
 Una differenza conta più delle altre: le API del Dipartimento sono aperte a chiunque, **l'ARCO Data Hub chiede un account gratuito** e l'iscrizione a ogni raccolta di dati. Chiede anche di avvisare prima di scaricare molto. La licenza è la stessa, CC BY-SA 4.0.
 
-**Per le frane, gli archivi sono due.** L'ISPRA pubblica sulla piattaforma IdroGEO l'Inventario dei Fenomeni Franosi in Italia (IFFI), con 721.457 frane, e un archivio più piccolo di eventi franosi. Inventario ed eventi sono CC BY-SA 4.0, la mappa di pericolo 2024 e gli indicatori di rischio CC BY 4.0. Nessun account.
+**Per le frane, gli archivi sono due.** L'ISPRA pubblica sulla piattaforma [IdroGEO](https://idrogeo.isprambiente.it/app/page/open-data) l'Inventario dei Fenomeni Franosi in Italia (IFFI), con 721.457 frane, e un archivio più piccolo di eventi franosi. Inventario ed eventi sono CC BY-SA 4.0, la mappa di pericolo 2024 e gli indicatori di rischio CC BY 4.0. Nessun account.
 
 ### Che cosa misura davvero
 
@@ -177,7 +202,7 @@ Il risultato più interessante è l'altro: i due archivi contengono quasi sempre
 
 ### Dove può ingannare
 
-**«Nessuna eco» non è «nessun dato».** La prima puntata diceva che un vuoto non è uno zero. Nelle mappe dell'ARCO Data Hub i vuoti sono due: il radar non guardava quel punto, oppure guardava e non c'era niente. Nella mappa delle 13:50 del 28 novembre il 49,8% dei quadretti era fuori dalla vista del radar, il 48,9% era visto e vuoto, solo l'1,3% aveva un'eco. La libreria tiene distinti i tre casi. Prima del 30 aprile 2026 però l'archivio scriveva «nessuna eco» come zero dBZ, che è anche un'eco debole vera: in quelle mappe i due casi non si separano più.
+**«Nessuna eco» non è «nessun dato».** La [prima puntata](/blog/pioggia-radar-protezione-civile-dpc-radar/) diceva che un vuoto non è uno zero. Nelle mappe dell'[ARCO Data Hub](https://arcodatahub.com/) i vuoti sono due: il radar non guardava quel punto, oppure guardava e non c'era niente. Nella mappa delle 13:50 del 28 novembre il 49,8% dei quadretti era fuori dalla vista del radar, il 48,9% era visto e vuoto, solo l'1,3% aveva un'eco. La libreria tiene distinti i tre casi. Prima del 30 aprile 2026 però l'archivio scriveva «nessuna eco» come zero dBZ, che è anche un'eco debole vera: in quelle mappe i due casi non si separano più.
 
 **Lo storico radar non è una serie sola.** Fino al 2017 il mosaico leggeva circa due terzi della pioggia che legge dal 2018. Una tendenza che attraversa quell'anno confronta due strumenti diversi. Una mappa su mille circa è guasta, 752 su 1.039.785, e la libreria la legge come «non misurata».
 
@@ -243,12 +268,7 @@ for frana in frane:
 
 L'ho eseguito il 30 novembre, con dpc-radar 0.7 e ispra-idrogeo 0.17. Le frane datate al giorno fra il 2018 e il 2025, senza gemelle, sono 3.030. Quelle che l'inventario dice scese per la pioggia, con il punto sulla mappa, sono **455**. Ecco quattro di loro, la più recente di ogni Regione:
 
-| Frana | Provincia | Istante usato (UTC) | Pioggia in 72 ore | Ora più piovosa | Ore non misurate |
-|---|---|---|---|---|---|
-| 22 ottobre 2019 | Genova | 22 ottobre, 22:00 | 502,2 mm | 51,0 mm | 0 |
-| 11 gennaio 2021 | Nuoro | 11 gennaio, 23:00 | 29,0 mm | 2,7 mm | 0 |
-| 29 febbraio 2024 | Vicenza | 29 febbraio, 23:00 | 101,7 mm | 6,5 mm | 0 |
-| 6 settembre 2025, ore 10:30 | Bolzano | 6 settembre, 08:00 | 10,6 mm | 6,8 mm | 1 |
+![Pioggia prima della frana: Genova, 22 ottobre 2019, 502,2 mm in 72 ore con un'ora da 51,0; Nuoro, 11 gennaio 2021, 29,0 mm; Vicenza, 29 febbraio 2024, 101,7 mm; Bolzano, 6 settembre 2025 alle 10:30, 10,6 mm con un'ora non misurata](/images/blog/pioggia-prima-della-frana.jpg)
 
 *Pioggia del solo radar, mediana dei nove quadretti intorno al punto. Dati: IT-DPC-SRI, FBK con il Dipartimento della Protezione Civile, CC BY-SA 4.0; ISPRA IdroGEO, IFFI, CC BY-SA 4.0.*
 
@@ -275,17 +295,13 @@ print(pioggia.sample([(8.93, 44.41)]))   # millimetri a Genova, oppure None
 
 Una mappa d'Italia si legge in circa mezzo secondo. Per non pesare su chi offre l'archivio, una richiesta si ferma a 288 mappe, cioè un giorno, salvo dirle esplicitamente di andare oltre.
 
-Altre quattro cose sono cambiate per chi costruisce.
+Altre tre cose sono cambiate per chi costruisce.
 
 **Record semplici, schema comune.** Ogni frana datata esce anche come un record di soli tipi di base, e come evento di uno schema comune alle librerie del progetto, `opendata-record/v2`. Un programma può unire le frane alla pioggia senza conoscere le classi di nessuna delle due.
 
 **Tutto in un comando.** `dpc-radar init` e `idrogeo init` scaricano ciò che serve per lavorare senza rete, e richiedono solo i file cambiati. I file finiscono in una cartella condivisa da tutte le librerie del progetto: chi ne usa più di una scarica una volta sola.
 
 **Una mappa più leggibile per i Comuni.** La mappa di ispra-idrogeo per il sito di un Comune ora occupa tutta la finestra, con quattro schede: persone e beni esposti, frane, dati, assistenti AI. E quando l'ISPRA è lenta non si blocca più: dopo venti secondi dice «non ancora disponibile». Il 28 novembre una richiesta aveva aspettato più di 280 secondi.
-
-**Niente più server per gli assistenti.** Le prime due puntate raccontavano un server MCP dentro ogni libreria: un modo standard per dare a un assistente come Claude gli strumenti per leggere i dati. Dalla 0.7 di dpc-radar e dalla 0.17 di ispra-idrogeo non c'è più. Non è sparito niente di quello che faceva: gli strumenti sono funzioni Python, in `dpc_radar.facts` e `ispra_idrogeo.facts`, ciascuna con la fonte e l'ora della lettura. Accanto ci sono le regole da dare al modello, `ANSWER_RULES`: i numeri vengono dai dati, un vuoto non è uno zero, niente qui è un'allerta.
-
-Il motivo è di ordine. Le librerie del progetto sono una decina, e ognuna aveva il suo server: troppi programmi da avviare per un assistente solo. Ora le librerie fanno i dati, e il server per gli assistenti è uno solo, in [limen-agents](https://agentengineering.it/limen-agents/), il modulo AI di Limen. Chiama queste stesse funzioni.
 
 ### I limiti, detti chiaramente
 
@@ -303,9 +319,9 @@ Il motivo è di ordine. Le librerie del progetto sono una decina, e ognuna aveva
 
 **Il controllo dei numeri lega un numero a una frase che conosce.** Una frase scritta con parole diverse riceve solo il controllo di prima.
 
-**Le misure vanno rifatte.** La misura della soglia sul radar pubblicata da Limen è del 23 novembre, con le 113 frane doppie dentro: va rilanciata. E la prova delle domande vere a un assistente girava sui vecchi server, ed è stata tolta con loro: andrà rifatta su limen-agents.
+**Le misure vanno rifatte.** La misura della soglia sul radar pubblicata da Limen è del 23 novembre, con le 113 frane doppie dentro: va rilanciata. E la prova delle domande vere a un assistente girava sui vecchi server, ed è stata tolta con loro: andrà rifatta su [limen-agents](https://agentengineering.it/limen-agents/).
 
-**Non è un sistema di allerta.** Né la pioggia né le frane lo sono. Vale il bollettino di criticità della Protezione Civile e della Regione.
+**Non è un sistema di allerta.** Né la pioggia né le frane lo sono. Vale il [bollettino di criticità](https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita/) della Protezione Civile e della Regione.
 
 ### Perché ne vale la pena
 
@@ -313,12 +329,10 @@ Sedici anni di mappe radar sono la memoria della pioggia di un Paese. Settecento
 
 In queste due settimane non sono arrivati dati nuovi sulle frane. Sono arrivate frasi che i dati permettevano di scrivere: queste due frane sono probabilmente la stessa, questa ha solo il giorno e l'ora è una convenzione, questa l'ha fatta scendere la pioggia secondo chi l'ha rilevata, qui le frane censite sono poche per il pericolo mappato. Sono frasi piccole, ma ora stanno scritte accanto al numero.
 
-E una parte di questo aggiornamento esiste perché un lettore ha corretto la prima puntata. È così che i dati aperti dovrebbero funzionare: qualcuno pubblica, qualcun altro sa una cosa in più, e il lavoro di tutti migliora.
-
 ---
 
 **Per approfondire:** il [sito di dpc-radar](https://agentengineering.it/dpc-radar/) e la [pagina dell'archivio ARCO](https://agentengineering.it/dpc-radar/api/arco/), il [sito di ispra-idrogeo](https://agentengineering.it/ispra-idrogeo/) e il suo [registro delle modifiche](https://agentengineering.it/ispra-idrogeo/changelog/), il codice su GitHub di [dpc-radar](https://github.com/agent-engineering-studio/dpc-radar) e di [ispra-idrogeo](https://github.com/agent-engineering-studio/ispra-idrogeo), l'[ARCO Data Hub](https://arcodatahub.com/). La prima puntata: [la pioggia dai radar](/blog/pioggia-radar-protezione-civile-dpc-radar/). La pagina sul [riuso nella Pubblica Amministrazione](https://agentengineering.it/ispra-idrogeo/riuso/).
 
-**Partecipa:** hai trovato una trappola nell'archivio radar, sai quale delle due descrizioni di SRT1 è giusta, o conosci un Comune dove la nota sull'inventario scarso sbaglia? Raccontalo nelle [discussioni su GitHub](https://github.com/orgs/agent-engineering-studio/discussions).
+**Partecipa:** [discussioni su GitHub](https://github.com/orgs/agent-engineering-studio/discussions).
 
 *Dati radar © Dipartimento della Protezione Civile; storico IT-DPC-SRI e ARCO Data Hub a cura della Fondazione Bruno Kessler in collaborazione con il Dipartimento, CC BY-SA 4.0. Dati © ISPRA — IdroGEO: inventario IFFI ed eventi CC BY-SA 4.0, mappa di pericolo frana 2024 e indicatori di rischio CC BY 4.0. Conteggi del 28 e del 30 novembre 2026, dpc-radar 0.7 e ispra-idrogeo 0.17. Questo articolo e le librerie non sono affiliati al Dipartimento, alla Fondazione o all'ISPRA.*
