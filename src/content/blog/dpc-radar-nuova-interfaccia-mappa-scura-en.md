@@ -34,6 +34,8 @@ The page is now dark, and the map fills the window.
 
 **The film becomes a bar.** At the bottom, the Play button runs the last thirteen radar frames. Above the slider, thirteen ticks: one per frame, taller when the frame has arrived, dashed when the Department did not publish it. Beside it, the source («radar only» or «Merging», the radar corrected with the rain gauges) and the Live button to go back to the newest.
 
+*Update of 3 December: Play no longer looks back. It shows the next 24 hours, from the radar to the weather model ICON-2I. The update on IRENE and ICON-2I in the Open Data column tells the story.*
+
 **The card of a place has an order.** On the right is what dpc-radar knows about the point that was clicked. At the top, large, how hard it rains now, coloured like the map. Below, the millimetres of the last 1, 3, 6, 12 and 24 hours: when one of these sums is rare for that place, coming back once in two years or more, its box turns orange and the sentence below says so, for example «67 mm in 6 h comes back here once in about 25 years». Then the next two hours, the official alert of the bulletin, and a ring that fills up as far as the radar sees that place well.
 
 **On a phone, one thing under the other.** The map takes two thirds of the screen, the legend hides, the film fits on one line. The card goes under the map.

@@ -1,15 +1,18 @@
 ---
-title: "A model that learned the rain: IRENE put to the test of the radar"
-description: "An update to the first episode of the Open Data column. IRENE, the learned nowcast built by FBK for the ARCO Data Hub, measured on 120 storms of 2020 against the extrapolation of dpc-radar: where it wins, where it does not, what it costs, and how it enters dpc-radar 0.8 and Limen."
-pubDate: 2026-12-01
+title: "A model that learned the rain: IRENE put to the test of the radar, and the next 24 hours"
+description: "An update to the first episode of the Open Data column. IRENE, the learned nowcast built by FBK for the ARCO Data Hub, measured on 120 storms of 2020 against the extrapolation of dpc-radar: where it wins, where it does not, what it costs. And past the hour, the national weather model ICON-2I read by the new library icon2i: the Play button of the map now shows the next 24 hours."
+pubDate: 2026-12-03
 author: "Giuseppe Zileni"
-tags: ["open-data", "dpc-radar", "irene", "nowcast", "radar", "machine-learning", "python"]
+tags: ["open-data", "dpc-radar", "irene", "icon2i", "nowcast", "radar", "machine-learning", "python"]
 series: "opendata"
 lang: "en"
 project:
-  name: "dpc-radar"
-  repo: "https://github.com/agent-engineering-studio/dpc-radar"
-  docs: "https://agentengineering.it/dpc-radar/"
+  - name: "dpc-radar"
+    repo: "https://github.com/agent-engineering-studio/dpc-radar"
+    docs: "https://agentengineering.it/dpc-radar/"
+  - name: "icon2i"
+    repo: "https://github.com/agent-engineering-studio/icon2i"
+    docs: "https://agentengineering.it/icon2i/"
 draft: true
 ---
 
@@ -18,6 +21,8 @@ In the first episode dpc-radar forecast the rain of the next two hours in a simp
 Then came IRENE. It is a **machine learning** model: instead of being given a rule, it learned from five years of radar maps how rain changes. The Bruno Kessler Foundation built it for the ARCO Data Hub, and its weights are public.
 
 There was only one question: is it better than what we had? I measured it on 120 storms, with the same numbers dpc-radar publishes for itself. This episode tells what came out, and why from today IRENE is part of dpc-radar and of Limen.
+
+And it tells the next step. No nowcast, learned or not, goes beyond a couple of hours. Whoever opens a rain map also asks about tonight and tomorrow. That takes a weather model, and Italy has an open one: ICON-2I. A new library, **icon2i**, reads it, and the map of dpc-radar now looks a day ahead.
 
 ## The data in short
 
@@ -77,12 +82,39 @@ The answer has the same shape as dpc-radar's forecasts: you put it next to the p
 
 In Limen, the system that brings these libraries together, IRENE starts with the stack: `make up` launches it at the end, after everything else. A computer without 7 GB of memory to spare turns it off with one line in the configuration file. If it does not start, Limen goes on without it.
 
+## Past the hour: the next 24 hours, with ICON-2I
+
+The Play button of the dpc-radar map looked backwards: it ran through the last thirteen radar frames. Now it shows the next 24 hours, from now, and every frame says its day, its time and where it comes from.
+
+![The rain map of dpc-radar with the bar of the next 24 hours: "now" on the left, the next day on the right; the frame shown is a forecast of the ICON-2I model](/images/blog/dpc-radar-prossime-24-ore-en.jpg)
+
+*The map stopped on an hour of the model, on the evening of 3 December 2026. There was almost no rain over Italy: the map is rightly empty.*
+
+**The first frame is the radar**: the newest published, the rain that is falling. **Up to two hours it is dpc-radar's extrapolation**, striped in the bar, one frame every ten minutes: not IRENE, which stays off the map until the licence of its weights is clear. **From two to twenty-four hours it is ICON-2I**, dotted: the rain forecast hour by hour by the national weather model.
+
+The buttons at the top, the rain already fallen in the last 1, 3, 6, 12 and 24 hours, stay where they were. While Play runs they switch off, and come back with Pause: the rain that fell and the rain forecast are never mixed up.
+
+**ICON-2I** is the model of the [Agenzia ItaliaMeteo](https://www.agenziaitaliameteo.it/). It does not move the rain already seen: it computes the atmosphere, and so it also sees the storms yet to be born. It starts twice a day, at 00 and 12 UTC, on a grid of about 2 kilometres, and looks three days ahead. Every run comes out on [MeteoHub](https://meteohub.agenziaitaliameteo.it/nwp/ICON-2I_SURFACE_PRESSURE_LEVELS/) as open data, CC BY 4.0, with no key and no registration.
+
+To read it there is a new library, small like the others of the family: **[icon2i](https://agentengineering.it/icon2i/)**, already on PyPI. It finds the newest run, downloads it once (about 80 MB), keeps two, and returns the rain of every hour as a map or at a list of points.
+
+```bash
+pip install icon2i
+icon2i rain 15.29 37.08 --hours 24   # the next 24 hours at Siracusa, hour by hour
+```
+
+It has the shape of dpc-radar's radar readers: ask the rain of some hours at some points, get a dictionary back. The radar for the hours gone, the model for the hours to come. The two libraries do not import each other: the map uses both, and in the next version of limen-core the forecast rain sits next to the measured rain, at the cells most at risk.
+
+There were traps here too. The file says it holds an "intensity" in kilograms per square metre per second, but the values are the rain since the start of the run: the rain of an hour is the difference of two totals. For about an hour and three quarters after the start, the folder of the new run is there but the file is not. And by rounding a total can go down by a hair: the library reads that as zero, not as negative rain.
+
 ## The limits, stated clearly
 
 The measure is on storm moments drawn at random, not on the rarest events. It is in radar millimetres, not rain-gauge millimetres: where the radar is wrong, both models are wrong. It is on a single season outside the training, the second half of 2020. 2026 will be the second test.
 
+ICON-2I is a forecast, not a measure: on 10 October, for Melito di Porto Salvo, the forecast said 20 millimetres and 192 fell. The further ahead it looks, the more it misses the valley and the hour; the map writes "Forecast" on each of its frames. And it is one run: one rain per hour and per point, not how likely it is. The hours to come read better as sums of several hours than as one hour on one pixel.
+
 And none of these forecasts is an alert. The alert comes from the criticality bulletin of the Civil Protection.
 
-The result, in one line: IRENE says better *whether* it will rain in the next hour, the extrapolation says better *how much* it will rain where it rains hard. That is why dpc-radar has both.
+The result, in one line: IRENE says better *whether* it will rain in the next hour, the extrapolation says better *how much* it will rain where it rains hard, and past two hours the model speaks. That is why dpc-radar has all three.
 
-The full tables, the commands to repeat the measure and the code: [the forecast page](https://agentengineering.it/dpc-radar/api/nowcast/#against-irene-a-learned-nowcast) and [the IRENE page](https://agentengineering.it/dpc-radar/api/irene/) on the dpc-radar site. The discussion is on [issue #55](https://github.com/agent-engineering-studio/dpc-radar/issues/55).
+The full tables, the commands to repeat the measure and the code: [the forecast page](https://agentengineering.it/dpc-radar/api/nowcast/#against-irene-a-learned-nowcast) and [the IRENE page](https://agentengineering.it/dpc-radar/api/irene/) on the dpc-radar site. The discussion is on [issue #55](https://github.com/agent-engineering-studio/dpc-radar/issues/55). The library of the model is on [GitHub](https://github.com/agent-engineering-studio/icon2i), and the map runs with `docker compose up` in the [dpc-radar repository](https://github.com/agent-engineering-studio/dpc-radar), on http://localhost:3000.
