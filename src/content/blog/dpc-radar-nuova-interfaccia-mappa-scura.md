@@ -33,6 +33,8 @@ La pagina adesso è scura, e la mappa occupa tutta la finestra.
 
 **Il film diventa una barra.** In basso c'è il pulsante Play, che fa scorrere le ultime tredici immagini radar. Sopra il cursore, tredici trattini: uno per immagine, più alto quando l'immagine è arrivata, tratteggiato quando il Dipartimento non l'ha pubblicata. Accanto, la fonte («solo radar» o «Merging», cioè radar corretto con i pluviometri) e il pulsante Diretta per tornare all'ultima.
 
+*Aggiornamento del 3 dicembre: Play adesso non guarda più indietro. Mostra le prossime 24 ore, dal radar al modello meteorologico ICON-2I. Lo racconta l'aggiornamento su IRENE e ICON-2I della rubrica Open Data.*
+
 **La scheda del luogo ha una gerarchia.** A destra c'è quello che dpc-radar sa del punto cliccato. In cima, grande, quanto piove adesso, colorato come la mappa. Sotto, i millimetri delle ultime 1, 3, 6, 12 e 24 ore: quando una di queste somme è rara per quel posto, cioè torna una volta ogni due anni o più, il suo riquadro diventa arancione e la frase sotto lo dice, per esempio «67 mm in 6 ore tornano qui una volta ogni 25 anni circa». Poi le prossime due ore, l'allerta ufficiale del bollettino e un anello che si riempie quanto il radar vede bene quel posto.
 
 **Sul telefono, una cosa sotto l'altra.** La mappa prende due terzi dello schermo, la legenda si nasconde, il film sta su una riga sola. La scheda scende sotto la mappa.
