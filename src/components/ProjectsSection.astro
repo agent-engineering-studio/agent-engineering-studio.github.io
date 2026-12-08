@@ -38,7 +38,7 @@ const t = {
         title: 'limen',
         statusClass: 'status--dev',
         description:
-          'Mappa AI aperta del pericolo di frane, allagamenti e incendi in tutta Italia: oltre 300.000 celle da 1 km², ogni ora e con la previsione a 72 ore. Solo dati aperti (ISPRA, CNR-IRPI, Copernicus, INGV, EFFIS, NASA FIRMS); i numeri li calcola un motore deterministico, i racconti per regione sono scritti con Claude. Affianca, non sostituisce, l\'allertamento della Protezione Civile.',
+          'Mappa AI aperta del pericolo di frane, allagamenti e incendi in tutta Italia: oltre 300.000 celle da 1 km², ogni ora e con la previsione a 72 ore. Solo dati aperti (ISPRA, CNR-IRPI, Copernicus, INGV, EFFIS, NASA FIRMS). Tre ruoli: limen-core raccoglie i dati, calcola con un motore deterministico, prevede, calcola lo stato d\'allerta di ogni comune e manda gli avvisi, senza AI; limen-lab tiene tutta l\'AI (Claude e i modelli locali), misura le previsioni sugli eventi veri e corregge regole, fatti e testi con un registro, un esame e il ritorno automatico se peggiora, sotto la supervisione di una persona; limen è la mappa pubblica, in sola lettura. Affianca, non sostituisce, l\'allertamento della Protezione Civile.',
         stack: ['Python', 'FastAPI', 'PostGIS', 'MapLibre', 'React', 'Claude', 'Docker'],
         liveUrl: 'https://limen.agentengineering.it/',
         repoUrl: 'https://github.com/agent-engineering-studio/limen',
@@ -109,7 +109,7 @@ const t = {
         title: 'limen',
         statusClass: 'status--dev',
         description:
-          'Open AI map of landslide, flood and wildfire hazard across Italy: over 300,000 one-km² cells, every hour and with a 72-hour forecast. Open data only (ISPRA, CNR-IRPI, Copernicus, INGV, EFFIS, NASA FIRMS); a deterministic engine computes the numbers, and the per-region narratives are written with Claude. It complements, and does not replace, official civil-protection warnings.',
+          'Open AI map of landslide, flood and wildfire hazard across Italy: over 300,000 one-km² cells, every hour and with a 72-hour forecast. Open data only (ISPRA, CNR-IRPI, Copernicus, INGV, EFFIS, NASA FIRMS). Three roles: limen-core collects the data, computes with a deterministic engine, forecasts, computes the alert state of every municipality and sends the alerts, with no AI; limen-lab holds all the AI (Claude and local models), measures the forecasts against real events and corrects rules, facts and texts with a register, an exam and an automatic rollback if they do worse, supervised by a person; limen is the public map, read-only. It complements, and does not replace, official civil-protection warnings.',
         stack: ['Python', 'FastAPI', 'PostGIS', 'MapLibre', 'React', 'Claude', 'Docker'],
         liveUrl: 'https://limen.agentengineering.it/',
         repoUrl: 'https://github.com/agent-engineering-studio/limen',
