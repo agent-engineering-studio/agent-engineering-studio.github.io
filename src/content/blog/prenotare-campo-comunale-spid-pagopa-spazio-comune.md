@@ -93,7 +93,7 @@ Le entrate però possono crescere per motivi concreti. Chi oggi rinuncia davanti
 
 Spazio Comune non è fatto solo per Gioia del Colle. **Un'installazione è un luogo**: nome, logo, orari, tariffe e pagamenti si impostano dalla pagina di amministrazione. Un Comune con un campo, una palestra e una sala civica installa tre copie, ognuna con il suo indirizzo e il suo ufficio.
 
-Il codice è open source, con la licenza europea EUPL-1.2, e ha la scheda `publiccode.yml` che serve per il catalogo del riuso della Pubblica Amministrazione. L'aspetto è quello dei siti pubblici italiani, con Bootstrap Italia. Il controllo automatico di accessibilità non ha trovato errori, e i test sono 149.
+Il codice è open source, con la licenza europea EUPL-1.2, ed è già nel [Catalogo del software a riuso](https://catalogo-software.developers.italia.it/) di Developers Italia, la vetrina dove la Pubblica Amministrazione cerca programmi già pronti invece di ricomprarli: ecco [la scheda di Spazio Comune](https://catalogo-software.developers.italia.it/software/4fb691aa-5c1e-4176-8c3c-0134ab35b9e2). Vuol dire che qualsiasi Comune può prenderlo, installarlo e adattarlo, senza gare e senza licenze da pagare, come prevede il Codice dell'amministrazione digitale. E se lo migliora, il miglioramento torna a disposizione di tutti gli altri. L'aspetto è quello dei siti pubblici italiani, con Bootstrap Italia. Il controllo automatico di accessibilità non ha trovato errori, e i test sono 149.
 
 Si installa con Docker, oppure su una normale macchina virtuale Linux con un solo comando. Il README spiega anche le impostazioni per la macchina virtuale dell'ufficio informatico e come chiedere le credenziali SPID e pagoPA.
 
