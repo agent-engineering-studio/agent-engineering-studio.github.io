@@ -1,6 +1,6 @@
 ---
-title: "Un'ora di calcetto in quattro passi: Spazio Comune"
-description: "Prenotare il campo comunale oggi chiede sette passaggi su due portali, e si paga prima di sapere se l'orario è libero. Spazio Comune è una proposta open source per farlo dal telefono in quattro passi, con SPID, pagoPA, un QR code e un assistente IA che aiuta ma non decide."
+title: "Prenotare un impianto comunale in quattro passi: Spazio Comune"
+description: "In molti Comuni prenotare un campo, una palestra o una sala chiede più passaggi su portali diversi, e spesso si paga prima di sapere se l'orario è libero. Spazio Comune è un software open source, a riuso per qualsiasi Comune, per farlo dal telefono in quattro passi, con SPID, pagoPA, un QR code e un assistente IA che aiuta ma non decide."
 pubDate: 2026-12-09
 author: "Giuseppe Zileni"
 tags: ["civic-tech", "spazio-comune", "pubblica-amministrazione", "spid", "pagopa", "ai"]
@@ -13,11 +13,11 @@ draft: false
 
 Venerdì sera, alle otto, a calcetto. Sembra una cosa semplice.
 
-A Gioia del Colle, in provincia di Bari, il campo comunale coperto di via Benagiano si prenota online. L'8 novembre ho seguito il percorso dall'inizio alla fine, sul sito del Comune. Ho contato sette passaggi, su due portali diversi:
+Molti Comuni hanno un campo sportivo, una palestra o una sala che si prenota online. Spesso, però, il percorso è spezzato in tanti pezzi. Ne ho seguito uno dall'inizio alla fine, sul sito di un Comune, e ho contato sette passaggi, su due portali diversi:
 
 1. leggere nella scheda del servizio che bisogna allegare la ricevuta di un pagamento già fatto;
-2. aprire il portale dei pagamenti della Regione e compilare il pagamento a mano, copiando i campi da un'immagine di esempio;
-3. pagare 40 euro e scaricare la ricevuta in PDF;
+2. aprire il portale dei pagamenti e compilare il pagamento a mano, copiando i campi da un'immagine di esempio;
+3. pagare la tariffa e scaricare la ricevuta in PDF;
 4. tornare all'agenda del Comune e cliccare i giorni uno alla volta, per scoprire quali orari sono liberi;
 5. scrivere a mano nome, cognome, telefono, email, e nelle note se si gioca a calcetto o a tennis;
 6. caricare il PDF e spuntare il consenso sotto un'informativa di molte pagine;
@@ -25,7 +25,7 @@ A Gioia del Colle, in provincia di Bari, il campo comunale coperto di via Benagi
 
 Il punto debole è l'ordine. **Si paga prima di sapere se l'orario è libero.** Se al passo 4 il venerdì alle otto è già preso, hai pagato per niente e serve un rimborso. E dall'altra parte c'è un ufficio che apre a mano ogni PDF per controllare che il pagamento ci sia.
 
-Così ho scritto una proposta, e l'ho costruita: si chiama **Spazio Comune**.
+Non è un caso isolato: è il modo in cui funzionano tanti servizi di prenotazione nati mettendo insieme pezzi diversi. **Spazio Comune** nasce per rimettere in ordine questi passaggi.
 
 ## Quattro passi dal telefono
 
@@ -41,11 +41,11 @@ Con Spazio Comune i passaggi diventano quattro, su una sola pagina, e si paga **
 
 **Due: entri con SPID o CIE.** Nome, cognome e codice fiscale si compilano da soli. Niente da riscrivere.
 
-**Tre: paghi con pagoPA.** L'importo è già pronto: 40 euro il calcetto, 10 o 20 euro il tennis, come dice la delibera della Giunta. Mentre paghi, l'orario resta tuo per 15 minuti. Se non paghi, si libera da solo.
+**Tre: paghi con pagoPA.** L'importo è già pronto, secondo le tariffe che il Comune ha stabilito per ogni attività. Mentre paghi, l'orario resta tuo per 15 minuti. Se non paghi, si libera da solo.
 
 **Quattro: mostri il QR al custode.** Dal telefono, niente da stampare. Se il telefono non collabora, basta dettare il codice della prenotazione. E se cambi idea, annulli online fino a 24 ore prima.
 
-![La prenotazione confermata: il campo, il giorno e l'ora, il QR code da mostrare al custode, il codice della prenotazione e il codice IUV del pagamento pagoPA](/images/blog/spazio-comune/05_ticket.jpg)
+![La prenotazione confermata: l'impianto, il giorno e l'ora, il QR code da mostrare al custode, il codice della prenotazione e il codice IUV del pagamento pagoPA](/images/blog/spazio-comune/05_ticket.jpg)
 
 *Il ticket: sotto il QR c'è il codice da dettare al custode, e il codice IUV del pagamento, quello che lega l'incasso alla prenotazione.*
 
@@ -85,13 +85,13 @@ Due prenotazioni sullo stesso orario non possono esistere. Non per un controllo 
 
 ## Quanto vale un'ora libera
 
-Un campo che si prenota 42 ore a settimana, pieno per un quarto, vale circa 14.000 euro l'anno; pieno per metà, circa 28.000. È una stima, non una promessa: per un numero vero servono gli incassi del 2025, che il Comune ha già.
+Per fare un esempio: un campo che si prenota 42 ore a settimana a 40 euro l'ora, pieno per un quarto, vale circa 14.000 euro l'anno; pieno per metà, circa 28.000. È una stima, non una promessa: per un numero vero servono gli incassi reali, che ogni Comune ha già.
 
 Le entrate però possono crescere per motivi concreti. Chi oggi rinuncia davanti al pagamento anticipato può prenotare in un minuto. Ogni ora libera si vede, e si può vendere fino all'ultimo momento. E ogni incasso ha il suo codice pagoPA, quindi sparisce il controllo a vista dei PDF.
 
 ## Fatto per essere riusato
 
-Spazio Comune non è fatto solo per Gioia del Colle. **Un'installazione è un luogo**: nome, logo, orari, tariffe e pagamenti si impostano dalla pagina di amministrazione. Un Comune con un campo, una palestra e una sala civica installa tre copie, ognuna con il suo indirizzo e il suo ufficio.
+Spazio Comune è pensato per qualsiasi Comune. **Un'installazione è un luogo**: nome, logo, orari, tariffe e pagamenti si impostano dalla pagina di amministrazione. Un Comune con un campo, una palestra e una sala civica installa tre copie, ognuna con il suo indirizzo e il suo ufficio.
 
 Il codice è open source, con la licenza europea EUPL-1.2, ed è già nel [Catalogo del software a riuso](https://catalogo-software.developers.italia.it/) di Developers Italia, la vetrina dove la Pubblica Amministrazione cerca programmi già pronti invece di ricomprarli: ecco [la scheda di Spazio Comune](https://catalogo-software.developers.italia.it/software/4fb691aa-5c1e-4176-8c3c-0134ab35b9e2). Vuol dire che qualsiasi Comune può prenderlo, installarlo e adattarlo, senza gare e senza licenze da pagare, come prevede il Codice dell'amministrazione digitale. E se lo migliora, il miglioramento torna a disposizione di tutti gli altri. L'aspetto è quello dei siti pubblici italiani, con Bootstrap Italia. Il controllo automatico di accessibilità non ha trovato errori, e i test sono 149.
 
@@ -99,15 +99,15 @@ Si installa con Docker, oppure su una normale macchina virtuale Linux con un sol
 
 ## I limiti, detti chiaramente
 
-**È una proposta, non un servizio del Comune.** L'ho costruita in modo indipendente e l'ho proposta al Comune. Nessuno la usa ancora per prenotare davvero.
+**È un software pronto, non ancora un servizio attivo.** Nessun Comune lo usa ancora per prenotare davvero.
 
-**SPID, CIE e pagoPA nella demo sono simulati.** Il collegamento vero richiede passaggi che non posso fare da solo. Per SPID e CIE serve un'abilitazione dal gestore che il Comune usa già. Per pagoPA serve l'accesso ai servizi della Regione Puglia, e il pezzo di codice che parla con il loro sistema va completato con le loro specifiche. Fino ad allora, l'ufficio può confermare i pagamenti allo sportello.
+**SPID, CIE e pagoPA nella demo sono simulati.** Il collegamento vero richiede passaggi che spettano al Comune. Per SPID e CIE serve un'abilitazione dal gestore che il Comune usa già. Per pagoPA serve l'accesso al servizio di pagamento del Comune, spesso quello della propria Regione, e il pezzo di codice che parla con quel sistema va completato con le sue specifiche. Fino ad allora, l'ufficio può confermare i pagamenti allo sportello.
 
 **L'accessibilità è verificata solo da una macchina.** Il controllo automatico è passato, ma un test con persone vere, anche con chi usa un lettore di schermo, va ancora fatto.
 
 **Prima dell'avvio servono atti, non solo codice.** Il registro dei trattamenti dei dati, la nomina del fornitore, la valutazione d'impatto che le linee guida chiedono quando si usa l'IA nella PA.
 
-Il piano proposto è piccolo: una dimostrazione, le attivazioni tecniche, poi un pilota di 8 settimane sul solo campo di via Benagiano, con il vecchio canale ancora attivo. Poi si contano prenotazioni, incassi e tempo dell'ufficio, prima e dopo. Se i numeri tornano, si passa agli altri impianti.
+Il modo suggerito per partire è piccolo: una dimostrazione, le attivazioni tecniche, poi un pilota di 8 settimane su un solo impianto, con il vecchio canale ancora attivo. Poi si contano prenotazioni, incassi e tempo dell'ufficio, prima e dopo. Se i numeri tornano, si passa agli altri impianti.
 
 Tutto il resto, guide per i cittadini e per il Comune, installazione e video, è sul [sito del progetto](https://agentengineering.it/spazio-comune/). Si prova sul proprio computer con `docker compose up`.
 
