@@ -14,7 +14,7 @@ draft: false
 
 Friday evening, eight o'clock, five-a-side football. It sounds simple.
 
-Many towns have a sports ground, a gym or a hall that can be booked online. Often, though, the procedure is split into many pieces. I followed one from start to finish, on a town's website, and counted seven steps across two different portals:
+Many towns have a sports ground, a gym or a hall that can be booked online. Often, though, the procedure is split into many pieces. Take one example among many: the municipal sports ground of Gioia del Colle, a town near Bari. I followed the procedure from start to finish on the town's website, and counted seven steps across two different portals:
 
 1. read in the service page that you must attach the receipt of a payment you have already made;
 2. open the payment portal and fill in the payment by hand, copying the fields from a sample image;
