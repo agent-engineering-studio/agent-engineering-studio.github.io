@@ -13,7 +13,7 @@ draft: false
 
 Venerdì sera, alle otto, a calcetto. Sembra una cosa semplice.
 
-Molti Comuni hanno un campo sportivo, una palestra o una sala che si prenota online. Spesso, però, il percorso è spezzato in tanti pezzi. Ne ho seguito uno dall'inizio alla fine, sul sito di un Comune, e ho contato sette passaggi, su due portali diversi:
+Molti Comuni hanno un campo sportivo, una palestra o una sala che si prenota online. Spesso, però, il percorso è spezzato in tanti pezzi. Prendo un esempio tra tanti: il campo comunale di Gioia del Colle, in provincia di Bari. Ho seguito il percorso dall'inizio alla fine, sul sito del Comune, e ho contato sette passaggi, su due portali diversi:
 
 1. leggere nella scheda del servizio che bisogna allegare la ricevuta di un pagamento già fatto;
 2. aprire il portale dei pagamenti e compilare il pagamento a mano, copiando i campi da un'immagine di esempio;
