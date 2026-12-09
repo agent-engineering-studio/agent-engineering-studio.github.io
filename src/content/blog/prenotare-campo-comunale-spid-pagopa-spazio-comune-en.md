@@ -1,6 +1,6 @@
 ---
-title: "An hour of five-a-side in four steps: Spazio Comune"
-description: "Booking the town's sports ground today takes seven steps across two portals, and you pay before you know whether the time is free. Spazio Comune is an open-source proposal to do it from a phone in four steps, with SPID, pagoPA, a QR code and an AI assistant that helps but does not decide."
+title: "Booking a municipal facility in four steps: Spazio Comune"
+description: "In many Italian towns, booking a sports ground, a gym or a hall takes several steps across different portals, and you often pay before you know whether the time is free. Spazio Comune is open-source software, reusable by any town, to do it from a phone in four steps, with SPID, pagoPA, a QR code and an AI assistant that helps but does not decide."
 pubDate: 2026-12-09
 author: "Giuseppe Zileni"
 tags: ["civic-tech", "spazio-comune", "public-administration", "spid", "pagopa", "ai"]
@@ -14,11 +14,11 @@ draft: false
 
 Friday evening, eight o'clock, five-a-side football. It sounds simple.
 
-In Gioia del Colle, a town near Bari, the covered municipal ground in via Benagiano can be booked online. On 8 November I followed the whole procedure on the town's website. I counted seven steps, across two different portals:
+Many towns have a sports ground, a gym or a hall that can be booked online. Often, though, the procedure is split into many pieces. I followed one from start to finish, on a town's website, and counted seven steps across two different portals:
 
 1. read in the service page that you must attach the receipt of a payment you have already made;
-2. open the Region's payment portal and fill in the payment by hand, copying the fields from a sample image;
-3. pay 40 euros and download the PDF receipt;
+2. open the payment portal and fill in the payment by hand, copying the fields from a sample image;
+3. pay the fee and download the PDF receipt;
 4. go back to the town's booking calendar and click the days one at a time to find out which times are free;
 5. type your name, surname, phone and email, and write in the notes whether you play football or tennis;
 6. upload the PDF and tick the consent box under a privacy notice several pages long;
@@ -26,7 +26,7 @@ In Gioia del Colle, a town near Bari, the covered municipal ground in via Benagi
 
 The weak point is the order. **You pay before you know whether the time is free.** If at step 4 Friday at eight is already taken, you paid for nothing and need a refund. And on the other side there is an office opening every PDF by hand to check that the payment is there.
 
-So I wrote a proposal, and I built it: it is called **Spazio Comune** ("common space").
+It is not an isolated case: it is how many booking services work when they are built by putting different pieces together. **Spazio Comune** ("common space") was built to put these steps back in order.
 
 ## Four steps from a phone
 
@@ -42,11 +42,11 @@ With Spazio Comune the steps become four, on a single page, and you pay **after*
 
 **Two: sign in with SPID or CIE**, Italy's digital identity and electronic identity card. Name, surname and tax code fill themselves in. Nothing to type again.
 
-**Three: pay with pagoPA**, the national payment system for public bodies. The amount is ready: 40 euros for football, 10 or 20 euros for tennis, as set by the town council. While you pay, the time stays yours for 15 minutes. If you don't pay, it frees itself.
+**Three: pay with pagoPA**, the national payment system for public bodies. The amount is ready, following the fees the town has set for each activity. While you pay, the time stays yours for 15 minutes. If you don't pay, it frees itself.
 
 **Four: show the QR code to the caretaker.** From your phone, nothing to print. If the phone doesn't cooperate, you read out the booking code. And if you change your mind, you cancel online up to 24 hours before.
 
-![The confirmed booking: the ground, the day and time, the QR code to show the caretaker, the booking code and the IUV code of the pagoPA payment](/images/blog/spazio-comune/05_ticket.jpg)
+![The confirmed booking: the facility, the day and time, the QR code to show the caretaker, the booking code and the IUV code of the pagoPA payment](/images/blog/spazio-comune/05_ticket.jpg)
 
 *The ticket: under the QR code is the code to read out to the caretaker, and the IUV code of the payment, the one that ties the money to the booking.*
 
@@ -86,13 +86,13 @@ Two bookings on the same time cannot exist. Not because of a check in the progra
 
 ## What a free hour is worth
 
-A ground bookable 42 hours a week, a quarter full, is worth about 14,000 euros a year; half full, about 28,000. It is an estimate, not a promise: a real figure needs the 2025 takings, which the town already has.
+As an example: a ground bookable 42 hours a week at 40 euros an hour, a quarter full, is worth about 14,000 euros a year; half full, about 28,000. It is an estimate, not a promise: a real figure needs the actual takings, which every town already has.
 
 But takings can grow for concrete reasons. People who give up today when asked to pay in advance can book in a minute. Every free hour is visible, and can be sold until the last moment. And every payment has its own pagoPA code, so nobody has to eyeball PDFs any more.
 
 ## Built to be reused
 
-Spazio Comune is not made only for Gioia del Colle. **One installation is one place**: name, logo, hours, fees and payments are set from the admin page. A town with a football ground, a gym and a public hall installs three copies, each with its own address and its own office.
+Spazio Comune is designed for any town. **One installation is one place**: name, logo, hours, fees and payments are set from the admin page. A town with a football ground, a gym and a public hall installs three copies, each with its own address and its own office.
 
 The code is open source, under the European EUPL-1.2 licence, and it is already listed in Developers Italia's [catalogue of software for reuse](https://catalogo-software.developers.italia.it/), where Italian public bodies look for ready-made programs instead of buying them again: here is [the Spazio Comune entry](https://catalogo-software.developers.italia.it/software/4fb691aa-5c1e-4176-8c3c-0134ab35b9e2). It means any town can take it, install it and adapt it, with no tender and no licence fees, as Italy's Digital Administration Code provides. And if a town improves it, the improvement goes back to everyone else. It looks like Italian public websites, built with Bootstrap Italia. The automatic accessibility check found no errors, and there are 149 tests.
 
@@ -100,15 +100,15 @@ It installs with Docker, or on an ordinary Linux virtual machine with a single c
 
 ## The limits, said plainly
 
-**It is a proposal, not a town service.** I built it independently and proposed it to the town. Nobody uses it yet for real bookings.
+**It is ready software, not yet a live service.** No town uses it yet for real bookings.
 
-**SPID, CIE and pagoPA are simulated in the demo.** The real connection needs steps I cannot take alone. SPID and CIE need an authorisation from the provider the town already uses. pagoPA needs access to the services of the Apulia Region, and the piece of code that talks to their system must be completed with their specifications. Until then, the office can confirm payments at the counter.
+**SPID, CIE and pagoPA are simulated in the demo.** The real connection needs steps that belong to the town. SPID and CIE need an authorisation from the provider the town already uses. pagoPA needs access to the town's payment service, often the one run by its Region, and the piece of code that talks to that system must be completed with its specifications. Until then, the office can confirm payments at the counter.
 
 **Accessibility has only been checked by a machine.** The automatic check passed, but a test with real people, including people who use a screen reader, still has to be done.
 
 **Before going live it needs paperwork, not just code.** The record of data processing, the appointment of the supplier, the impact assessment that the guidelines require when AI is used in public administration.
 
-The proposed plan is small: a demonstration, the technical activations, then an 8-week pilot on the via Benagiano ground only, with the old channel still running. Then bookings, takings and office time are counted, before and after. If the numbers add up, it moves on to the other facilities.
+The suggested way to start is small: a demonstration, the technical activations, then an 8-week pilot on a single facility, with the old channel still running. Then bookings, takings and office time are counted, before and after. If the numbers add up, it moves on to the other facilities.
 
 Everything else, guides for citizens and for the town, installation and videos, is on the [project site](https://agentengineering.it/spazio-comune/) (in Italian). You can try it on your own computer with `docker compose up`.
 
