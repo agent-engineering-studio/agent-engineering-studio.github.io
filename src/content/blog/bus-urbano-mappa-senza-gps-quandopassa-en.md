@@ -9,7 +9,7 @@ project:
   name: "quandopassa"
   repo: "https://github.com/agent-engineering-studio/quandopassa"
   docs: "https://agentengineering.it/quandopassa/"
-draft: true
+draft: false
 ---
 
 At the bus stop, the question is always the same: when is it coming?
