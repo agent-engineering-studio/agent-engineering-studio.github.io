@@ -8,7 +8,7 @@ project:
   name: "quandopassa"
   repo: "https://github.com/agent-engineering-studio/quandopassa"
   docs: "https://agentengineering.it/quandopassa/"
-draft: true
+draft: false
 ---
 
 Alla fermata, la domanda è sempre la stessa: quando passa?
