@@ -9,7 +9,7 @@ project:
   name: "dpc-radar"
   repo: "https://github.com/agent-engineering-studio/dpc-radar"
   docs: "https://agentengineering.it/dpc-radar/"
-draft: false
+draft: true
 ---
 
 On a rain map, one thing only should catch the eye: the rain.

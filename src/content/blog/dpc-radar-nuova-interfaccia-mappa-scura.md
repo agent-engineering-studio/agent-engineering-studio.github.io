@@ -8,7 +8,7 @@ project:
   name: "dpc-radar"
   repo: "https://github.com/agent-engineering-studio/dpc-radar"
   docs: "https://agentengineering.it/dpc-radar/"
-draft: false
+draft: true
 ---
 
 Su una mappa della pioggia c'è una sola cosa che deve saltare all'occhio: la pioggia.
