@@ -14,7 +14,7 @@ const t = {
     sectionAria: 'Progetti open source',
     heading: 'Progetti',
     intro:
-      'Progetti open source dello studio: <strong>dpc-radar</strong> (la pioggia d\'Italia dai radar della Protezione Civile) e <strong>knowledge-graph</strong> (companion del libro <strong>"AI che Ragiona"</strong>). Gli altri arriveranno, uno alla volta, insieme alle prossime puntate della rubrica <a href="/opendata">Open Data</a>.',
+      'Progetti open source dello studio: <strong>dpc-radar</strong> (la pioggia d\'Italia dai radar della Protezione Civile), <strong>ispra-idrogeo</strong> (frane e pericolo alluvione dall\'ISPRA), due servizi per i Comuni, <strong>spazio-comune</strong> (prenotare un impianto sportivo con SPID e pagoPA) e <strong>quandopassa</strong> (il bus urbano sulla mappa), e <strong>knowledge-graph</strong> (companion del libro <strong>"AI che Ragiona"</strong>). Gli altri arriveranno, uno alla volta, insieme alle prossime puntate della rubrica <a href="/opendata">Open Data</a>.',
     repoLink: 'Vai al repo',
     siteLink: 'Apri il progetto',
     orgLink: 'Org GitHub',
@@ -30,6 +30,39 @@ const t = {
         stack: ['Python', 'httpx', 'NumPy', 'rasterio', 'MCP', 'Claude', 'Next.js', 'Leaflet', 'Docker'],
         liveUrl: 'https://agentengineering.it/dpc-radar/',
         repoUrl: 'https://github.com/agent-engineering-studio/dpc-radar',
+      },
+      {
+        slug: 'ispra-idrogeo',
+        icon: '⛰️',
+        title: 'ispra-idrogeo',
+        statusClass: 'status--dev',
+        description:
+          'Le frane e il pericolo alluvione d\'Italia dai dati aperti dell\'ISPRA IdroGEO, in poche righe di Python: le 721.457 frane dell\'inventario nazionale, le mappe di pericolo e i numeri del rischio di ogni Comune. Dice se un punto è in un\'area a pericolo, quali frane ci sono vicino, quali hanno una data e quanto fidarsi dei dati in quel Comune. Con una mappa pronta per il sito del Comune e un server MCP per gli assistenti AI. Non legge la pioggia e non dà allerte.',
+        stack: ['Python', 'httpx', 'GeoPandas', 'DuckDB', 'MCP', 'Leaflet', 'Docker'],
+        liveUrl: 'https://agentengineering.it/ispra-idrogeo/',
+        repoUrl: 'https://github.com/agent-engineering-studio/ispra-idrogeo',
+      },
+      {
+        slug: 'spazio-comune',
+        icon: '🏟️',
+        title: 'spazio-comune',
+        statusClass: 'status--dev',
+        description:
+          'La prenotazione online di un impianto sportivo comunale: si sceglie l\'orario, si entra con SPID o CIE, si paga con pagoPA solo dopo aver scelto e si mostra un QR al custode. Quattro passi dal telefono al posto di sette su due portali. Un assistente IA trova gli orari liberi partendo da una frase, «calcetto venerdì sera alle 20», ma non prenota e non paga al posto di nessuno. L\'ufficio imposta orari e tariffe da una pagina di amministrazione. Open source (EUPL-1.2), riusabile da ogni Comune; pilota proposto a Gioia del Colle.',
+        stack: ['Python', 'FastAPI', 'PostgreSQL', 'Bootstrap Italia', 'SPID/CIE', 'pagoPA', 'MCP', 'Docker'],
+        liveUrl: 'https://agentengineering.it/spazio-comune/',
+        repoUrl: 'https://github.com/agent-engineering-studio/spazio-comune',
+      },
+      {
+        slug: 'quandopassa',
+        icon: '🚌',
+        title: 'quandopassa',
+        statusClass: 'status--dev',
+        description:
+          'Il bus urbano sulla mappa senza mettere un GPS sui bus: legge l\'orario ufficiale in formato GTFS e mostra dove si trova ogni bus secondo l\'orario, la fermata più vicina, tra quanti minuti arriva il prossimo e se fai in tempo a prenderlo. Con «Come arrivo», gli avvisi per lavori e scioperi, il bike sharing, un assistente IA in italiano e un backoffice per l\'ufficio trasporti. Le posizioni sono stime e l\'app lo dice sempre. Open source (EUPL-1.2); pilota proposto a Gioia del Colle.',
+        stack: ['Python', 'FastAPI', 'React', 'Leaflet', 'GTFS', 'GBFS', 'MCP', 'Docker'],
+        liveUrl: 'https://agentengineering.it/quandopassa/',
+        repoUrl: 'https://github.com/agent-engineering-studio/quandopassa',
       },
       {
         slug: 'limen',
@@ -85,7 +118,7 @@ const t = {
     sectionAria: 'Open source projects',
     heading: 'Projects',
     intro:
-      'Open-source projects from the studio: <strong>dpc-radar</strong> (rain over Italy from the Civil Protection radar) and <strong>knowledge-graph</strong> (companion to the book <strong>"AI that Reasons"</strong>). More will follow, one at a time, alongside the next episodes of the <a href="/en/opendata">Open Data</a> series.',
+      'Open-source projects from the studio: <strong>dpc-radar</strong> (rain over Italy from the Civil Protection radar), <strong>ispra-idrogeo</strong> (landslides and flood hazard from ISPRA), two services for towns, <strong>spazio-comune</strong> (booking a sports ground with SPID and pagoPA) and <strong>quandopassa</strong> (the town bus on a map), and <strong>knowledge-graph</strong> (companion to the book <strong>"AI that Reasons"</strong>). More will follow, one at a time, alongside the next episodes of the <a href="/en/opendata">Open Data</a> series.',
     repoLink: 'View repo',
     siteLink: 'Open the project',
     orgLink: 'GitHub Org',
@@ -101,6 +134,39 @@ const t = {
         stack: ['Python', 'httpx', 'NumPy', 'rasterio', 'MCP', 'Claude', 'Next.js', 'Leaflet', 'Docker'],
         liveUrl: 'https://agentengineering.it/dpc-radar/',
         repoUrl: 'https://github.com/agent-engineering-studio/dpc-radar',
+      },
+      {
+        slug: 'ispra-idrogeo',
+        icon: '⛰️',
+        title: 'ispra-idrogeo',
+        statusClass: 'status--dev',
+        description:
+          'Italy\'s landslides and flood hazard from the open ISPRA IdroGEO data, in a few lines of Python: the 721,457 landslides of the national inventory, the hazard maps and the risk figures of every town. It tells you whether a point is in a hazard area, which landslides are nearby, which ones have a date and how far to trust the data in that town. With a ready-made map for a town\'s website and an MCP server for AI assistants. It reads no rain and gives no alert.',
+        stack: ['Python', 'httpx', 'GeoPandas', 'DuckDB', 'MCP', 'Leaflet', 'Docker'],
+        liveUrl: 'https://agentengineering.it/ispra-idrogeo/',
+        repoUrl: 'https://github.com/agent-engineering-studio/ispra-idrogeo',
+      },
+      {
+        slug: 'spazio-comune',
+        icon: '🏟️',
+        title: 'spazio-comune',
+        statusClass: 'status--dev',
+        description:
+          'Online booking for a town\'s sports ground: pick the time, sign in with SPID or CIE, pay with pagoPA only after choosing, and show a QR code to the caretaker. Four steps from a phone instead of seven across two portals. An AI assistant finds the free slots from a sentence, "five-a-side Friday evening at 8", but never books or pays for anyone. The office sets opening hours and fees from an admin page. Open source (EUPL-1.2), reusable by any town; pilot proposed in Gioia del Colle.',
+        stack: ['Python', 'FastAPI', 'PostgreSQL', 'Bootstrap Italia', 'SPID/CIE', 'pagoPA', 'MCP', 'Docker'],
+        liveUrl: 'https://agentengineering.it/spazio-comune/',
+        repoUrl: 'https://github.com/agent-engineering-studio/spazio-comune',
+      },
+      {
+        slug: 'quandopassa',
+        icon: '🚌',
+        title: 'quandopassa',
+        statusClass: 'status--dev',
+        description:
+          'The town bus on a map without putting a GPS on the bus: it reads the official timetable in GTFS format and shows where each bus is according to the timetable, the nearest stop, how many minutes until the next one and whether you can still catch it. With trip planning, notices for roadworks and strikes, bike sharing, an AI assistant in Italian and a back office for the transport office. Positions are estimates, and the app always says so. Open source (EUPL-1.2); pilot proposed in Gioia del Colle.',
+        stack: ['Python', 'FastAPI', 'React', 'Leaflet', 'GTFS', 'GBFS', 'MCP', 'Docker'],
+        liveUrl: 'https://agentengineering.it/quandopassa/',
+        repoUrl: 'https://github.com/agent-engineering-studio/quandopassa',
       },
       {
         slug: 'limen',
