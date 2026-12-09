@@ -94,7 +94,7 @@ But takings can grow for concrete reasons. People who give up today when asked t
 
 Spazio Comune is not made only for Gioia del Colle. **One installation is one place**: name, logo, hours, fees and payments are set from the admin page. A town with a football ground, a gym and a public hall installs three copies, each with its own address and its own office.
 
-The code is open source, under the European EUPL-1.2 licence, and has the `publiccode.yml` file needed for the Italian public administration's reuse catalogue. It looks like Italian public websites, built with Bootstrap Italia. The automatic accessibility check found no errors, and there are 149 tests.
+The code is open source, under the European EUPL-1.2 licence, and it is already listed in Developers Italia's [catalogue of software for reuse](https://catalogo-software.developers.italia.it/), where Italian public bodies look for ready-made programs instead of buying them again: here is [the Spazio Comune entry](https://catalogo-software.developers.italia.it/software/4fb691aa-5c1e-4176-8c3c-0134ab35b9e2). It means any town can take it, install it and adapt it, with no tender and no licence fees, as Italy's Digital Administration Code provides. And if a town improves it, the improvement goes back to everyone else. It looks like Italian public websites, built with Bootstrap Italia. The automatic accessibility check found no errors, and there are 149 tests.
 
 It installs with Docker, or on an ordinary Linux virtual machine with a single command. The README also explains the virtual-machine settings for the IT office and how to ask for the SPID and pagoPA credentials.
 

@@ -98,7 +98,7 @@ The stops are the 20 areas of the proposal for new bus shelters. The map also he
 
 ## Built to be reused
 
-Another town changes the timetable file and a few settings, and has its own QuandoPassa. The code is open source, under the European EUPL-1.2 licence, with the `publiccode.yml` file for the Italian public administration's reuse catalogue.
+Another town changes the timetable file and a few settings, and has its own QuandoPassa. The code is open source, under the European EUPL-1.2 licence, and it is already listed in Developers Italia's [catalogue of software for reuse](https://catalogo-software.developers.italia.it/), where Italian public bodies look for ready-made programs instead of buying them again: here is [the QuandoPassa entry](https://catalogo-software.developers.italia.it/software/67b540d5-8e38-46fe-8260-a627e4325145). It means any town can take it, install it and adapt it, with no tender and no licence fees, as Italy's Digital Administration Code provides. And if a town improves it, the improvement goes back to everyone else.
 
 It looks like Italian public websites, built with Bootstrap Italia, and fonts and icons are served by the server itself. The automatic accessibility check found no errors. A small Linux virtual machine is enough, with Docker or with a script that installs everything in one command.
 

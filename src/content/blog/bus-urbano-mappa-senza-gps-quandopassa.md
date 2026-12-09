@@ -97,7 +97,7 @@ Le fermate sono le 20 aree della proposta per le nuove pensiline. La mappa serve
 
 ## Fatto per essere riusato
 
-Un altro Comune cambia il file dell'orario e qualche impostazione, e ha il suo QuandoPassa. Il codice è open source, con la licenza europea EUPL-1.2 e la scheda `publiccode.yml` per il catalogo del riuso della Pubblica Amministrazione.
+Un altro Comune cambia il file dell'orario e qualche impostazione, e ha il suo QuandoPassa. Il codice è open source, con la licenza europea EUPL-1.2, ed è già nel [Catalogo del software a riuso](https://catalogo-software.developers.italia.it/) di Developers Italia, la vetrina dove la Pubblica Amministrazione cerca programmi già pronti invece di ricomprarli: ecco [la scheda di QuandoPassa](https://catalogo-software.developers.italia.it/software/67b540d5-8e38-46fe-8260-a627e4325145). Vuol dire che qualsiasi Comune può prenderlo, installarlo e adattarlo, senza gare e senza licenze da pagare, come prevede il Codice dell'amministrazione digitale. E se lo migliora, il miglioramento torna a disposizione di tutti gli altri.
 
 L'aspetto è quello dei siti pubblici italiani, con Bootstrap Italia, e caratteri e icone sono serviti dal server stesso. Il controllo automatico di accessibilità non ha trovato errori. Basta una piccola macchina virtuale Linux, con Docker o con uno script che installa tutto con un comando.
 
