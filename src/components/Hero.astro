@@ -11,11 +11,11 @@ const { lang = 'it' } = Astro.props;
 const it = lang === 'it';
 ---
 <header class="hero container">
-  <p class="eyebrow">{it ? 'Ricerca applicata · Open source' : 'Applied research · Open source'}</p>
-  <h1>{it ? 'Agenti IA, territorio e servizi pubblici' : 'AI agents, environmental data and public services'}</h1>
+  <p class="eyebrow">{it ? 'Il laboratorio personale di Giuseppe Zileni' : 'Giuseppe Zileni’s personal lab'}</p>
+  <h1>{it ? 'Esperimenti e progetti open source' : 'Open-source experiments and projects'}</h1>
   <p class="intro">{it
-    ? 'Come si interpreta un dato di pioggia? Come si trova il prossimo bus? Agent Engineering Studio pubblica il codice, le fonti e i metodi per rispondere a queste domande.'
-    : 'What does a rainfall reading tell us? When is the next bus due? Agent Engineering Studio shares the code, data sources and methods behind the answers.'}</p>
+    ? 'Quanta pioggia è caduta prima di una frana? Dove si trova un bus se conosco solo gli orari? Qui condivido il codice, i dati e i passaggi per provare a rispondere insieme.'
+    : 'How much rain fell before a landslide? Where might a bus be if all I have is its timetable? I share the code, data and steps so you can try these experiments too.'}</p>
   <div class="hero__cta">
     <a class="hero__btn hero__btn--primary" href={it ? '#progetti' : '#projects'}>{it ? 'Esplora i progetti' : 'Explore projects'} ↓</a>
     <a class="hero__btn hero__btn--secondary" href="#books">{it ? 'Pubblicazioni' : 'Publications'}</a>

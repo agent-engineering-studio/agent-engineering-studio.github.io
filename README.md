@@ -8,7 +8,7 @@ Sito bilingue, blog e catalogo dei progetti per [Agent Engineering Studio](https
 npm ci
 ```
 
-Usa Node.js 24 come nel workflow di pubblicazione. Il catalogo in `src/catalog.json` contiene solo repository pubblici. Aggiorna entrambe le lingue e i due README in `.github/profile` quando cambia la selezione.
+Usa Node.js 24 come nel workflow di pubblicazione. La home usa solo `src/featured.json`. Inserisci un progetto dopo la presentazione pubblica, collegando il relativo post in italiano e inglese o il libro. Il catalogo in `src/catalog.json` non determina la selezione. Mantieni lo stesso ordine nei README e nei pin dello Studio.
 
 ## Sviluppo locale
 
@@ -32,7 +32,7 @@ Vedi `.github/workflows/deploy.yml`.
 
 ```text
 src/
-  catalog.json                 # Progetti pubblici IT/EN
+  featured.json                # Progetti presentati IT/EN
   layouts/BaseLayout.astro     # Layout base con <head>, meta, fonts
   pages/index.astro            # Landing page principale
   components/

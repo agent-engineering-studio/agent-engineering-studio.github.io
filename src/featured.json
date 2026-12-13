@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "dpc-radar",
+    "name": "dpc-radar",
+    "post": "pioggia-radar-protezione-civile-dpc-radar",
+    "category": {
+      "it": "Pioggia · Open Data 01",
+      "en": "Rainfall · Open Data 01"
+    },
+    "it": "Leggi le misure dei radar della Protezione Civile e scopri come distinguere la pioggia osservata da una previsione.",
+    "en": "Explore Italian civil protection radar readings and learn how measured rainfall differs from a forecast."
+  },
+  {
+    "slug": "ispra-idrogeo",
+    "name": "ispra-idrogeo",
+    "post": "frane-pericolo-idrogeologico-ispra-idrogeo",
+    "category": {
+      "it": "Frane e alluvioni · Open Data 02",
+      "en": "Landslides and floods · Open Data 02"
+    },
+    "it": "Consulta l’inventario delle frane e le mappe di pericolosità idraulica di ISPRA. Scopri quanto sono completi i dati del tuo Comune.",
+    "en": "Explore ISPRA landslide records and flood hazard maps and check how complete the data is for your municipality."
+  },
+  {
+    "slug": "spazio-comune",
+    "name": "Spazio Comune",
+    "post": "prenotare-campo-comunale-spid-pagopa-spazio-comune",
+    "category": {
+      "it": "Servizi comunali",
+      "en": "Public services"
+    },
+    "it": "Una proposta per prenotare un impianto comunale in quattro passi, con SPID o CIE, pagoPA e un codice QR.",
+    "en": "A four-step booking system for municipal facilities using digital identity, pagoPA payments and a QR code."
+  },
+  {
+    "slug": "quandopassa",
+    "name": "QuandoPassa",
+    "post": "bus-urbano-mappa-senza-gps-quandopassa",
+    "category": {
+      "it": "Trasporti",
+      "en": "Transit"
+    },
+    "it": "Trova la fermata più vicina e stima la posizione dei bus dagli orari GTFS, senza tracciamento GPS.",
+    "en": "Find nearby stops and estimate bus positions from GTFS schedules without GPS tracking."
+  },
+  {
+    "slug": "knowledge-graph",
+    "name": "Knowledge Graph",
+    "post": "",
+    "category": {
+      "it": "Libro e codice",
+      "en": "Book and code"
+    },
+    "it": "Segui gli esempi di AI che Ragiona per collegare documenti, Neo4j e agenti con GraphRAG e MCP.",
+    "en": "Follow the examples from AI that Reasons to connect documents, Neo4j and agents with GraphRAG and MCP."
+  }
+]
