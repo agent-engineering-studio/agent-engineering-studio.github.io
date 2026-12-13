@@ -3,7 +3,9 @@ import featured from '../featured.json';
 interface Props { lang: 'it' | 'en' }
 const { lang } = Astro.props;
 const it = lang === 'it';
-const github = 'https://github.com/agent-engineering-studio/';
+const projectUrl = (slug: string) => slug === 'knowledge-graph'
+  ? `${it ? '' : '/en'}/books/knowledge-graph/`
+  : `/${slug}/`;
 const blog = it ? '/blog/' : '/en/blog/';
 ---
 <section id={it ? 'progetti' : 'projects'} class="projects container" aria-labelledby="selected">
@@ -12,15 +14,15 @@ const blog = it ? '/blog/' : '/en/blog/';
     {featured.map((p) => (
       <article>
         <small>{p.category[lang]}</small>
-        <h3><a href={github+p.slug}>{p.name} <span aria-hidden="true">→</span></a></h3>
+        <h3><a href={projectUrl(p.slug)}>{p.name} <span aria-hidden="true">→</span></a></h3>
         <p>{p[lang]}</p>
         <div class="links">
           {p.post ? (
             <>
               <a href={blog+p.post+'/'}>{it ? 'Leggi il post' : 'Read the post'} →</a>
-              <a href={'/'+p.slug+'/'}>{it ? 'Sito del progetto' : 'Project website'} →</a>
+              <a href={projectUrl(p.slug)}>{it ? 'Sito del progetto' : 'Project website'} →</a>
             </>
-          ) : <a href="#books">{it ? 'Scopri il libro' : 'Explore the book'} →</a>}
+          ) : <a href={projectUrl(p.slug)}>{it ? 'Scopri il libro' : 'Explore the book'} →</a>}
         </div>
       </article>
     ))}
@@ -43,7 +45,10 @@ const blog = it ? '/blog/' : '/en/blog/';
   .projects { scroll-margin-top: 10rem; padding-block: 1.5rem; }
   h2 { font-size:clamp(1.4rem,4vw,1.9rem); margin-bottom:1.2rem; }
   .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-  article { padding:1.35rem; background:var(--color-bg-card); border:1px solid #293852; border-radius:14px; display:flex; flex-direction:column; }
+  article { position:relative; isolation:isolate; padding:1.35rem; background:var(--color-bg-card); border:1px solid #293852; border-radius:14px; display:flex; flex-direction:column; }
+  article h3 a::after { content:""; position:absolute; inset:0; border-radius:14px; }
+  article h3 a:focus-visible::after { outline:2px solid #91d3ff; outline-offset:3px; }
+  .links a { position:relative; z-index:1; }
   article:hover, article:focus-within { border-color:#589eda; }
   small { font-size:.75rem; color:#8eccff; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
   h3 { font-size:1.35rem; margin:.2rem 0; line-height:1.4; }
