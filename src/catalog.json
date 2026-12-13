@@ -1,0 +1,242 @@
+[
+  {
+    "it": "In evidenza",
+    "en": "Featured",
+    "projects": [
+      {
+        "slug": "limen",
+        "name": "Limen",
+        "it": "Esplora su una mappa le stime di pericolo per frane, alluvioni e incendi in Italia nelle prossime 72 ore.",
+        "en": "Explore 72-hour estimates of landslide, flood and wildfire hazards across Italy."
+      },
+      {
+        "slug": "knowledge-graph",
+        "name": "Knowledge Graph",
+        "it": "Segui gli esempi di AI che Ragiona per collegare documenti, Neo4j e agenti con GraphRAG e MCP.",
+        "en": "Follow the examples from AI that Reasons to connect documents, Neo4j and agents with GraphRAG and MCP."
+      },
+      {
+        "slug": "mcp-geo-server",
+        "name": "MCP GeoServer",
+        "it": "Chiedi una mappa in linguaggio naturale e scopri come un agente sceglie i livelli di GeoServer.",
+        "en": "Ask for a map in plain language and see how an agent selects GeoServer layers."
+      },
+      {
+        "slug": "spazio-comune",
+        "name": "Spazio Comune",
+        "it": "Cerca un orario libero e prenota uno spazio comunale con SPID o CIE e pagoPA.",
+        "en": "Find a time slot and book a municipal facility using Italian digital identity and payment services."
+      },
+      {
+        "slug": "quandopassa",
+        "name": "QuandoPassa",
+        "it": "Trova la fermata più vicina e stima la posizione dei bus dagli orari GTFS, senza tracciamento GPS.",
+        "en": "Find nearby stops and estimate bus positions from GTFS schedules without GPS tracking."
+      },
+      {
+        "slug": "aes-inference-lab",
+        "name": "AES Inference Lab",
+        "it": "Confronta latenza e velocità dei modelli sui tuoi server di inferenza.",
+        "en": "Compare latency and throughput across models on your own inference servers."
+      }
+    ]
+  },
+  {
+    "it": "Architettura di Limen",
+    "en": "Limen architecture",
+    "projects": [
+      {
+        "slug": "limen-core",
+        "name": "limen-core",
+        "it": "Incroci tra fonti ambientali",
+        "en": "Cross-checks between environmental datasets"
+      },
+      {
+        "slug": "limen-ml",
+        "name": "limen-ml",
+        "it": "Addestramento, calibrazione e verifica dei modelli di pericolo",
+        "en": "Hazard model training, calibration and evaluation"
+      },
+      {
+        "slug": "limen-agents",
+        "name": "limen-agents",
+        "it": "Assistenti e integrazioni con modelli linguistici",
+        "en": "Assistants and language model integrations"
+      },
+      {
+        "slug": "limen-common",
+        "name": "limen-common",
+        "it": "Funzioni condivise dalle librerie Limen",
+        "en": "Shared utilities for Limen libraries"
+      }
+    ]
+  },
+  {
+    "it": "Pioggia e fiumi",
+    "en": "Rain and rivers",
+    "projects": [
+      {
+        "slug": "dpc-radar",
+        "name": "dpc-radar",
+        "it": "Pioggia osservata dai radar della Protezione Civile",
+        "en": "Observed rainfall from Italian civil protection radars"
+      },
+      {
+        "slug": "regional-raingauges",
+        "name": "regional-raingauges",
+        "it": "Misure orarie dei pluviometri regionali",
+        "en": "Hourly readings from regional rain gauges"
+      },
+      {
+        "slug": "icon2i",
+        "name": "icon2i",
+        "it": "Previsioni di pioggia del modello ICON-2I",
+        "en": "Rainfall forecasts from ICON-2I"
+      },
+      {
+        "slug": "glofas-ewds",
+        "name": "glofas-ewds",
+        "it": "Portate fluviali GloFAS e indice di pericolo incendi",
+        "en": "GloFAS river discharge and fire weather index"
+      },
+      {
+        "slug": "rainfall-thresholds",
+        "name": "rainfall-thresholds",
+        "it": "Soglie di pioggia associate alle frane",
+        "en": "Rainfall thresholds for landslides"
+      }
+    ]
+  },
+  {
+    "it": "Territorio e terremoti",
+    "en": "Terrain and earthquakes",
+    "projects": [
+      {
+        "slug": "ispra-idrogeo",
+        "name": "ispra-idrogeo",
+        "it": "Inventario delle frane e mappe di pericolosità idraulica",
+        "en": "Italian landslide inventory and flood hazard maps"
+      },
+      {
+        "slug": "egms-client",
+        "name": "egms-client",
+        "it": "Movimenti del suolo rilevati da Copernicus",
+        "en": "Ground motion measured by Copernicus"
+      },
+      {
+        "slug": "ingv-shakemap",
+        "name": "ingv-shakemap",
+        "it": "Terremoti e mappe di scuotimento INGV",
+        "en": "Italian earthquake data and shaking intensity maps"
+      },
+      {
+        "slug": "cell-terrain",
+        "name": "cell-terrain",
+        "it": "Pendenza, quota e copertura del suolo per cella",
+        "en": "Slope, elevation and land cover per grid cell"
+      }
+    ]
+  },
+  {
+    "it": "Incendi e satelliti",
+    "en": "Wildfires and satellites",
+    "projects": [
+      {
+        "slug": "fwi-chain",
+        "name": "fwi-chain",
+        "it": "Calcolo del Canadian Fire Weather Index",
+        "en": "Canadian Fire Weather Index calculations"
+      },
+      {
+        "slug": "effis-client",
+        "name": "effis-client",
+        "it": "Perimetri delle aree bruciate e indici EFFIS",
+        "en": "Burnt areas and fire danger indices from EFFIS"
+      },
+      {
+        "slug": "firms-client",
+        "name": "firms-client",
+        "it": "Rilevazioni satellitari di incendi attivi da NASA FIRMS",
+        "en": "Active fire detections from NASA FIRMS"
+      },
+      {
+        "slug": "copernicus-ems",
+        "name": "copernicus-ems",
+        "it": "Mappe satellitari delle emergenze",
+        "en": "Satellite emergency mapping"
+      },
+      {
+        "slug": "imageserver-export",
+        "name": "imageserver-export",
+        "it": "Esportazione GeoTIFF da ArcGIS ImageServer",
+        "en": "GeoTIFF export from ArcGIS ImageServer"
+      }
+    ]
+  },
+  {
+    "it": "Dati e sviluppo",
+    "en": "Data and development",
+    "projects": [
+      {
+        "slug": "open-decision-connectors",
+        "name": "open-decision-connectors",
+        "it": "Accesso a dati aperti italiani ed europei da Python e MCP",
+        "en": "Italian and European open data through Python and MCP"
+      },
+      {
+        "slug": "python-package-template",
+        "name": "python-package-template",
+        "it": "Modello di progetto per librerie Python",
+        "en": "Starter project for Python packages"
+      }
+    ]
+  },
+  {
+    "it": "Formazione ed etica",
+    "en": "Education and ethics",
+    "projects": [
+      {
+        "slug": "ai-fluency",
+        "name": "ai-fluency",
+        "it": "Tecniche di prompting per Claude",
+        "en": "Prompt engineering techniques for Claude"
+      },
+      {
+        "slug": "AI-scuola",
+        "name": "AI-scuola",
+        "it": "Attività HTML interattive sull’IA per la classe",
+        "en": "Interactive classroom activities about AI"
+      },
+      {
+        "slug": "cert-forge",
+        "name": "cert-forge",
+        "it": "Simulazioni di esame per Claude Certified Architect Foundations",
+        "en": "Practice exams for Claude Certified Architect Foundations"
+      },
+      {
+        "slug": "cantiere-neemia",
+        "name": "Cantiere Neemia",
+        "it": "Una skill Claude per valutare le implicazioni etiche dei progetti IA",
+        "en": "A Claude skill for exploring ethical questions in AI projects"
+      }
+    ]
+  },
+  {
+    "it": "Lo Studio",
+    "en": "Studio resources",
+    "projects": [
+      {
+        "slug": "agent-engineering-studio.github.io",
+        "name": "Sito e blog",
+        "it": "Codice del sito bilingue in Astro",
+        "en": "Bilingual Astro website and blog"
+      },
+      {
+        "slug": ".github",
+        "name": "Profilo GitHub",
+        "it": "Presentazione e materiali grafici dello Studio",
+        "en": "Studio profile and visual assets"
+      }
+    ]
+  }
+]

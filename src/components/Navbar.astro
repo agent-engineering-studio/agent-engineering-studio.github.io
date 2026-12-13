@@ -112,7 +112,7 @@ const t = {
       </li>
 
       {altLangHref && (
-        <li>
+        <li class="language">
           <a
             href={altLangHref}
             class="navbar__lang-switch"
@@ -239,8 +239,11 @@ const t = {
     .navbar__logo {
       height: 40px;
     }
+    .language { position:absolute; top:.75rem; right:1.5rem; }
     .navbar__links {
       width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
       overflow-x: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;

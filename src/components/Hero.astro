@@ -8,128 +8,25 @@ interface Props {
 }
 const { lang = 'it' } = Astro.props;
 
-const t = {
-  it: {
-    tagline: 'Uno spazio di studio sugli agenti AI.',
-    subtitle:
-      "Appunti, esperimenti e codice open source per capire come si costruiscono agenti AI che ragionano davvero. Un laboratorio personale aperto a chi vuole imparare insieme.",
-    badges: ['Open Source', 'MIT License', 'Studio personale'],
-    bookCta: 'Scopri il libro',
-    blogCta: 'Iscriviti alla newsletter',
-    blogHref: NEWSLETTER_SUBSCRIBE_URL,
-  },
-  en: {
-    tagline: 'A study space on AI agents.',
-    subtitle:
-      'Notes, experiments and open source code to understand how to build AI agents that actually reason. A personal laboratory open to anyone who wants to learn together.',
-    badges: ['Open Source', 'MIT License', 'Personal lab'],
-    bookCta: 'Discover the book',
-    blogCta: 'Subscribe to the newsletter',
-    blogHref: NEWSLETTER_SUBSCRIBE_URL,
-  },
-}[lang];
+const it = lang === 'it';
 ---
-
-<header class="hero">
-  <div class="container">
-
-    <!-- Tagline -->
-    <p class="hero__tagline animate-in animate-delay-1">
-      {t.tagline}
-    </p>
-
-    <!-- Sottotitolo -->
-    <p class="hero__subtitle animate-in animate-delay-2">
-      {t.subtitle}
-    </p>
-
-    <!-- Badge -->
-    <div class="hero__badges animate-in animate-delay-3">
-      {t.badges.map((b) => (
-        <span class="hero__badge hero__badge--neutral">{b}</span>
-      ))}
-    </div>
-
-    <!-- CTA -->
-    <div class="hero__cta animate-in animate-delay-4">
-
-      <a href="#books" class="hero__btn hero__btn--primary">
-        <!-- Book icon -->
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-        </svg>
-        {t.bookCta}
-      </a>
-
-      <a
-        href={t.blogHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hero__btn hero__btn--secondary"
-      >
-        <!-- Mail / newsletter icon -->
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-          <polyline points="22,6 12,13 2,6"/>
-        </svg>
-        {t.blogCta}
-      </a>
-
-    </div>
+<header class="hero container">
+  <p class="eyebrow">{it ? 'Ricerca applicata · Open source' : 'Applied research · Open source'}</p>
+  <h1>{it ? 'Agenti IA, territorio e servizi pubblici' : 'AI agents, environmental data and public services'}</h1>
+  <p class="intro">{it
+    ? 'Come si interpreta un dato di pioggia? Come si trova il prossimo bus? Agent Engineering Studio pubblica il codice, le fonti e i metodi per rispondere a queste domande.'
+    : 'What does a rainfall reading tell us? When is the next bus due? Agent Engineering Studio shares the code, data sources and methods behind the answers.'}</p>
+  <div class="hero__cta">
+    <a class="hero__btn hero__btn--primary" href={it ? '#progetti' : '#projects'}>{it ? 'Esplora i progetti' : 'Explore projects'} ↓</a>
+    <a class="hero__btn hero__btn--secondary" href="#books">{it ? 'Pubblicazioni' : 'Publications'}</a>
+    <a class="hero__btn hero__btn--secondary" href={NEWSLETTER_SUBSCRIBE_URL}>Newsletter</a>
   </div>
 </header>
-
 <style>
-  .hero {
-    padding: var(--space-2xl) 0 var(--space-xl);
-    text-align: center;
-  }
-
-  .hero__tagline {
-    font-size: clamp(1.25rem, 3vw, 1.7rem);
-    font-weight: 700;
-    color: var(--color-text);
-    margin-bottom: var(--space-sm);
-    letter-spacing: -0.01em;
-  }
-
-  .hero__subtitle {
-    font-size: clamp(0.9rem, 2vw, 1.05rem);
-    color: var(--color-text-muted);
-    max-width: 560px;
-    margin: 0 auto var(--space-lg);
-    line-height: 1.65;
-  }
-
-  .hero__badges {
-    display: flex;
-    gap: 0.5rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: var(--space-xl);
-  }
-
-  .hero__badge {
-    display: inline-block;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    background: var(--color-accent);
-    color: #fff;
-    text-decoration: none;
-    transition: background 0.2s;
-  }
-
-  .hero__badge--neutral {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--color-text-muted);
-    border: 1px solid var(--color-border);
-  }
-
+  .hero { text-align:center; padding-block:clamp(2rem,6vw,4rem) 2rem; }
+  .eyebrow { color:#f5b952; font-weight:600; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+  h1 { max-width:22ch; margin:1rem auto; font-size:clamp(2rem,5vw,3.55rem); line-height:1.1; color:#f6f9ff; letter-spacing:-.035em; text-wrap:balance; }
+  .intro { max-width:650px; margin:0 auto 1.5rem; color:#c1cee1; line-height:1.55; font-size:1.1rem; }
   .hero__cta {
     display: flex;
     gap: var(--space-sm);
@@ -150,13 +47,13 @@ const t = {
   }
 
   .hero__btn--primary {
-    background: var(--color-accent, #4A90E2);
+    background: #1264b1;
     color: #ffffff;
     box-shadow: 0 2px 10px rgba(74, 144, 226, 0.3);
   }
 
   .hero__btn--primary:hover {
-    background: var(--color-cta, #357ABD);
+    background: #145a9a;
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(74, 144, 226, 0.4);
     color: #ffffff;

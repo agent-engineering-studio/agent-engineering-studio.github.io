@@ -1,378 +1,81 @@
 ---
-/*
- * ProjectsSection.astro — Grid dei progetti open source
- * Un progetto con `hidden: true` resta qui ma non si mostra.
- */
-interface Props {
-  lang?: 'it' | 'en';
-}
-const { lang = 'it' } = Astro.props;
-
-const t = {
-  it: {
-    sectionId: 'progetti',
-    sectionAria: 'Progetti open source',
-    heading: 'Progetti',
-    intro:
-      'Progetti open source dello studio: <strong>dpc-radar</strong> (la pioggia d\'Italia dai radar della Protezione Civile), <strong>ispra-idrogeo</strong> (frane e pericolo alluvione dall\'ISPRA), due servizi per i Comuni, <strong>spazio-comune</strong> (prenotare un impianto sportivo con SPID e pagoPA) e <strong>quandopassa</strong> (il bus urbano sulla mappa), e <strong>knowledge-graph</strong> (companion del libro <strong>"AI che Ragiona"</strong>). Gli altri arriveranno, uno alla volta, insieme alle prossime puntate della rubrica <a href="/opendata">Open Data</a>.',
-    repoLink: 'Vai al repo',
-    siteLink: 'Apri il progetto',
-    orgLink: 'Org GitHub',
-    repoAria: (title: string) => `Vai al repository ${title} su GitHub`,
-    projects: [
-      {
-        slug: 'dpc-radar',
-        icon: '🌧️',
-        title: 'dpc-radar',
-        statusClass: 'status--dev',
-        description:
-          'La pioggia su tutta l\'Italia dai radar della Protezione Civile, in poche righe di Python: l\'ultima mappa, la pioggia in un punto, quanto è rara lì, le prossime due ore e l\'allerta ufficiale. Dice quando il dato non c\'è, invece di scrivere zero, e scarta le mappe difettose. L\'AI entra come assistente: un server MCP dà a Claude e agli altri assistenti otto strumenti per interrogare la pioggia, con llms.txt e una skill per gli agenti di coding. I numeri li calcola codice testato; il modello li spiega e scrive i resoconti, e ogni cifra del testo viene verificata contro i dati prima di essere salvata. Dati aperti del DPC, CC BY-SA 4.0.',
-        stack: ['Python', 'httpx', 'NumPy', 'rasterio', 'MCP', 'Claude', 'Next.js', 'Leaflet', 'Docker'],
-        liveUrl: 'https://agentengineering.it/dpc-radar/',
-        repoUrl: 'https://github.com/agent-engineering-studio/dpc-radar',
-      },
-      {
-        slug: 'ispra-idrogeo',
-        icon: '⛰️',
-        title: 'ispra-idrogeo',
-        statusClass: 'status--dev',
-        description:
-          'Le frane e il pericolo alluvione d\'Italia dai dati aperti dell\'ISPRA IdroGEO, in poche righe di Python: le 721.457 frane dell\'inventario nazionale, le mappe di pericolo e i numeri del rischio di ogni Comune. Dice se un punto è in un\'area a pericolo, quali frane ci sono vicino, quali hanno una data e quanto fidarsi dei dati in quel Comune. Con una mappa pronta per il sito del Comune e un server MCP per gli assistenti AI. Non legge la pioggia e non dà allerte.',
-        stack: ['Python', 'httpx', 'GeoPandas', 'DuckDB', 'MCP', 'Leaflet', 'Docker'],
-        liveUrl: 'https://agentengineering.it/ispra-idrogeo/',
-        repoUrl: 'https://github.com/agent-engineering-studio/ispra-idrogeo',
-      },
-      {
-        slug: 'spazio-comune',
-        icon: '🏟️',
-        title: 'spazio-comune',
-        statusClass: 'status--dev',
-        description:
-          'La prenotazione online di un impianto sportivo comunale: si sceglie l\'orario, si entra con SPID o CIE, si paga con pagoPA solo dopo aver scelto e si mostra un QR al custode. Quattro passi dal telefono al posto di sette su due portali. Un assistente IA trova gli orari liberi partendo da una frase, «calcetto venerdì sera alle 20», ma non prenota e non paga al posto di nessuno. L\'ufficio imposta orari e tariffe da una pagina di amministrazione. Open source (EUPL-1.2), riusabile da ogni Comune; pilota proposto a Gioia del Colle.',
-        stack: ['Python', 'FastAPI', 'PostgreSQL', 'Bootstrap Italia', 'SPID/CIE', 'pagoPA', 'MCP', 'Docker'],
-        liveUrl: 'https://agentengineering.it/spazio-comune/',
-        repoUrl: 'https://github.com/agent-engineering-studio/spazio-comune',
-      },
-      {
-        slug: 'quandopassa',
-        icon: '🚌',
-        title: 'quandopassa',
-        statusClass: 'status--dev',
-        description:
-          'Il bus urbano sulla mappa senza mettere un GPS sui bus: legge l\'orario ufficiale in formato GTFS e mostra dove si trova ogni bus secondo l\'orario, la fermata più vicina, tra quanti minuti arriva il prossimo e se fai in tempo a prenderlo. Con «Come arrivo», gli avvisi per lavori e scioperi, il bike sharing, un assistente IA in italiano e un backoffice per l\'ufficio trasporti. Le posizioni sono stime e l\'app lo dice sempre. Open source (EUPL-1.2); pilota proposto a Gioia del Colle.',
-        stack: ['Python', 'FastAPI', 'React', 'Leaflet', 'GTFS', 'GBFS', 'MCP', 'Docker'],
-        liveUrl: 'https://agentengineering.it/quandopassa/',
-        repoUrl: 'https://github.com/agent-engineering-studio/quandopassa',
-      },
-      {
-        slug: 'limen',
-        hidden: true,
-        icon: '⛰️',
-        title: 'limen',
-        statusClass: 'status--dev',
-        description:
-          'Mappa AI aperta del pericolo di frane, allagamenti e incendi in tutta Italia: oltre 300.000 celle da 1 km², ogni ora e con la previsione a 72 ore. Solo dati aperti (ISPRA, CNR-IRPI, Copernicus, INGV, EFFIS, NASA FIRMS). Tre ruoli: limen-core raccoglie i dati, calcola con un motore deterministico, prevede, calcola lo stato d\'allerta di ogni comune e manda gli avvisi, senza AI; limen-lab tiene tutta l\'AI (Claude e i modelli locali), misura le previsioni sugli eventi veri e corregge regole, fatti e testi con un registro, un esame e il ritorno automatico se peggiora, sotto la supervisione di una persona; limen è la mappa pubblica, in sola lettura. Affianca, non sostituisce, l\'allertamento della Protezione Civile.',
-        stack: ['Python', 'FastAPI', 'PostGIS', 'MapLibre', 'React', 'Claude', 'Docker'],
-        liveUrl: 'https://limen.agentengineering.it/',
-        repoUrl: 'https://github.com/agent-engineering-studio/limen',
-      },
-      {
-        slug: 'opendata-ai',
-        hidden: true,
-        icon: '🛰️',
-        title: 'opendata-ai',
-        statusClass: 'status--dev',
-        description:
-          'Accesso conversazionale agli open data italiani ed europei: un backend AI interroga in parallelo CKAN, ISTAT/Eurostat/OCSE (SDMX), OpenCoesione, OpenStreetMap e ISPRA, misura la maturità open data (ODM 2025) di un ente e la trasforma in progetti per il territorio — citando solo fonti ufficiali.',
-        stack: ['Python', 'FastAPI', 'FastMCP', 'A2A', 'Claude / Ollama', 'Next.js 15', 'PostGIS'],
-        liveUrl: 'https://opendata-ai.agentengineering.it/',
-        repoUrl: 'https://github.com/agent-engineering-studio/opendata-ai',
-      },
-      {
-        slug: 'knowledge-graph',
-        icon: '🧠',
-        title: 'knowledge-graph',
-        statusClass: 'status--dev',
-        description:
-          'Progetto companion del libro "AI che Ragiona". Knowledge graph con pipeline di ingestion, retrieval ibrido (vector + graph), interfaccia web e orchestrazione multi-agente.',
-        stack: ['Python', 'FastAPI', 'LangGraph', 'Neo4j', 'Redis', 'FastMCP', 'Next.js 15'],
-        liveUrl: undefined,
-        repoUrl: 'https://github.com/agent-engineering-studio/knowledge-graph',
-      },
-      {
-        slug: 'mcp-geo-server',
-        hidden: true,
-        icon: '🗺️',
-        title: 'mcp-geo-server',
-        statusClass: 'status--dev',
-        description:
-          'Server MCP intelligente per pilotare GeoServer in linguaggio naturale (Microsoft Agent Framework): un\'interfaccia chat + mappa risolve la richiesta nei layer giusti e li rende su mappa con legenda tematica. Bootstrap idempotente di shapefile in PostGIS, stili SLD tematici guidati da configurazione e catalogo domain-agnostic. Stack Docker nativo arm64/amd64.',
-        stack: ['Python', 'Microsoft Agent Framework', 'FastAPI', 'GeoServer', 'PostGIS', 'Leaflet', 'Claude / Ollama', 'Docker'],
-        liveUrl: undefined,
-        repoUrl: 'https://github.com/agent-engineering-studio/mcp-geo-server',
-      },
-    ],
-  },
-  en: {
-    sectionId: 'projects',
-    sectionAria: 'Open source projects',
-    heading: 'Projects',
-    intro:
-      'Open-source projects from the studio: <strong>dpc-radar</strong> (rain over Italy from the Civil Protection radar), <strong>ispra-idrogeo</strong> (landslides and flood hazard from ISPRA), two services for towns, <strong>spazio-comune</strong> (booking a sports ground with SPID and pagoPA) and <strong>quandopassa</strong> (the town bus on a map), and <strong>knowledge-graph</strong> (companion to the book <strong>"AI that Reasons"</strong>). More will follow, one at a time, alongside the next episodes of the <a href="/en/opendata">Open Data</a> series.',
-    repoLink: 'View repo',
-    siteLink: 'Open the project',
-    orgLink: 'GitHub Org',
-    repoAria: (title: string) => `Go to the ${title} repository on GitHub`,
-    projects: [
-      {
-        slug: 'dpc-radar',
-        icon: '🌧️',
-        title: 'dpc-radar',
-        statusClass: 'status--dev',
-        description:
-          'Rain over all of Italy from the Civil Protection radar, in a few lines of Python: the latest map, the rain at a place, how rare it is there, the next two hours and the official alert. It says when there is no data instead of writing zero, and rejects faulty maps. AI comes in as an assistant: an MCP server gives Claude and other assistants eight tools to query the rain, with llms.txt and a skill for coding agents. Tested code computes the numbers; the model explains them and writes the event reports, and every figure in the text is checked against the data before it is saved. Open DPC data, CC BY-SA 4.0.',
-        stack: ['Python', 'httpx', 'NumPy', 'rasterio', 'MCP', 'Claude', 'Next.js', 'Leaflet', 'Docker'],
-        liveUrl: 'https://agentengineering.it/dpc-radar/',
-        repoUrl: 'https://github.com/agent-engineering-studio/dpc-radar',
-      },
-      {
-        slug: 'ispra-idrogeo',
-        icon: '⛰️',
-        title: 'ispra-idrogeo',
-        statusClass: 'status--dev',
-        description:
-          'Italy\'s landslides and flood hazard from the open ISPRA IdroGEO data, in a few lines of Python: the 721,457 landslides of the national inventory, the hazard maps and the risk figures of every town. It tells you whether a point is in a hazard area, which landslides are nearby, which ones have a date and how far to trust the data in that town. With a ready-made map for a town\'s website and an MCP server for AI assistants. It reads no rain and gives no alert.',
-        stack: ['Python', 'httpx', 'GeoPandas', 'DuckDB', 'MCP', 'Leaflet', 'Docker'],
-        liveUrl: 'https://agentengineering.it/ispra-idrogeo/',
-        repoUrl: 'https://github.com/agent-engineering-studio/ispra-idrogeo',
-      },
-      {
-        slug: 'spazio-comune',
-        icon: '🏟️',
-        title: 'spazio-comune',
-        statusClass: 'status--dev',
-        description:
-          'Online booking for a town\'s sports ground: pick the time, sign in with SPID or CIE, pay with pagoPA only after choosing, and show a QR code to the caretaker. Four steps from a phone instead of seven across two portals. An AI assistant finds the free slots from a sentence, "five-a-side Friday evening at 8", but never books or pays for anyone. The office sets opening hours and fees from an admin page. Open source (EUPL-1.2), reusable by any town; pilot proposed in Gioia del Colle.',
-        stack: ['Python', 'FastAPI', 'PostgreSQL', 'Bootstrap Italia', 'SPID/CIE', 'pagoPA', 'MCP', 'Docker'],
-        liveUrl: 'https://agentengineering.it/spazio-comune/',
-        repoUrl: 'https://github.com/agent-engineering-studio/spazio-comune',
-      },
-      {
-        slug: 'quandopassa',
-        icon: '🚌',
-        title: 'quandopassa',
-        statusClass: 'status--dev',
-        description:
-          'The town bus on a map without putting a GPS on the bus: it reads the official timetable in GTFS format and shows where each bus is according to the timetable, the nearest stop, how many minutes until the next one and whether you can still catch it. With trip planning, notices for roadworks and strikes, bike sharing, an AI assistant in Italian and a back office for the transport office. Positions are estimates, and the app always says so. Open source (EUPL-1.2); pilot proposed in Gioia del Colle.',
-        stack: ['Python', 'FastAPI', 'React', 'Leaflet', 'GTFS', 'GBFS', 'MCP', 'Docker'],
-        liveUrl: 'https://agentengineering.it/quandopassa/',
-        repoUrl: 'https://github.com/agent-engineering-studio/quandopassa',
-      },
-      {
-        slug: 'limen',
-        hidden: true,
-        icon: '⛰️',
-        title: 'limen',
-        statusClass: 'status--dev',
-        description:
-          'Open AI map of landslide, flood and wildfire hazard across Italy: over 300,000 one-km² cells, every hour and with a 72-hour forecast. Open data only (ISPRA, CNR-IRPI, Copernicus, INGV, EFFIS, NASA FIRMS). Three roles: limen-core collects the data, computes with a deterministic engine, forecasts, computes the alert state of every municipality and sends the alerts, with no AI; limen-lab holds all the AI (Claude and local models), measures the forecasts against real events and corrects rules, facts and texts with a register, an exam and an automatic rollback if they do worse, supervised by a person; limen is the public map, read-only. It complements, and does not replace, official civil-protection warnings.',
-        stack: ['Python', 'FastAPI', 'PostGIS', 'MapLibre', 'React', 'Claude', 'Docker'],
-        liveUrl: 'https://limen.agentengineering.it/',
-        repoUrl: 'https://github.com/agent-engineering-studio/limen',
-      },
-      {
-        slug: 'opendata-ai',
-        hidden: true,
-        icon: '🛰️',
-        title: 'opendata-ai',
-        statusClass: 'status--dev',
-        description:
-          'Conversational access to Italian and European open data: an AI backend fans out across CKAN, ISTAT/Eurostat/OECD (SDMX), OpenCoesione, OpenStreetMap and ISPRA, measures an entity’s open-data maturity (ODM 2025) and turns it into projects for the territory — citing only official sources.',
-        stack: ['Python', 'FastAPI', 'FastMCP', 'A2A', 'Claude / Ollama', 'Next.js 15', 'PostGIS'],
-        liveUrl: 'https://opendata-ai.agentengineering.it/',
-        repoUrl: 'https://github.com/agent-engineering-studio/opendata-ai',
-      },
-      {
-        slug: 'knowledge-graph',
-        icon: '🧠',
-        title: 'knowledge-graph',
-        statusClass: 'status--dev',
-        description:
-          'Companion project of the book "AI that Reasons". Knowledge graph with ingestion pipelines, hybrid retrieval (vector + graph), web UI and multi-agent orchestration.',
-        stack: ['Python', 'FastAPI', 'LangGraph', 'Neo4j', 'Redis', 'FastMCP', 'Next.js 15'],
-        liveUrl: undefined,
-        repoUrl: 'https://github.com/agent-engineering-studio/knowledge-graph',
-      },
-      {
-        slug: 'mcp-geo-server',
-        hidden: true,
-        icon: '🗺️',
-        title: 'mcp-geo-server',
-        statusClass: 'status--dev',
-        description:
-          'Intelligent MCP server to drive GeoServer in natural language (Microsoft Agent Framework): a chat + map UI resolves a request to the right layers and renders them with a thematic legend. Idempotent shapefile bootstrap into PostGIS, config-driven thematic SLD styles and a domain-agnostic catalog. Native arm64/amd64 Docker stack.',
-        stack: ['Python', 'Microsoft Agent Framework', 'FastAPI', 'GeoServer', 'PostGIS', 'Leaflet', 'Claude / Ollama', 'Docker'],
-        liveUrl: undefined,
-        repoUrl: 'https://github.com/agent-engineering-studio/mcp-geo-server',
-      },
-    ],
-  },
-}[lang];
+import catalog from '../catalog.json';
+interface Props { lang: 'it' | 'en' }
+const { lang } = Astro.props;
+const it = lang === 'it';
+const [featured, ...areas] = catalog;
+const github = 'https://github.com/agent-engineering-studio/';
+const demos = new Set(['dpc-radar', 'ispra-idrogeo', 'quandopassa', 'spazio-comune']);
+const titles: Record<string,string> = it ? {} : {
+  '.github': 'GitHub profile', 'agent-engineering-studio.github.io': 'Website and blog'
+};
+const categories = it
+  ? ['Ambiente','Grafi di conoscenza','Cartografia','Servizi comunali','Trasporti','Inferenza']
+  : ['Environment','Knowledge graphs','Mapping','Public services','Transit','Inference'];
 ---
-
-<section id={t.sectionId} class="projects" aria-label={t.sectionAria}>
-  <div class="container">
-    <h2 class="projects__heading">{t.heading}</h2>
-    <p class="projects__intro" set:html={t.intro}></p>
-
-    <div class="projects__grid">
-      {t.projects.filter((p) => !('hidden' in p && p.hidden)).map((p) => (
-        <article class={`project-card ${p.statusClass === 'status--soon' ? 'project-card--soon' : ''}`}>
-          <div class="project-card__header">
-            <span class="project-card__icon" aria-hidden="true">{p.icon}</span>
-          </div>
-
-          <h3 class="project-card__title">{p.title}</h3>
-          <p class="project-card__desc">{p.description}</p>
-
-          <div class="project-card__stack">
-            {p.stack.map((tag) => (
-              <span class="project-card__tag">{tag}</span>
-            ))}
-          </div>
-
-          <a
-            href={p.liveUrl ?? p.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="project-card__link"
-            aria-label={t.repoAria(p.title)}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-            </svg>
-            {p.liveUrl ? t.siteLink : p.statusClass === 'status--soon' ? t.orgLink : t.repoLink}
-          </a>
-        </article>
-      ))}
+<section id={it ? 'progetti' : 'projects'} class="projects container" aria-labelledby="selected">
+  <h2 id="selected">{it ? 'Progetti in evidenza' : 'Featured projects'}</h2>
+  <div class="grid">
+    {featured.projects.map((p,i) => (
+      <article>
+        <small>{categories[i]}</small>
+        <h3><a href={github+p.slug}>{p.name} <span aria-hidden="true">→</span></a></h3>
+        <p>{p[lang]}</p>
+        {demos.has(p.slug) && <a class="detail" href={'/'+p.slug+'/'}>{it ? 'Visita il sito' : 'Project website'} →</a>}
+        {p.slug==='limen' && <a class="detail" href="https://limen-docs.agentengineering.it/">{it ? 'Leggi il libro' : 'Read the book (Italian)'} →</a>}
+        {p.slug==='knowledge-graph' && <a class="detail" href="#books">{it ? 'Vai alle pubblicazioni' : 'View publications'} →</a>}
+      </article>
+    ))}
+  </div>
+  <aside>{it ? 'Le stime di Limen sono sperimentali. Per le allerte ufficiali consulta la Protezione Civile.' : 'Limen estimates are experimental. Consult civil protection authorities for official warnings.'}</aside>
+  <h2 id="catalog">{it ? 'Esplora per area' : 'Browse by area'}</h2>
+  {areas.map(group => (
+    <details>
+      <summary>{group[lang]} <span>({group.projects.length})</span></summary>
+      <ul>{group.projects.map(p => (
+        <li>
+          <a href={github+p.slug}>{titles[p.slug] ?? p.name}</a>
+          <div>{p[lang]} {demos.has(p.slug) && <a class="detail" href={'/'+p.slug+'/'}>{it ? 'Sito' : 'Website'} →</a>}</div>
+        </li>
+      ))}</ul>
+    </details>
+  ))}
+  <div class="founder">
+    <img width="92" height="92" loading="lazy" src="https://raw.githubusercontent.com/gzileni/gzileni/main/assets/claude-certified-developer-foundations.png" alt="Claude Certified Developer — Foundations"/>
+    <div><small>{it ? 'Fondatore' : 'Founder'}</small>
+      <h3><a href="https://github.com/gzileni">Giuseppe Zileni →</a></h3>
+      <p>AI Solution Architect · Claude Certified Developer — Foundations</p>
     </div>
   </div>
 </section>
-
 <style>
-  .projects {
-    padding: var(--space-xl) 0;
-  }
-
-  .projects__heading {
-    text-align: center;
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin-bottom: var(--space-sm);
-  }
-
-  .projects__intro {
-    text-align: center;
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-xl);
-    max-width: 520px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.6;
-  }
-
-  .projects__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--space-md);
-  }
-
-  .project-card {
-    display: flex;
-    flex-direction: column;
-    padding: var(--space-lg);
-    background: rgba(15, 34, 64, 0.4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-lg, 12px);
-    transition: border-color 0.2s, transform 0.2s;
-  }
-
-  .project-card:hover {
-    border-color: var(--color-accent);
-    transform: translateY(-2px);
-  }
-
-  .project-card--soon {
-    opacity: 0.75;
-    border-style: dashed;
-  }
-
-  .project-card--soon:hover {
-    opacity: 0.9;
-  }
-
-  .project-card__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--space-sm);
-  }
-
-  .project-card__icon {
-    font-size: 1.5rem;
-  }
-
-
-  .project-card__title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin-bottom: var(--space-xs);
-    font-family: var(--font-mono, monospace);
-  }
-
-  .project-card__desc {
-    font-size: 0.86rem;
-    color: var(--color-text-muted);
-    line-height: 1.6;
-    flex: 1;
-    margin-bottom: var(--space-md);
-  }
-
-  .project-card__stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-bottom: var(--space-md);
-  }
-
-  .project-card__tag {
-    font-size: 0.72rem;
-    padding: 0.15rem 0.5rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 4px;
-    color: var(--color-text-muted);
-    font-family: var(--font-mono, monospace);
-  }
-
-  .project-card__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--color-accent);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s, color 0.2s;
-    width: fit-content;
-  }
-
-  .project-card__link:hover {
-    color: var(--color-cta);
-    border-bottom-color: var(--color-cta);
+  .projects { scroll-margin-top: 10rem; padding-block: 1.5rem; }
+  h2 { font-size:clamp(1.4rem,4vw,1.9rem); margin-bottom:1.2rem; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  article { padding:1.35rem; background:var(--color-bg-card); border:1px solid #293852; border-radius:14px; display:flex; flex-direction:column; }
+  article:hover, article:focus-within { border-color:#589eda; }
+  small { font-size:.75rem; color:#8eccff; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+  h3 { font-size:1.35rem; margin:.2rem 0; line-height:1.4; }
+  a { color:#91d3ff; }
+  h3 a { color:#f5f8ff; }
+  span { color:#95b9de; font-weight:400; }
+  p,li { color:#c0cfe2; line-height:1.5; }
+  article p { flex:1; }
+  .detail { display:inline-block; font-size:.93rem; }
+  article .detail { margin-top:.85rem; }
+  a:hover,summary:hover { color:var(--color-cta-hover); }
+  aside { margin:1rem 0 2.4rem; font-size:.92rem; color:#abbcd2; }
+  details { border-top:1px solid #2b3a51; }
+  summary { padding:.9rem 0; font-size:1.08rem; cursor:pointer; font-weight:600; }
+  summary::marker { color:#72bbff; }
+  li { display:grid; grid-template-columns: minmax(0, 15rem) 1fr; gap:1rem; padding:.55rem 0; overflow-wrap:anywhere; }
+  ul { padding-bottom:1rem; }
+  .founder { display:flex; gap:1.3rem; align-items:center; border-top:1px solid #2b3a51; padding-top:2rem; margin-top:1rem; }
+  .founder img { flex:none; }
+  @media(max-width:650px) {
+    .grid,li { grid-template-columns:1fr; }
+    li { gap:0; }
+    .founder { align-items:flex-start; gap:.75rem; }
+    .founder img { width:68px; height:auto; }
   }
 </style>
