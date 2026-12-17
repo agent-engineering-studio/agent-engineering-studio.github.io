@@ -12,6 +12,13 @@ project:
   name: "<repository>"
   repo: "https://github.com/agent-engineering-studio/<repository>"
   docs: "https://agentengineering.it/<repository>/"
+# Le fonti di dati aperti: compaiono nel riquadro "Dati aperti" dell'articolo
+# e nella scheda della puntata nella pagina della rubrica. Una voce per fonte.
+datasets:
+  - name: "<nome del dataset>"
+    publisher: "<ente che lo pubblica>"
+    url: "https://<pagina dei dati aperti>"
+    license: "<licenza, es. CC BY 4.0>"
 draft: true
 ---
 

@@ -14,6 +14,11 @@ project:
     docs: "https://agentengineering.it/dpc-radar/"
 draft: false
 lang: "en"
+datasets:
+  - name: "IdroGEO: IFFI landslide inventory and events"
+    publisher: "ISPRA"
+    url: "https://idrogeo.isprambiente.it/app/page/open-data"
+    license: "CC BY-SA 4.0"
 ---
 
 *Updated on 30 November 2026: at the end you will find [the rain that fell before each landslide](#update-30-november-the-rain-before-the-landslide), with what is new in ispra-idrogeo and dpc-radar.*

@@ -11,6 +11,19 @@ project:
   repo: "https://github.com/agent-engineering-studio/rainfall-thresholds"
   docs: "https://agentengineering.it/rainfall-thresholds/"
 draft: false
+datasets:
+  - name: "e-ITALICA, catalogue of rainfall-induced landslides"
+    publisher: "CNR IRPI"
+    url: "https://doi.org/10.5281/zenodo.14204473"
+    license: "CC BY 4.0"
+  - name: "IdroGEO: IFFI landslide inventory and events"
+    publisher: "ISPRA"
+    url: "https://idrogeo.isprambiente.it/app/page/open-data"
+    license: "CC BY-SA 4.0"
+  - name: "National weather radar"
+    publisher: "Civil Protection Department"
+    url: "https://radar.protezionecivile.gov.it/"
+    license: "CC BY-SA 4.0"
 ---
 
 Between 9 and 10 October 2026, at Melito di Porto Salvo in Calabria, 166 millimetres of rain fell in 35 hours. Landslides came down around Reggio.
@@ -29,11 +42,15 @@ To see it at work we built the **calibration bench**: an open and free page, mad
 
 ## The data in brief
 
-To know how much rain it takes, you have to count past landslides and the rain before them. In Italy researchers of the CNR did it, in a catalogue called **e-ITALICA**. It holds about 6,000 landslides, from 1996 to 2021. For each one it says how many hours it rained and how many millimetres fell, measured at the nearest rain gauge. A rain gauge is the instrument on the ground that collects the rain.
+This episode stands on two **open datasets**: public data anyone can download and reuse, for free, crediting who produced it.
 
-The bench adds two more sources, told in the earlier episodes. The **ISPRA landslides** with an exact date, from 2018 to 2025. And the rain seen by the **Civil Protection radar** in the two days before each of them.
+**e-ITALICA, from the CNR.** To know how much rain it takes, you have to count past landslides and the rain before them. In Italy researchers of the Research Institute for Geo-Hydrological Protection of the CNR (CNR IRPI) did it, in a catalogue called [**e-ITALICA**](https://doi.org/10.5281/zenodo.14204473). It holds about 6,000 landslides, from 1996 to 2021. For each one it says how many hours it rained and how many millimetres fell, measured at the nearest rain gauge. A rain gauge is the instrument on the ground that collects the rain. The catalogue is published on Zenodo, the open archive for research data, under CC BY 4.0: you download it with no account.
 
-All of it is public data. It can be used freely, crediting who produced it. The program that puts it together, **rainfall-thresholds**, is open too: anyone can read it, use it and improve it.
+**IdroGEO, from ISPRA.** The Italian Institute for Environmental Protection and Research publishes on its [IdroGEO](https://idrogeo.isprambiente.it/app/page/open-data) portal the inventory of Italian landslides, IFFI, and the archive of landslide events, under CC BY-SA 4.0. The bench uses the landslides with an exact date, from 2018 to 2025. We told their story in the [second episode](/en/blog/frane-pericolo-idrogeologico-ispra-idrogeo).
+
+To these it adds the rain seen by the [Civil Protection radar](https://radar.protezionecivile.gov.it/) in the two days before each landslide, open data too, told in the [first episode](/en/blog/pioggia-radar-protezione-civile-dpc-radar).
+
+The program that puts them together, **rainfall-thresholds**, is open too: anyone can read it, use it and improve it.
 
 ## What it really measures
 

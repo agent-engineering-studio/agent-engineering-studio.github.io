@@ -46,6 +46,8 @@ Una puntata per ogni repository dell'organizzazione che usa dati pubblici. Gli a
 
 Ogni puntata indica nel frontmatter il progetto (`project: name, repo, docs`): la pagina della rubrica e l'articolo mostrano il link al sito GitHub Pages del repository (es. [agentengineering.it/dpc-radar](https://agentengineering.it/dpc-radar/)) e al codice. Ogni repository raccontato deve quindi avere il suo sito pubblicato su GitHub Pages.
 
+Ogni puntata elenca nel frontmatter anche le fonti di dati aperti (`datasets: name, publisher, url, license`): compaiono nel riquadro «Dati aperti» in testa all'articolo e nella scheda della puntata nella pagina della rubrica, con il link alla pagina dei dati e la licenza.
+
 Ogni puntata risponde alle stesse cinque domande: il dato in breve, che cosa misura davvero, dove può ingannare, che cosa ci costruisci, i limiti detti chiaramente.
 
 **Linguaggio**, lo stesso del README di dpc-radar: frasi brevi, parole di tutti i giorni, una parola tecnica per volta e spiegata la prima volta, ogni affermazione con un caso e un numero presi dal repository, i limiti scritti accanto ai risultati. Niente tabelle: i confronti si scrivono in prosa.

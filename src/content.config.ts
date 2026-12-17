@@ -7,6 +7,15 @@ const projectSchema = z.object({
   docs: z.string().url().optional(),
 });
 
+const datasetSchema = z.object({
+  /** Nome del dataset, es. "e-ITALICA". */
+  name: z.string(),
+  /** Chi lo pubblica, es. "CNR IRPI". */
+  publisher: z.string(),
+  url: z.string().url(),
+  license: z.string(),
+});
+
 const blog = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
   schema: z.object({
@@ -22,6 +31,8 @@ const blog = defineCollection({
     /** Progetto open source raccontato dall'articolo: repository e sito GitHub Pages. */
     /** Uno o più progetti: un aggiornamento comune a più librerie li elenca tutti. */
     project: z.union([projectSchema, z.array(projectSchema).min(1)]).optional(),
+    /** Fonti di dati aperti usate dall'articolo: evidenziate nell'articolo e nella pagina della rubrica. */
+    datasets: z.array(datasetSchema).optional(),
   }),
 });
 
