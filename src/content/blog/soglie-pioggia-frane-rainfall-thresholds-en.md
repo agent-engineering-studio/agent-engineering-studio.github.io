@@ -107,11 +107,19 @@ A notebook of the project puts them together: it takes the landslides ISPRA date
 
 **A page for public bodies.** The project includes a **calibration bench**, in Italian, built with the design kit of the Italian public administration. Since version 0.6 it opens on an OpenStreetMap map with **1,170 real landslides**: the ISPRA ones dated to the day, from 2018 to 2025. Each point is coloured by the radar rain of the two days before, against the national line: 538 above, 377 below, 224 with no rain seen by the radar, 31 not measured. A click opens the landslide's card: where, when, which type, how many millimetres in how many hours, what the line asked, and that the radar reads less rain than a gauge. A click on a region opens its card: how well the national line fits it, in a hundred dots.
 
+![The map of the calibration bench: Italy on OpenStreetMap with the regional boundaries and hundreds of coloured points, one per landslide, dense on the Emilian Apennines and in Liguria](/images/blog/banco-taratura-mappa-frane.jpg)
+
+*The map the bench opens on: in green the landslides with radar rain above the threshold, in orange those below, in grey those with no rain seen by the radar. Data: ISPRA IdroGEO, CC BY-SA 4.0; radar of the Dipartimento della Protezione Civile, CC BY-SA 4.0; © OpenStreetMap; ISTAT boundaries.*
+
+![The card of a landslide in Genoa, 15 October 2019: the radar estimated 295.9 millimetres in 37 hours, the threshold of the north asked 37.1](/images/blog/banco-taratura-scheda-frana.jpg)
+
+*One click on a point: the Genoa landslide of 15 October 2019, with the radar rain next to what the threshold asked, and the warning that radar is not a rain gauge. The bench is in Italian.*
+
 People outside the field follow a guided path of three questions: where you are, whether the national threshold holds there, whether you need your own. The technical mode keeps every control: it fits a threshold on the landslides that matter, compares it with the national one and exports it. A separate page explains the method in fourteen sections, each with a plain-words summary before the detail. For Apulia, on 140 landslides, the local threshold asks 26.4 millimetres in 24 hours, the national one for the south 27.1. The cost in false alarms stays **"not measured"** until the body loads the rain of one of its gauges: never zero.
 
-![The calibration bench open on Apulia: the chart of the threshold fitted on 140 landslides and the table of the rain it asks from 1 to 72 hours](https://raw.githubusercontent.com/agent-engineering-studio/rainfall-thresholds/main/docs/img/blog/banco-di-taratura-puglia.jpg)
+![The card of Apulia: 6 landslides in 100 below the national threshold, close to the 5 expected; the national threshold asks 27 millimetres in a day, Apulia's own 26](/images/blog/banco-taratura-scheda-puglia.jpg)
 
-*The first version of the calibration bench, open on the Comune di Gioia del Colle. Data: e-ITALICA v4, CC BY 4.0.*
+*The card of Apulia in the guided path, open on the Comune di Gioia del Colle: the national threshold holds here, and a regional one would change little. Data: e-ITALICA v4, CC BY 4.0.*
 
 **A page to understand.** The library's site has [a page to try](https://agentengineering.it/rainfall-thresholds/explainer/): pick a region, a duration and the rain that fell, and see where it stands against the threshold and the landslides of the past. It runs in the browser, with no server. Good for a school or a public meeting.
 

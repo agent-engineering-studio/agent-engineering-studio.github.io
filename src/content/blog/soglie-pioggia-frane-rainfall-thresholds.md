@@ -106,11 +106,19 @@ Un notebook del progetto le mette insieme: prende le frane datate dall'ISPRA da 
 
 **Una pagina per l'ente.** Il progetto include un **banco di taratura**, in italiano, con il kit grafico della Pubblica Amministrazione. Dalla versione 0.6 si apre su una mappa di OpenStreetMap con **1.170 frane vere**: quelle dell'ISPRA datate al giorno, dal 2018 al 2025. Ogni punto è colorato dalla pioggia del radar nei due giorni prima, confrontata con la linea nazionale: 538 sopra, 377 sotto, 224 senza pioggia vista dal radar, 31 non misurate. Un clic apre la scheda della frana: dove, quando, che tipo, quanti millimetri in quante ore, che cosa chiedeva la linea, e che il radar legge meno pioggia del pluviometro. Un clic su una regione apre la sua scheda: quanto le sta bene la linea nazionale, in cento puntini.
 
+![La mappa del banco di taratura: l'Italia su OpenStreetMap con i confini delle regioni e centinaia di punti colorati, uno per frana, fitti sull'Appennino emiliano e in Liguria](/images/blog/banco-taratura-mappa-frane.jpg)
+
+*La mappa con cui si apre il banco: in verde le frane con la pioggia del radar sopra la soglia, in arancio quelle sotto, in grigio quelle senza pioggia vista dal radar. Dati: ISPRA IdroGEO, CC BY-SA 4.0; radar del Dipartimento della Protezione Civile, CC BY-SA 4.0; © OpenStreetMap; confini ISTAT.*
+
+![La scheda di una frana a Genova, 15 ottobre 2019: il radar ha stimato 295,9 millimetri in 37 ore, la soglia del Nord ne chiedeva 37,1](/images/blog/banco-taratura-scheda-frana.jpg)
+
+*Un clic su un punto: la frana di Genova del 15 ottobre 2019, con la pioggia del radar accanto a quella che la soglia chiedeva, e l'avvertenza che il radar non è un pluviometro.*
+
 Chi non è del mestiere segue un percorso guidato di tre domande: dove sei, se la soglia nazionale lì regge, se te ne serve una tua. La modalità tecnica tiene tutti i controlli: tara una soglia sulle frane che contano, la confronta con quella nazionale e la esporta. Una pagina a parte spiega il metodo in quattordici sezioni, ognuna con un riassunto in parole semplici prima del dettaglio. Per la Puglia, su 140 frane, la soglia locale chiede 26,4 millimetri in 24 ore, quella nazionale del Sud 27,1. Il costo in falsi allarmi resta scritto **«non misurato»** finché l'ente non carica la pioggia di un suo pluviometro: mai zero.
 
-![Il banco di taratura aperto sulla Puglia: il grafico della soglia tarata su 140 frane e la tabella della pioggia che chiede da 1 a 72 ore](https://raw.githubusercontent.com/agent-engineering-studio/rainfall-thresholds/main/docs/img/blog/banco-di-taratura-puglia.jpg)
+![La scheda della Puglia: 6 frane su 100 sotto la soglia nazionale, vicino alle 5 attese; la soglia nazionale chiede 27 millimetri in un giorno, quella della Puglia 26](/images/blog/banco-taratura-scheda-puglia.jpg)
 
-*La prima versione del banco di taratura, aperta sul Comune di Gioia del Colle. Dati: e-ITALICA v4, CC BY 4.0.*
+*La scheda della Puglia nel percorso guidato, aperta sul Comune di Gioia del Colle: la soglia nazionale qui regge, e una soglia regionale cambierebbe poco. Dati: e-ITALICA v4, CC BY 4.0.*
 
 **Una pagina per capire.** Sul sito della libreria c'è [una pagina da provare](https://agentengineering.it/rainfall-thresholds/explainer/): si sceglie una regione, una durata e la pioggia caduta, e si vede dove cade rispetto alla soglia e alle frane del passato. Gira nel browser, senza server. Va bene per una scuola o un incontro pubblico.
 
