@@ -13,6 +13,11 @@ project:
     repo: "https://github.com/agent-engineering-studio/dpc-radar"
     docs: "https://agentengineering.it/dpc-radar/"
 draft: false
+datasets:
+  - name: "IdroGEO: inventario delle frane IFFI ed eventi"
+    publisher: "ISPRA"
+    url: "https://idrogeo.isprambiente.it/app/page/open-data"
+    license: "CC BY-SA 4.0"
 ---
 
 *Aggiornata il 30 novembre 2026: in fondo trovi [la pioggia caduta prima di ogni frana](#aggiornamento-del-30-novembre-la-pioggia-prima-della-frana), con le novità di ispra-idrogeo e dpc-radar.*

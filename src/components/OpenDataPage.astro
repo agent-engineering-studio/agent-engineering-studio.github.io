@@ -47,6 +47,7 @@ const t = {
     ],
     empty: 'La prima puntata è in arrivo.',
     projectSite: 'Sito del progetto',
+    data: 'Dati aperti',
     projectCode: 'Codice su GitHub',
     readMore: "Leggi l'articolo",
     ctaTitle: 'Partecipa',
@@ -70,6 +71,7 @@ const t = {
     ],
     empty: 'English episodes are on their way. Meanwhile, the Italian ones are on the <a href="/opendata" hreflang="it">Italian page</a>.',
     projectSite: 'Project site',
+    data: 'Open data',
     projectCode: 'Code on GitHub',
     readMore: 'Read the article',
     ctaTitle: 'Get involved',
@@ -119,6 +121,16 @@ const t = {
                 <a href={project.repo} target="_blank" rel="noopener noreferrer" class="project-link">{t.projectCode}</a>
               </div>
           ))}
+          {(post.data.datasets ?? []).length > 0 && (
+            <div class="data-links">
+              <span class="data-label">{t.data}</span>
+              {(post.data.datasets ?? []).map(d => (
+                <a href={d.url} target="_blank" rel="noopener noreferrer" class="data-link">
+                  {d.name} <span class="data-pub">· {d.publisher} · {d.license}</span>
+                </a>
+              ))}
+            </div>
+          )}
           <a href={postHref(post.id)} class="post-card__link">
             <div class="post-card__meta">
               <time datetime={post.data.pubDate.toISOString()}>
@@ -330,4 +342,23 @@ const t = {
   }
   .project-link:hover { color: var(--color-accent); }
   .project-link--main { color: var(--color-accent); font-weight: 600; }
+  .data-links {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm) var(--space-md);
+    flex-wrap: wrap;
+    padding: var(--space-sm) var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(76,175,80,0.06);
+    font-size: 0.85rem;
+  }
+  .data-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+  }
+  .data-link { color: #66bb6a; font-weight: 600; text-decoration: none; }
+  .data-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .data-pub { color: var(--color-text-muted); font-weight: 400; }
 </style>

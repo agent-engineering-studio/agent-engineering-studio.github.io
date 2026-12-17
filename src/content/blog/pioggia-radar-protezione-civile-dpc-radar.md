@@ -10,6 +10,11 @@ project:
   repo: "https://github.com/agent-engineering-studio/dpc-radar"
   docs: "https://agentengineering.it/dpc-radar/"
 draft: false
+datasets:
+  - name: "Radar meteorologico nazionale"
+    publisher: "Dipartimento della Protezione Civile"
+    url: "https://radar.protezionecivile.gov.it/"
+    license: "CC BY-SA 4.0"
 ---
 
 Il 10 ottobre 2026, per Melito di Porto Salvo, in Calabria, la previsione diceva 20 millimetri di pioggia. Ne sono caduti 192.

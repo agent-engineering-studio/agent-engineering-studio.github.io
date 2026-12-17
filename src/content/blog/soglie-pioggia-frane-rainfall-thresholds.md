@@ -10,6 +10,19 @@ project:
   repo: "https://github.com/agent-engineering-studio/rainfall-thresholds"
   docs: "https://agentengineering.it/rainfall-thresholds/"
 draft: false
+datasets:
+  - name: "e-ITALICA, catalogo delle frane innescate dalla pioggia"
+    publisher: "CNR IRPI"
+    url: "https://doi.org/10.5281/zenodo.14204473"
+    license: "CC BY 4.0"
+  - name: "IdroGEO: inventario delle frane IFFI ed eventi"
+    publisher: "ISPRA"
+    url: "https://idrogeo.isprambiente.it/app/page/open-data"
+    license: "CC BY-SA 4.0"
+  - name: "Radar meteorologico nazionale"
+    publisher: "Dipartimento della Protezione Civile"
+    url: "https://radar.protezionecivile.gov.it/"
+    license: "CC BY-SA 4.0"
 ---
 
 Tra il 9 e il 10 ottobre 2026, a Melito di Porto Salvo, in Calabria, sono caduti 166 millimetri di pioggia in 35 ore. Nella zona di Reggio sono scese frane.
@@ -28,11 +41,15 @@ Per vederla all'opera abbiamo costruito il **banco di taratura**: una pagina ape
 
 ## Il dato in breve
 
-Per sapere quanta pioggia serve, bisogna contare le frane del passato e la pioggia che le ha precedute. In Italia lo hanno fatto i ricercatori del CNR, con un catalogo che si chiama **e-ITALICA**. Contiene circa 6.000 frane, dal 1996 al 2021. Per ognuna dice quante ore è durata la pioggia e quanti millimetri ne sono caduti, misurati dal pluviometro più vicino. Il pluviometro è lo strumento a terra che raccoglie la pioggia.
+Questa puntata si regge su due **dati aperti**: dati pubblici che chiunque può scaricare e riusare, gratis, citando chi li ha prodotti.
 
-Il banco aggiunge altre due fonti, già raccontate nelle puntate di prima. Le **frane dell'ISPRA** che hanno una data precisa, dal 2018 al 2025. E la pioggia vista dal **radar della Protezione Civile** nei due giorni prima di ognuna.
+**e-ITALICA, dal CNR.** Per sapere quanta pioggia serve, bisogna contare le frane del passato e la pioggia che le ha precedute. In Italia lo hanno fatto i ricercatori dell'Istituto di Ricerca per la Protezione Idrogeologica del CNR (CNR IRPI), con un catalogo che si chiama [**e-ITALICA**](https://doi.org/10.5281/zenodo.14204473). Contiene circa 6.000 frane, dal 1996 al 2021. Per ognuna dice quante ore è durata la pioggia e quanti millimetri ne sono caduti, misurati dal pluviometro più vicino. Il pluviometro è lo strumento a terra che raccoglie la pioggia. Il catalogo è pubblicato su Zenodo, l'archivio aperto dei dati della ricerca, con licenza CC BY 4.0: si scarica senza account.
 
-Sono tutti dati pubblici. Si possono usare liberamente, citando chi li ha prodotti. Il programma che li mette insieme, **rainfall-thresholds**, è aperto anche lui: chiunque può leggerlo, usarlo e migliorarlo.
+**IdroGEO, dall'ISPRA.** L'Istituto Superiore per la Protezione e la Ricerca Ambientale pubblica sul portale [IdroGEO](https://idrogeo.isprambiente.it/app/page/open-data) l'inventario delle frane italiane, IFFI, e l'archivio degli eventi di frana, con licenza CC BY-SA 4.0. Il banco usa le frane che hanno una data precisa, dal 2018 al 2025. Le abbiamo raccontate nella [seconda puntata](/blog/frane-pericolo-idrogeologico-ispra-idrogeo).
+
+A queste si aggiunge la pioggia vista dal [radar della Protezione Civile](https://radar.protezionecivile.gov.it/) nei due giorni prima di ogni frana, anche lei un dato aperto, raccontato nella [prima puntata](/blog/pioggia-radar-protezione-civile-dpc-radar).
+
+Il programma che li mette insieme, **rainfall-thresholds**, è aperto anche lui: chiunque può leggerlo, usarlo e migliorarlo.
 
 ## Che cosa misura davvero
 

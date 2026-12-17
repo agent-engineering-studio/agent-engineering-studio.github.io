@@ -11,6 +11,11 @@ project:
   docs: "https://agentengineering.it/dpc-radar/"
 draft: false
 lang: "en"
+datasets:
+  - name: "National weather radar"
+    publisher: "Civil Protection Department"
+    url: "https://radar.protezionecivile.gov.it/"
+    license: "CC BY-SA 4.0"
 ---
 
 On 10 October 2026, the forecast for Melito di Porto Salvo, in Calabria, said 20 millimetres of rain. 192 fell.
