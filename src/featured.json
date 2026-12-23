@@ -25,6 +25,7 @@
     "slug": "dc-monitor",
     "name": "dc-monitor",
     "post": "data-center-emissioni-copernicus-dc-monitor",
+    "hidden": true,
     "category": {
       "it": "Data Center Monitor",
       "en": "Data Center Monitor"
