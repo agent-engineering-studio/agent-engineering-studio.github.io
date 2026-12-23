@@ -26,8 +26,8 @@
     "name": "dc-monitor",
     "post": "data-center-emissioni-copernicus-dc-monitor",
     "category": {
-      "it": "Data center · Open Data 03",
-      "en": "Data centres · Open Data 03"
+      "it": "Data Center Monitor",
+      "en": "Data Center Monitor"
     },
     "it": "Trova i data center italiani sulla mappa, leggi le emissioni stimate con la loro forbice e scopri che cosa i satelliti Copernicus possono smentire.",
     "en": "Find Italian data centres on a map, read their estimated emissions with the full range, and see what Copernicus satellites can rule out."
@@ -36,6 +36,7 @@
     "slug": "intrusion-sentinel",
     "name": "Intrusion Sentinel",
     "post": "chi-attacca-il-mio-server-intrusion-sentinel",
+    "hidden": true,
     "category": {
       "it": "Sicurezza · Lab Notes",
       "en": "Security · Lab Notes"

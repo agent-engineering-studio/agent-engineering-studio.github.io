@@ -11,7 +11,7 @@ const blog = it ? '/blog/' : '/en/blog/';
 <section id={it ? 'progetti' : 'projects'} class="projects container" aria-labelledby="selected">
   <h2 id="selected">{it ? 'Progetti in evidenza' : 'Featured projects'}</h2>
   <div class="grid">
-    {featured.map((p) => (
+    {featured.filter((p) => !('hidden' in p && p.hidden)).map((p) => (
       <article>
         <small>{p.category[lang]}</small>
         <h3><a href={projectUrl(p.slug)}>{p.name} <span aria-hidden="true">→</span></a></h3>
