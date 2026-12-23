@@ -21,7 +21,9 @@ Nessuna persona legge quel nome. Lo legge un'AI, se qualcuno le ha chiesto di gu
 
 Questa Lab Note racconta **Intrusion Sentinel**: un programma che legge i log di sicurezza di un server Linux e li spiega a un assistente AI come Claude. E racconta perché, costruendolo, la riga qui sopra è diventata una delle cose più importanti da gestire.
 
-<!-- SCREENSHOT: la pagina di monitoraggio con la mappa degli attacchi (lab, http://localhost:8089) -->
+![La pagina di monitoraggio di Intrusion Sentinel dopo una notte di attacchi nel laboratorio: i contatori in alto, la mappa degli attacchi verso il server e la tabella degli attaccanti, dal più pericoloso](https://raw.githubusercontent.com/agent-engineering-studio/intrusion-sentinel/main/docs/images/monitoring.jpg)
+
+*La pagina di monitoraggio dopo una notte di attacchi nel laboratorio: 486 tentativi, un accesso riuscito, 134 attacchi web, un server che chiama un centro di controllo. Gli indirizzi sono di documentazione e le città, compresa Milano per il server, sono d'esempio.*
 
 ## Il problema in breve
 
@@ -44,6 +46,10 @@ Poi risponde a un assistente AI attraverso **MCP**, il Model Context Protocol: u
 <!-- VIDEO: una domanda a Claude Code e la risposta, con i tool MCP chiamati -->
 
 Accanto all'AI c'è una pagina di monitoraggio: la mappa degli attacchi, l'elenco degli indirizzi, che cosa sistemare. La mappa è pubblica; il resto chiede utente e password.
+
+![La mappa della pagina di monitoraggio filtrata prima sugli attaccanti pericolosi, poi sugli attacchi condotti da agenti AI](https://raw.githubusercontent.com/agent-engineering-studio/intrusion-sentinel/main/docs/images/monitoring-map.gif)
+
+*La mappa filtrata prima sugli attaccanti pericolosi, poi sugli attacchi condotti da un agente AI. Dati del laboratorio.*
 
 Il programma è scritto in .NET, ha 614 test e l'ultima versione è la 0.9.2, del 23 dicembre 2026. Il primo commit è del 10 novembre.
 
@@ -90,7 +96,11 @@ make lab-up
 
 Su `http://localhost:8090` c'è una console con un bottone per ogni attacco, nell'ordine di un'intrusione vera: la ricognizione, l'ingresso, quello che l'intruso fa dentro, e i tentativi di ingannare l'AI. Il bottone *La notte intera* li lancia tutti in fila, in circa quattro minuti. Poi si guarda la pagina di monitoraggio, o si chiede a Claude che cosa è successo nell'ultima ora.
 
-<!-- VIDEO: «La notte intera» dalla console, con la mappa che si riempie -->
+![La console degli attacchi del laboratorio durante la sequenza completa: a sinistra la catena d'attacco, a destra i comandi dell'attaccante e le risposte, in diretta](https://raw.githubusercontent.com/agent-engineering-studio/intrusion-sentinel/main/docs/images/attack-console.gif)
+
+*La console degli attacchi durante la sequenza completa. A sinistra la catena: ricognizione, ingresso, dentro il server. A destra, in diretta, i comandi dell'attaccante (nmap, Metasploit) e le risposte bloccate.*
+
+<!-- VIDEO (facoltativo): «La notte intera» con la mappa che si riempie, versione lunga -->
 
 Un esempio. L'attaccante lento prova poche password per volta, resta sotto la soglia di fail2ban, e alla fine entra. fail2ban non lo banna, perché non ha superato la soglia. Intrusion Sentinel segna l'accesso arrivato dopo tanti errori come **critico**. Poi l'intruso legge `/etc/shadow`, aggiunge una sua chiave SSH, avvia un finto miner e cancella le tracce. Falco vede ognuno di questi passi, ma non sa da quale indirizzo vengono: un processo non ha indirizzo. Intrusion Sentinel lo lega alla sessione SSH in cui il processo è partito, e così tutti e cinque gli avvisi finiscono sullo stesso attaccante.
 
