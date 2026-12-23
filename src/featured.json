@@ -22,6 +22,28 @@
     "en": "Explore ISPRA landslide records and flood hazard maps and check how complete the data is for your municipality."
   },
   {
+    "slug": "dc-monitor",
+    "name": "dc-monitor",
+    "post": "data-center-emissioni-copernicus-dc-monitor",
+    "category": {
+      "it": "Data center · Open Data 03",
+      "en": "Data centres · Open Data 03"
+    },
+    "it": "Trova i data center italiani sulla mappa, leggi le emissioni stimate con la loro forbice e scopri che cosa i satelliti Copernicus possono smentire.",
+    "en": "Find Italian data centres on a map, read their estimated emissions with the full range, and see what Copernicus satellites can rule out."
+  },
+  {
+    "slug": "intrusion-sentinel",
+    "name": "Intrusion Sentinel",
+    "post": "chi-attacca-il-mio-server-intrusion-sentinel",
+    "category": {
+      "it": "Sicurezza · Lab Notes",
+      "en": "Security · Lab Notes"
+    },
+    "it": "Chiedi a Claude chi sta attaccando il tuo server Linux. Legge i log dei programmi di sicurezza, spiega e propone; decide una persona.",
+    "en": "Ask Claude who is attacking your Linux server. It reads your security tools' logs, explains and proposes; a person decides."
+  },
+  {
     "slug": "spazio-comune",
     "name": "Spazio Comune",
     "post": "prenotare-campo-comunale-spid-pagopa-spazio-comune",
