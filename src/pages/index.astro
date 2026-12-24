@@ -1,26 +1,4 @@
 ---
-/*
- * index.astro — Landing page Agent Engineering Studio (IT)
- */
-
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import Pillars from '../components/Pillars.astro';
-import SocialLinks from '../components/SocialLinks.astro';
-import BookSection from '../components/BookSection.astro';
-import ProjectsSection from '../components/ProjectsSection.astro';
-import Footer from '../components/Footer.astro';
+import HomePage from '../components/HomePage.astro';
 ---
-
-<BaseLayout title="Agent Engineering Studio — Esperimenti e progetti open source" description="Il laboratorio personale di Giuseppe Zileni. Esperimenti, codice e articoli su dati aperti, intelligenza artificiale e servizi civici." lang="it" altLangHref="/en/">
-  <Navbar lang="it" altLangHref="/en/" />
-  <main>
-    <Hero lang="it" />
-    <ProjectsSection lang="it" />
-    <Pillars lang="it" />
-    <BookSection lang="it" />
-    <SocialLinks lang="it" />
-  </main>
-  <Footer lang="it" />
-</BaseLayout>
+<HomePage lang="it" />

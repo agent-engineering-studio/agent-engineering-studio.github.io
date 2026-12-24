@@ -1,0 +1,57 @@
+---
+/*
+ * Mascot.astro — Il personaggio del logo: un volto esagonale tra parentesi graffe.
+ * Segue il puntatore con gli occhi e ogni tanto li sbatte.
+ * Con "riduci movimento" attivo resta fermo.
+ */
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<svg class="mascot" viewBox="38 88 436 336" role="img" aria-label={label} data-mascot>
+  <path class="brace" d="M168.06 108.29Q168.06 88.50 148.28 88.50L113.62 88.50Q84.31 88.50 84.31 117.81L84.31 206.39Q84.31 228.78 63.58 237.26L45.23 244.77Q38.25 247.62 38.25 255.16L38.25 256.84Q38.25 264.38 45.23 267.23L63.58 274.74Q84.31 283.22 84.31 305.61L84.31 394.19Q84.31 423.50 113.62 423.50L148.28 423.50Q168.06 423.50 168.06 403.71L168.06 397.43Q168.06 379.53 150.16 379.53L146.18 379.53Q128.28 379.53 128.28 361.63L128.28 286.84Q128.28 274.84 119.80 266.36L117.92 264.48Q109.44 256.00 117.92 247.52L119.80 245.64Q128.28 237.16 128.28 225.16L128.28 150.37Q128.28 132.47 146.18 132.47L150.16 132.47Q168.06 132.47 168.06 114.57Z" />
+  <path class="brace" d="M343.94 114.57Q343.94 132.47 361.84 132.47L365.82 132.47Q383.72 132.47 383.72 150.37L383.72 225.16Q383.72 237.16 392.20 245.64L394.08 247.52Q402.56 256.00 394.08 264.48L392.20 266.36Q383.72 274.84 383.72 286.84L383.72 361.63Q383.72 379.53 365.82 379.53L361.84 379.53Q343.94 379.53 343.94 397.43L343.94 403.71Q343.94 423.50 363.72 423.50L398.38 423.50Q427.69 423.50 427.69 394.19L427.69 305.61Q427.69 283.22 448.42 274.74L466.77 267.23Q473.75 264.38 473.75 256.84L473.75 255.16Q473.75 247.62 466.77 244.77L448.42 237.26Q427.69 228.78 427.69 206.39L427.69 117.81Q427.69 88.50 398.38 88.50L363.72 88.50Q343.94 88.50 343.94 108.29Z" />
+  <path class="head" d="M353.36 246.93Q358.59 256.00 353.36 265.07L312.53 335.78Q307.30 344.85 296.83 344.85L215.17 344.85Q204.70 344.85 199.47 335.78L158.64 265.07Q153.41 256.00 158.64 246.93L199.47 176.22Q204.70 167.15 215.17 167.15L296.83 167.15Q307.30 167.15 312.53 176.22Z" />
+  <g data-eyes transform="translate(8 -7)">
+    <rect class="eye" x="207" y="230" width="34" height="53" rx="2" />
+    <rect class="eye" x="271" y="230" width="34" height="53" rx="2" />
+  </g>
+</svg>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+
+  document.querySelectorAll<SVGSVGElement>('[data-mascot]').forEach((svg) => {
+    const eyes = svg.querySelector('[data-eyes]');
+    let frame = 0;
+    addEventListener('pointermove', (e) => {
+      if (still.matches || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const r = svg.getBoundingClientRect();
+        const x = clamp((e.clientX - r.left - r.width / 2) / (innerWidth / 2));
+        const y = clamp((e.clientY - r.top - r.height / 2) / (innerHeight / 2));
+        eyes?.setAttribute('transform', `translate(${(x * 24).toFixed(1)} ${(y * 34).toFixed(1)})`);
+      });
+    }, { passive: true });
+  });
+</script>
+
+<style>
+  .mascot { width: min(460px, 72vw); height: auto; }
+  .brace { fill: var(--color-brand); }
+  .head { fill: var(--color-text); }
+  .eye {
+    fill: var(--color-bg);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 6s infinite;
+  }
+  @keyframes blink {
+    0%, 95%, 100% { transform: scaleY(1); }
+    97.5% { transform: scaleY(0.08); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .eye { animation: none; }
+  }
+</style>

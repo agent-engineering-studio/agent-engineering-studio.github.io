@@ -1,5 +1,6 @@
 ---
 title: "Booking a municipal facility in four steps: Spazio Comune"
+shortTitle: "Booking a municipal facility in four steps"
 description: "In many Italian towns, booking a sports ground, a gym or a hall takes several steps across different portals, and you often pay before you know whether the time is free. Spazio Comune is open-source software, reusable by any town, to do it from a phone in four steps, with SPID, pagoPA, a QR code and an AI assistant that helps but does not decide."
 pubDate: 2026-12-09
 author: "Giuseppe Zileni"

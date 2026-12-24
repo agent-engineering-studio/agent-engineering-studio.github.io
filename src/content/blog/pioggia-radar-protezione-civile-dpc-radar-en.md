@@ -1,5 +1,6 @@
 ---
 title: "Italy's rain, every five minutes: the Civil Protection radar data"
+shortTitle: "Italy's rain, every five minutes"
 description: "First episode of the Open Data series. What the Italian Civil Protection weather radars measure, where they can mislead, and what you can build with a few lines of Python, thanks to the open dpc-radar library."
 pubDate: 2026-11-18
 author: "Giuseppe Zileni"

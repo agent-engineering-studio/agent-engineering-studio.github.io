@@ -7,6 +7,8 @@
 import { NEWSLETTER_SUBSCRIBE_URL } from '../links';
 import Navbar from './Navbar.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from './PageHeader.astro';
+import ArticleList from './ArticleList.astro';
 import Footer from './Footer.astro';
 import { getCollection } from 'astro:content';
 
@@ -19,11 +21,6 @@ const posts = (await getCollection('blog', ({ data }) =>
   !data.draft && data.lang === lang && data.series === 'opendata'))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
-const formatDate = (d: Date) =>
-  d.toLocaleDateString(lang === 'en' ? 'en-US' : 'it-IT', { year: 'numeric', month: 'long', day: 'numeric' });
-
-// Le versioni inglesi hanno id "<slug>-en" ma vivono in /en/blog/<slug>
-const postHref = (id: string) => lang === 'en' ? `/en/blog/${id.replace(/-en$/, '')}` : `/blog/${id}`;
 
 const DISCUSSIONS = 'https://github.com/orgs/agent-engineering-studio/discussions';
 const NEWSLETTER = NEWSLETTER_SUBSCRIBE_URL;
@@ -46,10 +43,6 @@ const t = {
       ['I limiti, detti chiaramente.', 'Che cosa il dato non può dirti, e quale fonte ufficiale non sostituisce.'],
     ],
     empty: 'La prima puntata è in arrivo.',
-    projectSite: 'Sito del progetto',
-    data: 'Dati aperti',
-    projectCode: 'Codice su GitHub',
-    readMore: "Leggi l'articolo",
     ctaTitle: 'Partecipa',
     cta: `Conosci un dataset pubblico che merita una puntata? Hai trovato una trappola nei dati che usi? Hai un progetto open source costruito su dati aperti? Raccontacelo nelle <a href="${DISCUSSIONS}" target="_blank" rel="noopener noreferrer">discussioni su GitHub</a>. Gli altri articoli del laboratorio sono nel <a href="/blog">blog</a>. Le puntate escono anche nella <a href="${NEWSLETTER}" target="_blank" rel="noopener noreferrer">newsletter LinkedIn</a>.`,
   },
@@ -70,10 +63,6 @@ const t = {
       ['The limits, stated clearly.', 'What the data cannot tell you, and which official source it does not replace.'],
     ],
     empty: 'English episodes are on their way. Meanwhile, the Italian ones are on the <a href="/opendata" hreflang="it">Italian page</a>.',
-    projectSite: 'Project site',
-    data: 'Open data',
-    projectCode: 'Code on GitHub',
-    readMore: 'Read the article',
     ctaTitle: 'Get involved',
     cta: `Know a public dataset that deserves an episode? Found a trap in the data you use? Built an open source project on open data? Tell us in the <a href="${DISCUSSIONS}" target="_blank" rel="noopener noreferrer">GitHub discussions</a>. The lab's other articles are on the <a href="/en/blog">blog</a>. Episodes also go out in the <a href="${NEWSLETTER}" target="_blank" rel="noopener noreferrer">LinkedIn newsletter</a>.`,
   },
@@ -88,12 +77,7 @@ const t = {
   altLangHref={t.altLangHref}
 >
   <Navbar lang={lang} active="opendata" altLangHref={t.altLangHref} />
-  <header class="blog-header">
-    <div class="container">
-      <h1 class="blog-title">Open Data</h1>
-      <p class="blog-subtitle">{t.subtitle}</p>
-    </div>
-  </header>
+  <PageHeader title="Open Data" subtitle={t.subtitle} />
 
   <main class="container">
     <section class="intro">
@@ -109,44 +93,7 @@ const t = {
       <p class="empty" set:html={t.empty} />
     )}
 
-    <ul class="post-list">
-      {posts.map(post => (
-        <li class="post-card">
-          {[post.data.project ?? []].flat().map(project => (
-              <div class="project-links">
-                <span class="project-name">{project.name}</span>
-                {project.docs && (
-                  <a href={project.docs} class="project-link project-link--main">{t.projectSite} &rarr;</a>
-                )}
-                <a href={project.repo} target="_blank" rel="noopener noreferrer" class="project-link">{t.projectCode}</a>
-              </div>
-          ))}
-          {(post.data.datasets ?? []).length > 0 && (
-            <div class="data-links">
-              <span class="data-label">{t.data}</span>
-              {(post.data.datasets ?? []).map(d => (
-                <a href={d.url} target="_blank" rel="noopener noreferrer" class="data-link">
-                  {d.name} <span class="data-pub">· {d.publisher} · {d.license}</span>
-                </a>
-              ))}
-            </div>
-          )}
-          <a href={postHref(post.id)} class="post-card__link">
-            <div class="post-card__meta">
-              <time datetime={post.data.pubDate.toISOString()}>
-                {formatDate(post.data.pubDate)}
-              </time>
-              {post.data.tags.slice(0, 3).map(tag => (
-                <span class="tag">{tag}</span>
-              ))}
-            </div>
-            <h2 class="post-card__title">{post.data.title}</h2>
-            <p class="post-card__desc">{post.data.description}</p>
-            <span class="post-card__cta">{t.readMore} &rarr;</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <ArticleList posts={posts} lang={lang} sources />
 
     <section class="cta">
       <h2>{t.ctaTitle}</h2>
@@ -158,207 +105,14 @@ const t = {
 </BaseLayout>
 
 <style>
-  .blog-header {
-    padding: var(--space-2xl) 0 var(--space-xl);
-    border-bottom: 1px solid var(--color-border);
-    margin-bottom: var(--space-2xl);
-  }
-
-  .blog-header__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    margin-bottom: var(--space-md);
-    flex-wrap: wrap;
-  }
-
-  .back-link {
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    display: inline-block;
-    transition: color var(--transition-fast);
-  }
-  .back-link:hover { color: var(--color-accent); }
-
-  .lang-switch {
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    padding: 0.35em 0.8em;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    transition: color var(--transition-fast), border-color var(--transition-fast);
-  }
-  .lang-switch:hover {
-    color: var(--color-accent);
-    border-color: rgba(33, 150, 243, 0.4);
-  }
-
-  .blog-title {
-    font-family: var(--font-heading);
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 700;
-    color: var(--color-text);
-    margin-bottom: var(--space-xs);
-  }
-
-  .blog-subtitle {
-    color: var(--color-text-muted);
-    font-size: 1.1rem;
-  }
-
-  .post-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--space-2xl);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-  }
-
-  .post-card {
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: border-color var(--transition-base), transform var(--transition-base);
-  }
-  .post-card:hover {
-    border-color: var(--color-accent);
-    transform: translateY(-2px);
-  }
-
-  .post-card__link {
-    display: block;
-    padding: var(--space-xl);
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .post-card__meta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    flex-wrap: wrap;
-    margin-bottom: var(--space-sm);
-  }
-
-  .post-card__meta time {
-    font-size: 0.8rem;
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-  }
-
-  .tag {
-    font-size: 0.7rem;
-    font-family: var(--font-mono);
-    color: var(--color-accent);
-    background: rgba(33,150,243,0.1);
-    border: 1px solid rgba(33,150,243,0.2);
-    border-radius: 4px;
-    padding: 2px 6px;
-  }
-
-  .post-card__title {
-    font-family: var(--font-heading);
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--color-text);
-    margin-bottom: var(--space-sm);
-    line-height: 1.3;
-  }
-
-  .post-card__desc {
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: var(--space-md);
-  }
-
-  .post-card__cta {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--color-accent);
-  }
-
-  .empty :global(a) { color: var(--color-accent); }
-
-  .empty {
-    text-align: center;
-    color: var(--color-text-muted);
-    padding: var(--space-2xl) 0;
-  }
-
-  .intro {
-    max-width: 72ch;
-    margin: 0 0 var(--space-2xl);
-    color: var(--color-text);
-    line-height: 1.8;
-    font-size: 1.05rem;
-  }
-  .intro p { margin-bottom: var(--space-md); }
-  .steps { padding-left: var(--space-xl); margin: 0; }
-  .steps li { margin-bottom: var(--space-xs); color: var(--color-text-muted); }
+  .intro { padding: 0 0 clamp(5rem, 9vw, 8rem); }
+  .intro p { max-width: var(--measure); font-size: 1.1rem; margin-bottom: 1.25rem; }
+  .steps { max-width: var(--measure); margin-top: 2rem; list-style: decimal; padding-left: 1.4em; color: var(--color-text-muted); }
+  .steps li { margin-bottom: 0.6rem; }
   .steps strong { color: var(--color-text); font-weight: 600; }
-
-  .cta {
-    max-width: 72ch;
-    margin: 0 0 var(--space-2xl);
-    padding: var(--space-xl);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    line-height: 1.7;
-  }
-  .cta h2 {
-    font-family: var(--font-heading);
-    font-size: 1.2rem;
-    margin-bottom: var(--space-sm);
-    color: var(--color-text);
-  }
-  .cta p { color: var(--color-text-muted); margin: 0; }
-  .cta :global(a) { color: var(--color-accent); text-underline-offset: 3px; }
-
-  .project-links {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    flex-wrap: wrap;
-    padding: var(--space-md) var(--space-xl);
-    border-bottom: 1px solid var(--color-border);
-    background: rgba(33,150,243,0.05);
-    font-size: 0.85rem;
-  }
-  .project-name {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    color: var(--color-text);
-    margin-right: auto;
-  }
-  .project-link {
-    color: var(--color-text-muted);
-    text-decoration: none;
-    transition: color var(--transition-fast);
-  }
-  .project-link:hover { color: var(--color-accent); }
-  .project-link--main { color: var(--color-accent); font-weight: 600; }
-  .data-links {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-sm) var(--space-md);
-    flex-wrap: wrap;
-    padding: var(--space-sm) var(--space-xl);
-    border-bottom: 1px solid var(--color-border);
-    background: rgba(76,175,80,0.06);
-    font-size: 0.85rem;
-  }
-  .data-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-text-muted);
-  }
-  .data-link { color: #66bb6a; font-weight: 600; text-decoration: none; }
-  .data-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .data-pub { color: var(--color-text-muted); font-weight: 400; }
+  .empty { padding-bottom: var(--space-air); }
+  .cta { padding: 0 0 var(--space-air); }
+  .cta h2 { font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.75rem, 3.4vw, 2.75rem); letter-spacing: -0.035em; margin-bottom: 1rem; }
+  .cta p { max-width: var(--measure); color: var(--color-text-muted); }
+  .intro :global(a), .cta :global(a), .empty :global(a) { text-decoration: underline; text-underline-offset: 3px; }
 </style>

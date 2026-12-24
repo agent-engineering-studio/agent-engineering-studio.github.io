@@ -1,5 +1,6 @@
 ---
 title: "Is this rain enough to trigger landslides? Rainfall thresholds, explained with real landslides"
+shortTitle: "Is this rain enough to trigger landslides?"
 description: "Third episode of the Open Data series. How much rain does it take for a slope to give way? Past landslides give an answer, the rainfall threshold. With the calibration bench, an open and free page, a town looks at the landslides of its area, sees how much rain fell before them and understands how far to trust the threshold."
 pubDate: 2026-12-17
 author: "Giuseppe Zileni"

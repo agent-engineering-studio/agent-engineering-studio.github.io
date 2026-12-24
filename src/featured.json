@@ -8,7 +8,11 @@
       "en": "Rainfall · Open Data 01"
     },
     "it": "Leggi le misure dei radar della Protezione Civile e scopri come distinguere la pioggia osservata da una previsione.",
-    "en": "Explore Italian civil protection radar readings and learn how measured rainfall differs from a forecast."
+    "en": "Explore Italian civil protection radar readings and learn how measured rainfall differs from a forecast.",
+    "short": {
+      "it": "La pioggia d’Italia, dai radar della Protezione Civile, in poche righe di Python.",
+      "en": "Italy’s rain, from the Civil Protection radars, in a few lines of Python."
+    }
   },
   {
     "slug": "ispra-idrogeo",
@@ -19,7 +23,11 @@
       "en": "Landslides and floods · Open Data 02"
     },
     "it": "Consulta l’inventario delle frane e le mappe di pericolosità idraulica di ISPRA. Scopri quanto sono completi i dati del tuo Comune.",
-    "en": "Explore ISPRA landslide records and flood hazard maps and check how complete the data is for your municipality."
+    "en": "Explore ISPRA landslide records and flood hazard maps and check how complete the data is for your municipality.",
+    "short": {
+      "it": "Le frane e le mappe delle alluvioni d’Italia, e quanto puoi fidarti.",
+      "en": "Italy’s landslides and flood maps, and how far you can trust them."
+    }
   },
   {
     "slug": "rainfall-thresholds",
@@ -30,7 +38,11 @@
       "en": "Rainfall and landslides · Open Data 03"
     },
     "it": "Scopri quanta pioggia c’era prima delle frane del passato nella tua zona e quanto puoi fidarti della soglia.",
-    "en": "See how much rain fell before past landslides in your area and how far you can trust the threshold."
+    "en": "See how much rain fell before past landslides in your area and how far you can trust the threshold.",
+    "short": {
+      "it": "Quanta pioggia basta per far franare un versante.",
+      "en": "How much rain it takes to make a slope give way."
+    }
   },
   {
     "slug": "dc-monitor",
@@ -65,7 +77,11 @@
       "en": "Public services"
     },
     "it": "Una proposta per prenotare un impianto comunale in quattro passi, con SPID o CIE, pagoPA e un codice QR.",
-    "en": "A four-step booking system for municipal facilities using digital identity, pagoPA payments and a QR code."
+    "en": "A four-step booking system for municipal facilities using digital identity, pagoPA payments and a QR code.",
+    "short": {
+      "it": "Un impianto comunale, prenotato in quattro passi.",
+      "en": "A municipal sports hall, booked in four steps."
+    }
   },
   {
     "slug": "quandopassa",
@@ -76,7 +92,11 @@
       "en": "Transit"
     },
     "it": "Trova la fermata più vicina e stima la posizione dei bus dagli orari GTFS, senza tracciamento GPS.",
-    "en": "Find nearby stops and estimate bus positions from GTFS schedules without GPS tracking."
+    "en": "Find nearby stops and estimate bus positions from GTFS schedules without GPS tracking.",
+    "short": {
+      "it": "Dov’è il bus, senza un GPS sul bus.",
+      "en": "Where the bus is, with no GPS on the bus."
+    }
   },
   {
     "slug": "knowledge-graph",
@@ -87,6 +107,10 @@
       "en": "Book and code"
     },
     "it": "Segui gli esempi di AI che Ragiona per collegare documenti, Neo4j e agenti con GraphRAG e MCP.",
-    "en": "Follow the examples from AI that Reasons to connect documents, Neo4j and agents with GraphRAG and MCP."
+    "en": "Follow the examples from AI that Reasons to connect documents, Neo4j and agents with GraphRAG and MCP.",
+    "short": {
+      "it": "Agenti che ragionano sui tuoi documenti.",
+      "en": "Agents that reason on your documents."
+    }
   }
 ]

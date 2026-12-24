@@ -1,5 +1,6 @@
 ---
 title: "Dove sono le frane d'Italia, e quanto fidarsi della mappa: i dati ISPRA IdroGEO"
+shortTitle: "Dove sono le frane d'Italia, e quanto fidarsi della mappa"
 description: "Seconda puntata della rubrica Open Data. Che cosa dicono l'inventario delle frane e le mappe di pericolo dell'ISPRA, dove possono ingannare e che cosa ci si costruisce con la libreria aperta ispra-idrogeo, compresa una mappa per il sito del Comune. Aggiornata il 30 novembre con le novità di ispra-idrogeo e dpc-radar e la pioggia caduta prima di ogni frana."
 pubDate: 2026-11-23
 author: "Giuseppe Zileni"
