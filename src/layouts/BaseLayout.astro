@@ -27,7 +27,7 @@ const altLang = lang === 'it' ? 'en' : 'it';
 const altUrl = altLangHref ? new URL(altLangHref, SITE).href : null;
 const itUrl = lang === 'it' ? canonical : altUrl;
 
-const ogImage = new URL('/logo-horizontal.png', canonical).href;
+const ogImage = new URL('/og-image.png', canonical).href;
 ---
 
 <!DOCTYPE html>
@@ -49,7 +49,7 @@ const ogImage = new URL('/logo-horizontal.png', canonical).href;
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/logo-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -57,6 +57,9 @@ const ogImage = new URL('/logo-horizontal.png', canonical).href;
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Agent Engineering Studio" />
   <meta property="og:site_name" content="Agent Engineering Studio" />
   <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'it_IT'} />
   {altUrl && <meta property="og:locale:alternate" content={lang === 'en' ? 'it_IT' : 'en_US'} />}
