@@ -22,6 +22,17 @@
     "en": "Explore ISPRA landslide records and flood hazard maps and check how complete the data is for your municipality."
   },
   {
+    "slug": "rainfall-thresholds",
+    "name": "rainfall-thresholds",
+    "post": "soglie-pioggia-frane-rainfall-thresholds",
+    "category": {
+      "it": "Pioggia e frane · Open Data 03",
+      "en": "Rainfall and landslides · Open Data 03"
+    },
+    "it": "Scopri quanta pioggia c’era prima delle frane del passato nella tua zona e quanto puoi fidarti della soglia.",
+    "en": "See how much rain fell before past landslides in your area and how far you can trust the threshold."
+  },
+  {
     "slug": "dc-monitor",
     "name": "dc-monitor",
     "post": "data-center-emissioni-copernicus-dc-monitor",
