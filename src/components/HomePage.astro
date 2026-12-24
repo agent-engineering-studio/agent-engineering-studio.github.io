@@ -1,0 +1,130 @@
+---
+/*
+ * HomePage.astro — Home, in italiano e in inglese.
+ * Progetti: da src/featured.json (campo `short`). Articoli: gli ultimi pubblicati, dal blog.
+ */
+import { getCollection } from 'astro:content';
+import featured from '../featured.json';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from './Navbar.astro';
+import Mascot from './Mascot.astro';
+import Footer from './Footer.astro';
+import { articleHref, formatDate } from '../articles';
+
+interface Props { lang: 'it' | 'en' }
+const { lang } = Astro.props;
+const LATEST = 6;
+
+const t = {
+  it: {
+    metaTitle: 'Agent Engineering Studio — Il laboratorio personale di AI di Giuseppe Zileni',
+    metaDesc: 'Il laboratorio personale di Giuseppe Zileni: esperimenti con l’intelligenza artificiale, progetti open source e pubblicazioni.',
+    canonical: 'https://agentengineering.it/', alt: '/en/',
+    face: 'Il volto del laboratorio: un esagono con due occhi, tra parentesi graffe',
+    headline: 'Il mio laboratorio personale di AI',
+    projects: 'Progetti', projectsId: 'progetti', code: 'Codice',
+    publications: 'Pubblicazioni',
+    bookTitle: 'AI che Ragiona', bookHref: '/books/knowledge-graph/', cover: '/covers/ai-che-ragiona-it-thumb.jpg',
+    coverAlt: 'Copertina del libro AI che Ragiona',
+    bookDesc: 'Il libro. Dal grafo di conoscenza agli agenti, in oltre 400 pagine di Python.',
+    all: 'Tutti gli articoli', blog: '/blog', series: 'La rubrica Open Data', opendata: '/opendata',
+  },
+  en: {
+    metaTitle: 'Agent Engineering Studio — Giuseppe Zileni’s personal AI lab',
+    metaDesc: 'Giuseppe Zileni’s personal lab: experiments with artificial intelligence, open-source projects and publications.',
+    canonical: 'https://agentengineering.it/en/', alt: '/',
+    face: 'The face of the lab: a hexagon with two eyes, between curly braces',
+    headline: 'My personal AI lab',
+    projects: 'Projects', projectsId: 'projects', code: 'Code',
+    publications: 'Publications',
+    bookTitle: 'AI that Reasons', bookHref: '/en/books/knowledge-graph/', cover: '/covers/ai-che-ragiona-en-thumb.jpg',
+    coverAlt: 'Cover of the book AI that Reasons',
+    bookDesc: 'The book. From knowledge graphs to agents, in more than 400 pages of Python.',
+    all: 'All articles', blog: '/en/blog', series: 'The Open Data series', opendata: '/en/opendata',
+  },
+}[lang];
+
+const projects = featured.filter((p) => !('hidden' in p && p.hidden));
+const projectHref = (slug: string) => (slug === 'knowledge-graph' ? t.bookHref : `/${slug}/`);
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === lang))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, LATEST);
+---
+<BaseLayout title={t.metaTitle} description={t.metaDesc} canonical={t.canonical} lang={lang} altLangHref={t.alt}>
+  <Navbar lang={lang} altLangHref={t.alt} home />
+  <main>
+    <section class="hero">
+      <Mascot label={t.face} />
+      <h1>{t.headline}</h1>
+    </section>
+
+    <section id={t.projectsId} class="block container">
+      <h2>{t.projects}</h2>
+      <div class="projects">
+        {projects.map((p) => (
+          <article>
+            <h3><a href={projectHref(p.slug)}>{p.name}</a></h3>
+            <p>
+              {'short' in p && p.short ? p.short[lang] : p[lang]}
+              <a class="code" href={`https://github.com/agent-engineering-studio/${p.slug}`}>{t.code}<span class="sr-only"> {p.name}</span></a>
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="books" class="block container">
+      <h2>{t.publications}</h2>
+      <article class="book">
+        <a href={t.bookHref}><img src={t.cover} alt={t.coverAlt} width="400" height="640" loading="lazy" /></a>
+        <h3><a href={t.bookHref}>{t.bookTitle}</a></h3>
+        <p>{t.bookDesc}</p>
+      </article>
+      <ul class="articles">
+        {posts.map((post) => (
+          <li>
+            <a href={articleHref(post.id, lang)}>{post.data.shortTitle ?? post.data.title}</a>
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang, 'short')}</time>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a href={t.blog}>{t.all}</a><a href={t.opendata}>{t.series}</a></p>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  h1, h2, h3, .articles a { font-family: var(--font-heading); font-weight: 500; }
+  h1, h2 { line-height: 1.1; letter-spacing: -0.04em; text-align: center; text-wrap: balance; }
+  h3 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.2; letter-spacing: -0.03em; }
+  h3 a, .articles a { color: var(--color-text); }
+  h3 a:hover, .articles a:hover { color: var(--color-brand); }
+  p, time { color: var(--color-text-muted); }
+
+  .hero {
+    display: flex; flex-direction: column; align-items: center;
+    gap: clamp(3rem, 5vw, 4.5rem);
+    padding: clamp(3.5rem, 7vw, 6.25rem) var(--space-lg) var(--space-air);
+  }
+  h1 { font-size: clamp(2.1rem, 5vw, 4.5rem); }
+
+  .block { padding-top: 0; padding-bottom: var(--space-air); scroll-margin-top: 4rem; }
+  h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); margin-bottom: clamp(3rem, 6vw, 5.5rem); }
+
+  .projects { display: grid; gap: clamp(2.25rem, 3.6vw, 3.25rem); }
+  .projects article { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 3rem; }
+  .projects h3 { flex: 1 1 340px; min-width: 0; }
+  .projects p { flex: 1 1 400px; min-width: 0; }
+  .code { font-weight: 500; white-space: nowrap; margin-left: 0.4em; }
+
+  .book { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: clamp(5.5rem, 9vw, 8.5rem); }
+  .book img { width: min(300px, 66vw); height: auto; border-radius: 4px; }
+  .book h3 { margin: 2.25rem 0 0.75rem; }
+  .book p { max-width: 28em; }
+
+  .articles { display: grid; gap: clamp(1.6rem, 2.4vw, 2.1rem); }
+  .articles li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 3rem; }
+  .articles a { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; }
+  .more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2.5rem; margin-top: clamp(3.5rem, 6vw, 5rem); font-weight: 500; }
+</style>

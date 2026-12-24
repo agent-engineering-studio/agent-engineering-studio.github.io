@@ -1,29 +1,31 @@
 /*
  * Global Styles — Agent Engineering Studio
- * Variabili CSS, reset, utilities e background pattern.
+ * Stile essenziale: fondo bianco, molto spazio, solo testo e il personaggio del logo.
  * Modifica le custom properties in :root per cambiare palette e tipografia.
  */
 
 /* ===== Custom Properties ===== */
 :root {
   /* Palette */
-  --color-bg: #0a0e17;
-  --color-bg-elevated: #111827;
-  --color-bg-card: #151d2e;
-  --color-accent: #2196F3;
-  --color-accent-glow: rgba(33, 150, 243, 0.15);
-  --color-accent-dark: #1a7abf;
-  --color-cta: #f5a623;
-  --color-cta-hover: #ffbe4a;
-  --color-text: #e0e6ed;
-  --color-text-muted: #8892a4;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-success: #34d399;
-  --color-warning: #f5a623;
+  --color-bg: #ffffff;
+  --color-bg-elevated: #f3f7fd;
+  --color-bg-card: #ffffff;
+  --color-accent: #0b4fb3;
+  --color-accent-glow: rgba(31, 123, 255, 0.12);
+  --color-accent-dark: #093f90;
+  --color-brand: #1f7bff;
+  --color-cta: #0a101c;
+  --color-cta-hover: #0b4fb3;
+  --color-text: #0a101c;
+  --color-text-muted: #55647c;
+  --color-border: #d5deea;
+  --color-success: #1b7a4b;
+  --color-warning: #8a5a00;
 
   /* Typography */
-  --font-heading: 'JetBrains Mono', monospace;
-  --font-body: 'Outfit', sans-serif;
+  --font-heading: 'Sora', sans-serif;
+  --font-body: 'Public Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -34,9 +36,12 @@
   --space-2xl: 3rem;
   --space-3xl: 4rem;
   --space-4xl: 6rem;
+  /* Il respiro tra una sezione e l'altra */
+  --space-air: clamp(7rem, 14vw, 13rem);
 
   /* Layout */
-  --max-width: 900px;
+  --max-width: 1048px;
+  --measure: 70ch;
   --border-radius: 8px;
   --border-radius-lg: 12px;
 
@@ -84,37 +89,23 @@ a {
 }
 
 a:hover {
-  color: var(--color-cta);
+  color: var(--color-brand);
 }
 
 button, input {
   font-family: inherit;
   font-size: inherit;
   border: none;
-  outline: none;
 }
 
 ul, ol {
   list-style: none;
 }
 
-/* ===== Blueprint Background Pattern ===== */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(33, 150, 243, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(33, 150, 243, 0.03) 1px, transparent 1px),
-    linear-gradient(rgba(33, 150, 243, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(33, 150, 243, 0.015) 1px, transparent 1px);
-  background-size:
-    100px 100px,
-    100px 100px,
-    20px 20px,
-    20px 20px;
-  pointer-events: none;
+/* ===== Focus ===== */
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 5px;
 }
 
 /* ===== Utilities ===== */
@@ -170,6 +161,11 @@ body::before {
 .animate-delay-6 { animation-delay: 0.6s; }
 .animate-delay-7 { animation-delay: 0.7s; }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-in { animation: none; }
+}
+
 /* ===== Section Spacing ===== */
 section {
   padding: var(--space-3xl) 0;
@@ -177,10 +173,6 @@ section {
 
 /* ===== Print Stylesheet ===== */
 @media print {
-  body::before {
-    display: none;
-  }
-
   body {
     background: white;
     color: #111;

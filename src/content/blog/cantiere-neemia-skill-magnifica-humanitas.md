@@ -1,5 +1,6 @@
 ---
 title: "Cantiere Neemia: uno strumento operativo di discernimento etico per progetti di IA"
+shortTitle: "Cantiere Neemia, discernimento etico per progetti di IA"
 description: "Lab notes su una skill costruita per affiancare l'analisi tecnica dei progetti di intelligenza artificiale con una verifica etica strutturata, ispirata all'enciclica Magnifica Humanitas. Tre casi applicati: dove la skill conferma, corregge, e quando consiglia di ridisegnare."
 pubDate: 2026-05-25
 author: "Giuseppe Zileni"

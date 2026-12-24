@@ -1,5 +1,6 @@
 ---
 title: "Where's the bus, without a GPS on the bus: QuandoPassa"
+shortTitle: "Where's the bus, without a GPS on the bus"
 description: "A small town cannot afford the systems that track buses. But it already has the timetable. QuandoPassa is an open-source proposal that turns it into a map: where each bus is according to the timetable, the nearest stop, whether you can make it, how to get there. And it always says these are estimates."
 pubDate: 2026-12-09
 author: "Giuseppe Zileni"

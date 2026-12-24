@@ -34,15 +34,17 @@ Vedi `.github/workflows/deploy.yml`.
 src/
   featured.json                # Progetti presentati IT/EN
   layouts/BaseLayout.astro     # Layout base con <head>, meta, fonts
-  pages/index.astro            # Landing page principale
+  content/blog/                # Articoli (`shortTitle` = titolo breve per la home)
   components/
-    Hero.astro                 # Presentazione e collegamenti principali
-    Pillars.astro              # 4 card aree dello studio
-    ProjectsSection.astro      # Progetti e catalogo bilingue
-    BookSection.astro          # Pubblicazioni
-    SocialLinks.astro          # Link GitHub + social
-    Footer.astro               # Footer minimal
-  styles/global.css            # CSS custom properties, reset, utilities
+    HomePage.astro             # Home IT/EN: progetti, libro, ultimi articoli
+    Mascot.astro               # Il volto tra parentesi graffe, segue il puntatore
+    BlogPage.astro             # Elenco del blog IT/EN
+    OpenDataPage.astro         # Rubrica Open Data IT/EN
+    ArticleList.astro          # Elenco di articoli
+    KnowledgeGraphBook.astro   # Pagina del libro
+    Navbar.astro, Footer.astro
+  styles/global.css            # Colori, caratteri, spazi
+  styles/article.css           # Pagina di un articolo
 public/
   favicon.svg                  # Favicon SVG
 ```
@@ -51,5 +53,5 @@ public/
 
 - **Astro 7.x** — static site generator
 - **CSS puro** — nessun framework CSS, tutto via custom properties
-- **Google Fonts** — JetBrains Mono + Outfit
-- **Zero JS runtime** — funziona con JS disabilitato
+- **Google Fonts** — Sora, Public Sans, JetBrains Mono (solo codice)
+- **Quasi zero JS** — solo gli occhi del volto; il sito funziona con JS disabilitato

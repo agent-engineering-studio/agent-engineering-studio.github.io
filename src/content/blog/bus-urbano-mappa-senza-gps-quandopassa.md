@@ -1,5 +1,6 @@
 ---
 title: "Dov'è il bus, senza un GPS sul bus: QuandoPassa"
+shortTitle: "Dov'è il bus, senza un GPS sul bus"
 description: "Un piccolo Comune non può permettersi i sistemi che localizzano i bus. Ma ha già l'orario. QuandoPassa è una proposta open source che lo trasforma in una mappa: dove si trova ogni bus secondo l'orario, la fermata più vicina, se fai in tempo, come arrivi. E lo dice sempre, che sono stime."
 pubDate: 2026-12-09
 author: "Giuseppe Zileni"

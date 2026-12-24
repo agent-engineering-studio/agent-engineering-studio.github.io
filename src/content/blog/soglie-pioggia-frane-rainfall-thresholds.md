@@ -1,5 +1,6 @@
 ---
 title: "Basta questa pioggia per far franare? Le soglie di pioggia, spiegate con le frane vere"
+shortTitle: "Basta questa pioggia per far franare?"
 description: "Terza puntata della rubrica Open Data. Quanta pioggia serve perché un versante frani? Le frane del passato danno una risposta, la soglia di pioggia. Con il banco di taratura, una pagina aperta e gratuita, un Comune guarda le frane della sua zona, vede quanta pioggia c'era prima e capisce quanto fidarsi della soglia."
 pubDate: 2026-12-17
 author: "Giuseppe Zileni"
