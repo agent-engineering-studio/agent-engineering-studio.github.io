@@ -1,13 +1,14 @@
 ---
 /*
  * HomePage.astro — Home, in italiano e in inglese.
- * Progetti: da src/featured.json (campo `short`). Articoli: gli ultimi pubblicati, dal blog.
+ * Progetti: da src/featured.json (campi `short` e `preview`). Articoli: gli ultimi pubblicati, dal blog.
  */
 import { getCollection } from 'astro:content';
 import featured from '../featured.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from './Navbar.astro';
 import Mascot from './Mascot.astro';
+import ProjectPreview from './ProjectPreview.astro';
 import Footer from './Footer.astro';
 import { articleHref, formatDate } from '../articles';
 
@@ -24,10 +25,11 @@ const t = {
     headline: 'Il mio laboratorio personale di AI',
     projects: 'Progetti', projectsId: 'progetti', code: 'Codice',
     publications: 'Pubblicazioni',
-    bookTitle: 'AI che Ragiona', bookHref: '/books/knowledge-graph/', cover: '/covers/ai-che-ragiona-it-thumb.jpg',
+    bookTitle: 'AI che Ragiona', bookHref: '/books/knowledge-graph/', cover: '/covers/ai-che-ragiona-it-760.webp',
     coverAlt: 'Copertina del libro AI che Ragiona',
     bookDesc: 'Il libro. Dal grafo di conoscenza agli agenti, in oltre 400 pagine di Python.',
     all: 'Tutti gli articoli', blog: '/blog', series: 'La rubrica Open Data', opendata: '/opendata',
+    credits: 'Dati nelle immagini: Dipartimento della Protezione Civile e ISPRA IdroGEO, CC BY-SA 4.0. Mappe © OpenStreetMap.',
   },
   en: {
     metaTitle: 'Agent Engineering Studio — Giuseppe Zileni’s personal AI lab',
@@ -37,10 +39,11 @@ const t = {
     headline: 'My personal AI lab',
     projects: 'Projects', projectsId: 'projects', code: 'Code',
     publications: 'Publications',
-    bookTitle: 'AI that Reasons', bookHref: '/en/books/knowledge-graph/', cover: '/covers/ai-che-ragiona-en-thumb.jpg',
+    bookTitle: 'AI that Reasons', bookHref: '/en/books/knowledge-graph/', cover: '/covers/ai-che-ragiona-en-760.webp',
     coverAlt: 'Cover of the book AI that Reasons',
     bookDesc: 'The book. From knowledge graphs to agents, in more than 400 pages of Python.',
     all: 'All articles', blog: '/en/blog', series: 'The Open Data series', opendata: '/en/opendata',
+    credits: 'Data in the images: Dipartimento della Protezione Civile and ISPRA IdroGEO, CC BY-SA 4.0. Maps © OpenStreetMap.',
   },
 }[lang];
 
@@ -51,80 +54,87 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lan
   .slice(0, LATEST);
 ---
 <BaseLayout title={t.metaTitle} description={t.metaDesc} canonical={t.canonical} lang={lang} altLangHref={t.alt}>
-  <Navbar lang={lang} altLangHref={t.alt} home />
-  <main>
+  <div class="top">
+    <Navbar lang={lang} altLangHref={t.alt} home />
     <section class="hero">
       <Mascot label={t.face} />
       <h1>{t.headline}</h1>
     </section>
-
-    <section id={t.projectsId} class="block container">
+  </div>
+  <main>
+    <section id={t.projectsId} class="block">
       <h2>{t.projects}</h2>
       <div class="projects">
         {projects.map((p) => (
-          <article>
-            <h3><a href={projectHref(p.slug)}>{p.name}</a></h3>
-            <p>
-              {'short' in p && p.short ? p.short[lang] : p[lang]}
-              <a class="code" href={`https://github.com/agent-engineering-studio/${p.slug}`}>{t.code}<span class="sr-only"> {p.name}</span></a>
-            </p>
-          </article>
+          <ProjectPreview
+            slug={p.slug}
+            name={p.name}
+            text={'short' in p && p.short ? p.short[lang] : p[lang]}
+            href={projectHref(p.slug)}
+            code={t.code}
+            preview={'preview' in p && p.preview ? { ...p.preview, alt: p.preview.alt[lang] } : undefined}
+          />
         ))}
       </div>
     </section>
 
-    <section id="books" class="block container">
-      <h2>{t.publications}</h2>
-      <article class="book">
-        <a href={t.bookHref}><img src={t.cover} alt={t.coverAlt} width="400" height="640" loading="lazy" /></a>
-        <h3><a href={t.bookHref}>{t.bookTitle}</a></h3>
-        <p>{t.bookDesc}</p>
-      </article>
-      <ul class="articles">
-        {posts.map((post) => (
-          <li>
-            <a href={articleHref(post.id, lang)}>{post.data.shortTitle ?? post.data.title}</a>
-            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang, 'short')}</time>
-          </li>
-        ))}
-      </ul>
-      <p class="more"><a href={t.blog}>{t.all}</a><a href={t.opendata}>{t.series}</a></p>
+    <section id="books" class="publications">
+      <div class="block">
+        <h2>{t.publications}</h2>
+        <div class="shelf">
+          <article class="book">
+            <a href={t.bookHref}><img src={t.cover} alt={t.coverAlt} width="760" height="1216" loading="lazy" /></a>
+            <h3><a href={t.bookHref}>{t.bookTitle}</a></h3>
+            <p>{t.bookDesc}</p>
+          </article>
+          <div class="articles">
+            {posts.map((post) => (
+              <article>
+                <h3><a href={articleHref(post.id, lang)}>{post.data.shortTitle ?? post.data.title}</a></h3>
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang, 'short')}</time>
+              </article>
+            ))}
+            <p class="more"><a href={t.blog}>{t.all}</a><a href={t.opendata}>{t.series}</a></p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
-  <Footer lang={lang} />
+  <Footer lang={lang} note={t.credits} />
 </BaseLayout>
 
 <style>
-  h1, h2, h3, .articles a { font-family: var(--font-heading); font-weight: 500; }
-  h1, h2 { line-height: 1.1; letter-spacing: -0.04em; text-align: center; text-wrap: balance; }
-  h3 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.2; letter-spacing: -0.03em; }
-  h3 a, .articles a { color: var(--color-text); }
-  h3 a:hover, .articles a:hover { color: var(--color-brand); }
-  p, time { color: var(--color-text-muted); }
+  h1, h2, h3 { font-family: var(--font-heading); font-weight: 500; }
+  h1, h2 { text-align: center; text-wrap: balance; }
+  h1 { font-size: clamp(2.25rem, 4.8vw, 4.375rem); line-height: 1.08; letter-spacing: -0.045em; }
+  h2 { font-size: clamp(2.1rem, 4.6vw, 4.125rem); line-height: 1.05; letter-spacing: -0.04em; margin-bottom: var(--space-head); }
+  h3 a { color: var(--color-text); }
+  h3 a:hover { color: var(--color-brand); }
 
+  .top, .publications { background: var(--color-mist); }
   .hero {
-    display: flex; flex-direction: column; align-items: center;
-    gap: clamp(3rem, 5vw, 4.5rem);
-    padding: clamp(3.5rem, 7vw, 6.25rem) var(--space-lg) var(--space-air);
+    display: flex; flex-direction: column; align-items: center; gap: var(--space-head);
+    padding: clamp(2.5rem, 4.4vw, 4rem) var(--space-lg) var(--space-air);
   }
-  h1 { font-size: clamp(2.1rem, 5vw, 4.5rem); }
+  .publications { padding: 0; }
+  .block { max-width: var(--wide-width); margin: 0 auto; padding: var(--space-air) var(--space-lg); }
 
-  .block { padding-top: 0; padding-bottom: var(--space-air); scroll-margin-top: 4rem; }
-  h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); margin-bottom: clamp(3rem, 6vw, 5.5rem); }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3.5rem, 5.6vw, 5rem) clamp(1.5rem, 2.2vw, 2rem); }
 
-  .projects { display: grid; gap: clamp(2.25rem, 3.6vw, 3.25rem); }
-  .projects article { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 3rem; }
-  .projects h3 { flex: 1 1 340px; min-width: 0; }
-  .projects p { flex: 1 1 400px; min-width: 0; }
-  .code { font-weight: 500; white-space: nowrap; margin-left: 0.4em; }
+  .shelf { display: grid; grid-template-columns: 360px 1fr; gap: 4rem 6rem; max-width: 1072px; margin: 0 auto; }
+  .publications p, .publications time { color: #4a5870; }
+  .book { text-align: center; }
+  .book img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 20px 48px rgba(10, 16, 28, 0.2); }
+  .book h3 { margin: 1.5rem 0 0.5rem; font-size: clamp(1.5rem, 2.1vw, 1.875rem); line-height: 1.2; letter-spacing: -0.03em; }
 
-  .book { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: clamp(5.5rem, 9vw, 8.5rem); }
-  .book img { width: min(300px, 66vw); height: auto; border-radius: 4px; }
-  .book h3 { margin: 2.25rem 0 0.75rem; }
-  .book p { max-width: 28em; }
+  .articles { display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; }
+  .articles h3 { font-size: clamp(1.25rem, 1.5vw, 1.375rem); line-height: 1.3; letter-spacing: -0.02em; }
+  .more { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; font-weight: 500; }
 
-  .articles { display: grid; gap: clamp(1.6rem, 2.4vw, 2.1rem); }
-  .articles li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 3rem; }
-  .articles a { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; }
-  .more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2.5rem; margin-top: clamp(3.5rem, 6vw, 5rem); font-weight: 500; }
+  @media (max-width: 900px) {
+    .shelf { grid-template-columns: minmax(0, 360px); justify-content: center; }
+  }
+  @media (max-width: 700px) {
+    .projects { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

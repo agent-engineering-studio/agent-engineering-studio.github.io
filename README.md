@@ -38,6 +38,8 @@ src/
   components/
     HomePage.astro             # Home IT/EN: progetti, libro, ultimi articoli
     Mascot.astro               # Il volto tra parentesi graffe, segue il puntatore
+    ProjectPreview.astro       # Un progetto con la sua anteprima (immagini in public/images/progetti)
+    GraphArt.astro             # Disegno per Knowledge Graph
     BlogPage.astro             # Elenco del blog IT/EN
     OpenDataPage.astro         # Rubrica Open Data IT/EN
     ArticleList.astro          # Elenco di articoli

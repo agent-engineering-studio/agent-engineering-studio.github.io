@@ -65,7 +65,7 @@ At Melito, over 35 hours, the threshold of Calabria asked for 41 millimetres. 16
 
 ![The rain accumulated at Melito climbs to 166 millimetres in 35 hours, well above the line of what the threshold asks](https://raw.githubusercontent.com/agent-engineering-studio/rainfall-thresholds/main/docs/img/blog/melito-storm-en.png)
 
-*Melito di Porto Salvo, 9-10 October 2026: in red the rain that fell, in blue what the threshold asks as the rain goes on. Data: radar of the Dipartimento della Protezione Civile, CC BY-SA 4.0.*
+*Melito di Porto Salvo, 9-10 October 2026: in red the rain that fell, in blue what the threshold asks as the rain goes on. The chart uses the threshold for the South, 31 millimetres in 35 hours; the one for Calabria alone asks for 41. Data: radar of the Dipartimento della Protezione Civile, CC BY-SA 4.0.*
 
 ## What you can build: the calibration bench
 

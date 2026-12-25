@@ -14,6 +14,9 @@
   --color-accent-glow: rgba(31, 123, 255, 0.12);
   --color-accent-dark: #093f90;
   --color-brand: #1f7bff;
+  --color-sky: #8cc8ff;
+  --color-mist: #e3efff;
+  --color-night: #0a101c;
   --color-cta: #0a101c;
   --color-cta-hover: #0b4fb3;
   --color-text: #0a101c;
@@ -37,10 +40,14 @@
   --space-3xl: 4rem;
   --space-4xl: 6rem;
   /* Il respiro tra una sezione e l'altra */
-  --space-air: clamp(7rem, 14vw, 13rem);
+  --space-air: clamp(5.5rem, 9vw, 8rem);
+  /* Dal titolo di sezione al contenuto */
+  --space-head: clamp(2.5rem, 4.4vw, 4rem);
 
   /* Layout */
   --max-width: 1048px;
+  /* Home, menu e piè di pagina */
+  --wide-width: 1288px;
   --measure: 70ch;
   --border-radius: 8px;
   --border-radius-lg: 12px;

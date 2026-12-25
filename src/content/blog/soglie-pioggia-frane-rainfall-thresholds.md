@@ -64,7 +64,7 @@ A Melito, in 35 ore, la soglia della Calabria chiedeva 41 millimetri. Ne sono ca
 
 ![La pioggia accumulata a Melito cresce fino a 166 millimetri in 35 ore, molto sopra la linea di quella che la soglia chiede](https://raw.githubusercontent.com/agent-engineering-studio/rainfall-thresholds/main/docs/img/blog/melito-storm-it.png)
 
-*Melito di Porto Salvo, 9-10 ottobre 2026: in rosso la pioggia caduta, in blu quella che la soglia chiede man mano che la pioggia continua. Dati: radar del Dipartimento della Protezione Civile, CC BY-SA 4.0.*
+*Melito di Porto Salvo, 9-10 ottobre 2026: in rosso la pioggia caduta, in blu quella che la soglia chiede man mano che la pioggia continua. Il grafico usa la soglia del Sud, 31 millimetri in 35 ore; quella della sola Calabria ne chiede 41. Dati: radar del Dipartimento della Protezione Civile, CC BY-SA 4.0.*
 
 ## Che cosa ci costruisci: il banco di taratura
 
