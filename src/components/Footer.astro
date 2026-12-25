@@ -2,8 +2,12 @@
 /* Footer.astro — Chi c'è dietro e dove seguirlo. */
 import { BMC_URL, NEWSLETTER_SUBSCRIBE_URL } from '../links';
 
-interface Props { lang?: 'it' | 'en' }
-const { lang = 'it' } = Astro.props;
+interface Props {
+  lang?: 'it' | 'en';
+  /** Riga in più, per esempio i crediti delle immagini. */
+  note?: string;
+}
+const { lang = 'it', note } = Astro.props;
 const by = 'Giuseppe Zileni, Claude Certified Developer';
 const support = lang === 'en' ? 'Buy me a coffee' : 'Offrimi un caffè';
 ---
@@ -16,15 +20,18 @@ const support = lang === 'en' ? 'Buy me a coffee' : 'Offrimi un caffè';
     <li><a href="mailto:gzileni@agentengineering.it">Email</a></li>
     <li><a href={BMC_URL}>{support}</a></li>
   </ul>
+  {note && <p class="note">{note}</p>}
 </footer>
 
 <style>
   footer {
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
     gap: 0.75rem 2rem;
-    padding: 2.25rem clamp(1.5rem, 4vw, 3.5rem) 3rem;
+    max-width: var(--wide-width); margin: 0 auto;
+    padding: 3rem var(--space-lg);
     color: var(--color-text-muted);
   }
+  .note { flex-basis: 100%; font-size: 0.94rem; }
   ul { display: flex; flex-wrap: wrap; gap: 0.25rem clamp(1.1rem, 2.4vw, 2rem); }
   a { color: var(--color-text); }
   a:hover { color: var(--color-brand); }

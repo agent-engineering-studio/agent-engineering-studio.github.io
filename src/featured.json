@@ -12,21 +12,60 @@
     "short": {
       "it": "La pioggia d’Italia, dai radar della Protezione Civile, in poche righe di Python.",
       "en": "Italy’s rain, from the Civil Protection radars, in a few lines of Python."
+    },
+    "preview": {
+      "size": "wide",
+      "ground": "night",
+      "alt": {
+        "it": "La mappa della pioggia sul telefono, a Gioia del Colle",
+        "en": "The rain map on a phone, at Gioia del Colle"
+      }
     }
   },
   {
-    "slug": "ispra-idrogeo",
-    "name": "ispra-idrogeo",
-    "post": "frane-pericolo-idrogeologico-ispra-idrogeo",
+    "slug": "spazio-comune",
+    "name": "Spazio Comune",
+    "post": "prenotare-campo-comunale-spid-pagopa-spazio-comune",
     "category": {
-      "it": "Frane e alluvioni · Open Data 02",
-      "en": "Landslides and floods · Open Data 02"
+      "it": "Servizi comunali",
+      "en": "Public services"
     },
-    "it": "Consulta l’inventario delle frane e le mappe di pericolosità idraulica di ISPRA. Scopri quanto sono completi i dati del tuo Comune.",
-    "en": "Explore ISPRA landslide records and flood hazard maps and check how complete the data is for your municipality.",
+    "it": "Una proposta per prenotare un impianto comunale in quattro passi, con SPID o CIE, pagoPA e un codice QR.",
+    "en": "A four-step booking system for municipal facilities using digital identity, pagoPA payments and a QR code.",
     "short": {
-      "it": "Le frane e le mappe delle alluvioni d’Italia, e quanto puoi fidarti.",
-      "en": "Italy’s landslides and flood maps, and how far you can trust them."
+      "it": "Un impianto comunale, prenotato in quattro passi.",
+      "en": "A municipal sports hall, booked in four steps."
+    },
+    "preview": {
+      "size": "half",
+      "ground": "sky",
+      "alt": {
+        "it": "La prenotazione confermata, con il codice QR da mostrare al custode",
+        "en": "The confirmed booking, with the QR code to show the caretaker"
+      }
+    }
+  },
+  {
+    "slug": "quandopassa",
+    "name": "QuandoPassa",
+    "post": "bus-urbano-mappa-senza-gps-quandopassa",
+    "category": {
+      "it": "Trasporti",
+      "en": "Transit"
+    },
+    "it": "Trova la fermata più vicina e stima la posizione dei bus dagli orari GTFS, senza tracciamento GPS.",
+    "en": "Find nearby stops and estimate bus positions from GTFS schedules without GPS tracking.",
+    "short": {
+      "it": "Dov’è il bus, senza un GPS sul bus.",
+      "en": "Where the bus is, with no GPS on the bus."
+    },
+    "preview": {
+      "size": "half",
+      "ground": "blue",
+      "alt": {
+        "it": "La fermata: il prossimo bus arriva tra circa dieci minuti",
+        "en": "The stop: the next bus arrives in about ten minutes"
+      }
     }
   },
   {
@@ -42,6 +81,60 @@
     "short": {
       "it": "Quanta pioggia basta per far franare un versante.",
       "en": "How much rain it takes to make a slope give way."
+    },
+    "preview": {
+      "size": "half",
+      "ground": "mist",
+      "alt": {
+        "it": "Quanti millimetri di pioggia chiede la soglia, da un’ora a tre giorni",
+        "en": "How many millimetres of rain the threshold asks for, from one hour to three days"
+      }
+    }
+  },
+  {
+    "slug": "knowledge-graph",
+    "name": "Knowledge Graph",
+    "post": "",
+    "category": {
+      "it": "Libro e codice",
+      "en": "Book and code"
+    },
+    "it": "Segui gli esempi di AI che Ragiona per collegare documenti, Neo4j e agenti con GraphRAG e MCP.",
+    "en": "Follow the examples from AI that Reasons to connect documents, Neo4j and agents with GraphRAG and MCP.",
+    "short": {
+      "it": "Agenti che ragionano sui tuoi documenti.",
+      "en": "Agents that reason on your documents."
+    },
+    "preview": {
+      "size": "half",
+      "ground": "night",
+      "alt": {
+        "it": "Un grafo di conoscenza: concetti collegati tra loro, con un agente al centro",
+        "en": "A knowledge graph: linked concepts with an agent at the centre"
+      }
+    }
+  },
+  {
+    "slug": "ispra-idrogeo",
+    "name": "ispra-idrogeo",
+    "post": "frane-pericolo-idrogeologico-ispra-idrogeo",
+    "category": {
+      "it": "Frane e alluvioni · Open Data 02",
+      "en": "Landslides and floods · Open Data 02"
+    },
+    "it": "Consulta l’inventario delle frane e le mappe di pericolosità idraulica di ISPRA. Scopri quanto sono completi i dati del tuo Comune.",
+    "en": "Explore ISPRA landslide records and flood hazard maps and check how complete the data is for your municipality.",
+    "short": {
+      "it": "Le frane e le mappe delle alluvioni d’Italia, e quanto puoi fidarti.",
+      "en": "Italy’s landslides and flood maps, and how far you can trust them."
+    },
+    "preview": {
+      "size": "wide",
+      "ground": "sky",
+      "alt": {
+        "it": "La mappa di frane e alluvioni aperta su Cagliari, con una nota su quanto fidarsi dei dati",
+        "en": "The landslide and flood map open on Cagliari, with a note on how far to trust the data"
+      }
     }
   },
   {
@@ -67,50 +160,5 @@
     },
     "it": "Chiedi a Claude chi sta attaccando il tuo server Linux. Legge i log dei programmi di sicurezza, spiega e propone; decide una persona.",
     "en": "Ask Claude who is attacking your Linux server. It reads your security tools' logs, explains and proposes; a person decides."
-  },
-  {
-    "slug": "spazio-comune",
-    "name": "Spazio Comune",
-    "post": "prenotare-campo-comunale-spid-pagopa-spazio-comune",
-    "category": {
-      "it": "Servizi comunali",
-      "en": "Public services"
-    },
-    "it": "Una proposta per prenotare un impianto comunale in quattro passi, con SPID o CIE, pagoPA e un codice QR.",
-    "en": "A four-step booking system for municipal facilities using digital identity, pagoPA payments and a QR code.",
-    "short": {
-      "it": "Un impianto comunale, prenotato in quattro passi.",
-      "en": "A municipal sports hall, booked in four steps."
-    }
-  },
-  {
-    "slug": "quandopassa",
-    "name": "QuandoPassa",
-    "post": "bus-urbano-mappa-senza-gps-quandopassa",
-    "category": {
-      "it": "Trasporti",
-      "en": "Transit"
-    },
-    "it": "Trova la fermata più vicina e stima la posizione dei bus dagli orari GTFS, senza tracciamento GPS.",
-    "en": "Find nearby stops and estimate bus positions from GTFS schedules without GPS tracking.",
-    "short": {
-      "it": "Dov’è il bus, senza un GPS sul bus.",
-      "en": "Where the bus is, with no GPS on the bus."
-    }
-  },
-  {
-    "slug": "knowledge-graph",
-    "name": "Knowledge Graph",
-    "post": "",
-    "category": {
-      "it": "Libro e codice",
-      "en": "Book and code"
-    },
-    "it": "Segui gli esempi di AI che Ragiona per collegare documenti, Neo4j e agenti con GraphRAG e MCP.",
-    "en": "Follow the examples from AI that Reasons to connect documents, Neo4j and agents with GraphRAG and MCP.",
-    "short": {
-      "it": "Agenti che ragionano sui tuoi documenti.",
-      "en": "Agents that reason on your documents."
-    }
   }
 ]
