@@ -1,0 +1,34 @@
+---
+/* BlogPage.astro — Elenco del blog, in italiano e in inglese. */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from './Navbar.astro';
+import PageHeader from './PageHeader.astro';
+import ArticleList from './ArticleList.astro';
+import Footer from './Footer.astro';
+
+interface Props { lang: 'it' | 'en' }
+const { lang } = Astro.props;
+const t = {
+  it: {
+    desc: 'Tutorial, riflessioni e aggiornamenti su agenti AI, open data e civic tech dal laboratorio Agent Engineering Studio.',
+    canonical: 'https://agentengineering.it/blog', alt: '/en/blog',
+    subtitle: 'Tutorial, riflessioni e aggiornamenti dal laboratorio.', empty: 'Nessun articolo ancora. Torna presto!',
+  },
+  en: {
+    desc: 'Tutorials, lab notes and updates on AI agents, open data and civic tech from the Agent Engineering Studio.',
+    canonical: 'https://agentengineering.it/en/blog', alt: '/blog',
+    subtitle: 'Tutorials, lab notes and updates from the lab.', empty: 'No articles yet. Check back soon!',
+  },
+}[lang];
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === lang))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+<BaseLayout title="Blog — Agent Engineering Studio" description={t.desc} canonical={t.canonical} lang={lang} altLangHref={t.alt}>
+  <Navbar lang={lang} active="blog" altLangHref={t.alt} />
+  <PageHeader title="Blog" subtitle={t.subtitle} />
+  <main class="container">
+    {posts.length === 0 ? <p>{t.empty}</p> : <ArticleList posts={posts} lang={lang} />}
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
 title: "Where Italy's landslides are, and how far to trust the map: the ISPRA IdroGEO data"
+shortTitle: "Where Italy's landslides are, and how far to trust the map"
 description: "Second episode of the Open Data series. What the landslide inventory and the hazard maps of ISPRA say, where they can mislead, and what you can build with the open ispra-idrogeo library, a map for a town's website included. Updated on 30 November with what is new in ispra-idrogeo and dpc-radar, and the rain that fell before each landslide."
 pubDate: 2026-11-23
 author: "Giuseppe Zileni"

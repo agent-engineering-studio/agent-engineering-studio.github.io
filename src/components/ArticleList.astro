@@ -1,0 +1,59 @@
+---
+/* ArticleList.astro — Elenco di articoli: titolo, descrizione, data. */
+import type { CollectionEntry } from 'astro:content';
+import { articleHref, formatDate, type Lang } from '../articles';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  lang: Lang;
+  /** Mostra sotto ogni articolo il codice del progetto e le fonti dei dati. */
+  sources?: boolean;
+}
+const { posts, lang, sources = false } = Astro.props;
+const t = lang === 'en'
+  ? { site: 'Site', code: 'Code', data: 'Data' }
+  : { site: 'Sito', code: 'Codice', data: 'Dati' };
+---
+<ul class="list">
+  {posts.map((post) => (
+    <li>
+      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+      <h2><a href={articleHref(post.id, lang)}>{post.data.title}</a></h2>
+      <p>{post.data.description}</p>
+      {sources && (
+        <dl>
+          {[post.data.project ?? []].flat().map((p) => (
+            <div>
+              <dt>{p.name}</dt>
+              <dd>{p.docs && <a href={p.docs}>{t.site}</a>} <a href={p.repo}>{t.code}</a></dd>
+            </div>
+          ))}
+          {(post.data.datasets ?? []).length > 0 && (
+            <div>
+              <dt>{t.data}</dt>
+              <dd>{post.data.datasets!.map((d) => <span><a href={d.url}>{d.name}</a> {d.publisher}, {d.license}</span>)}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .list { display: grid; gap: clamp(3.5rem, 6vw, 5.5rem); padding-bottom: var(--space-air); }
+  li { max-width: 50rem; }
+  time, p, dl { color: var(--color-text-muted); }
+  h2 {
+    font-family: var(--font-heading); font-weight: 500;
+    font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.25; letter-spacing: -0.03em;
+    margin: 0.5rem 0 0.9rem; text-wrap: balance;
+  }
+  h2 a { color: var(--color-text); }
+  h2 a:hover { color: var(--color-brand); }
+  p { max-width: var(--measure); }
+  dl { margin-top: 1.1rem; font-size: 0.95rem; }
+  dl div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  dt { font-weight: 600; color: var(--color-text); }
+  dd { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+</style>

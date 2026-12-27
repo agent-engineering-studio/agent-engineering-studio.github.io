@@ -1,5 +1,6 @@
 ---
 title: "La pioggia d'Italia, ogni cinque minuti: i dati radar della Protezione Civile"
+shortTitle: "La pioggia d'Italia, ogni cinque minuti"
 description: "Prima puntata della rubrica Open Data. Che cosa misurano i radar della Protezione Civile, dove possono ingannare e che cosa ci si costruisce con poche righe di Python, grazie alla libreria aperta dpc-radar."
 pubDate: 2026-11-18
 author: "Giuseppe Zileni"

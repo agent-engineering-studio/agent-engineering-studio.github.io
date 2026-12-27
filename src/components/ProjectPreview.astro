@@ -1,0 +1,84 @@
+---
+/*
+ * ProjectPreview.astro — Un progetto con la sua anteprima.
+ * Due misure (`wide`, `half`), un margine solo: l'immagine è sempre centrata.
+ * Le immagini stanno in public/images/progetti/<slug>.webp, misura e fondo in src/featured.json.
+ */
+import GraphArt from './GraphArt.astro';
+
+interface Props {
+  slug: string;
+  name: string;
+  text: string;
+  href: string;
+  code: string;
+  preview?: { size: string; ground: string; alt: string };
+}
+const { slug, name, text, href, code, preview } = Astro.props;
+const IMG = '/images/progetti/';
+/** Dimensioni reali delle immagini, per riservare lo spazio prima del caricamento. */
+const size: Record<string, [number, number]> = {
+  'spazio-comune': [690, 710],
+  quandopassa: [465, 484],
+  'rainfall-thresholds': [846, 478],
+  'ispra-idrogeo': [1440, 900],
+};
+const [w, h] = size[slug] ?? [];
+---
+<article class:list={['project', preview?.size ?? 'half']}>
+  <a href={href} aria-label={name} class:list={['tile', preview?.ground ?? 'mist']}>
+    {slug === 'dpc-radar' ? (
+      <>
+        <img class="cover" src={`${IMG}dpc-radar.webp`} alt="" width="1476" height="1168" />
+        <span class="rise"><img class="shot phone" src={`${IMG}dpc-radar-telefono.webp`} alt={preview?.alt} width="600" height="1298" /></span>
+      </>
+    ) : slug === 'knowledge-graph' ? (
+      <span class="mid graph"><GraphArt label={preview?.alt ?? name} /></span>
+    ) : !preview ? (
+      <span class="mid plain">{name}</span>
+    ) : (
+      <span class={preview.size === 'wide' ? 'rise' : 'mid'}>
+        <img class:list={['shot', slug]} src={`${IMG}${slug}.webp`} alt={preview.alt} width={w} height={h} loading="lazy" />
+      </span>
+    )}
+  </a>
+  <h3><a href={href}>{name}</a></h3>
+  <p>{text} <a class="code" href={`https://github.com/agent-engineering-studio/${slug}`}>{code}<span class="sr-only"> {name}</span></a></p>
+</article>
+
+<style>
+  .project { --inset: clamp(2rem, 3.4vw, 3rem); min-width: 0; text-align: center; }
+  .wide { grid-column: 1 / -1; }
+  .tile { display: block; position: relative; overflow: hidden; height: clamp(340px, 33.4vw, 480px); border-radius: 14px; }
+  .wide .tile { height: clamp(360px, 39vw, 560px); }
+  .mist { background: var(--color-mist); }
+  .sky { background: var(--color-sky); }
+  .blue { background: var(--color-brand); }
+  .night { background: var(--color-night); }
+
+  .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
+  /* Intera, al centro */
+  .mid { position: absolute; inset: var(--inset); display: flex; align-items: center; justify-content: center; }
+  .mid .shot { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+  /* Sale dal fondo, al centro */
+  .rise { position: absolute; inset: var(--inset) 0 auto; display: flex; justify-content: center; }
+  .rise .shot { flex: none; width: max(580px, min(62vw, 900px)); max-width: none; height: auto; }
+  .rise .phone { width: clamp(190px, 20vw, 288px); border: 6px solid var(--color-bg); border-radius: 28px; }
+  .graph :global(svg) { width: 100%; height: 100%; }
+  .plain { font-family: var(--font-heading); font-size: 1.75rem; color: var(--color-text); }
+
+  .shot { border-radius: 10px; box-shadow: 0 20px 48px rgba(10, 16, 28, 0.2); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .quandopassa { background: var(--color-bg); padding: 14px 10px; }
+  .rainfall-thresholds { background: var(--color-bg); padding: clamp(14px, 1.7vw, 24px); }
+  .project:hover .shot { transform: translateY(-10px); }
+  @media (prefers-reduced-motion: reduce) {
+    .shot { transition: none; }
+    .project:hover .shot { transform: none; }
+  }
+
+  h3 { margin-top: 1.5rem; font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.5rem, 2.1vw, 1.875rem); line-height: 1.2; letter-spacing: -0.03em; }
+  h3 a { color: var(--color-text); }
+  h3 a:hover { color: var(--color-brand); }
+  p { max-width: 44em; margin: 0.5rem auto 0; color: var(--color-text-muted); text-wrap: balance; }
+  .code { font-weight: 500; white-space: nowrap; }
+</style>

@@ -1,5 +1,6 @@
 ---
 title: "Is this rain enough to trigger landslides? Rainfall thresholds, explained with real landslides"
+shortTitle: "Is this rain enough to trigger landslides?"
 description: "Third episode of the Open Data series. How much rain does it take for a slope to give way? Past landslides give an answer, the rainfall threshold. With the calibration bench, an open and free page, a town looks at the landslides of its area, sees how much rain fell before them and understands how far to trust the threshold."
 pubDate: 2026-12-17
 author: "Giuseppe Zileni"
@@ -64,7 +65,7 @@ At Melito, over 35 hours, the threshold of Calabria asked for 41 millimetres. 16
 
 ![The rain accumulated at Melito climbs to 166 millimetres in 35 hours, well above the line of what the threshold asks](https://raw.githubusercontent.com/agent-engineering-studio/rainfall-thresholds/main/docs/img/blog/melito-storm-en.png)
 
-*Melito di Porto Salvo, 9-10 October 2026: in red the rain that fell, in blue what the threshold asks as the rain goes on. Data: radar of the Dipartimento della Protezione Civile, CC BY-SA 4.0.*
+*Melito di Porto Salvo, 9-10 October 2026: in red the rain that fell, in blue what the threshold asks as the rain goes on. The chart uses the threshold for the South, 31 millimetres in 35 hours; the one for Calabria alone asks for 41. Data: radar of the Dipartimento della Protezione Civile, CC BY-SA 4.0.*
 
 ## What you can build: the calibration bench
 

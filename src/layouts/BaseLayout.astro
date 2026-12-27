@@ -27,7 +27,7 @@ const altLang = lang === 'it' ? 'en' : 'it';
 const altUrl = altLangHref ? new URL(altLangHref, SITE).href : null;
 const itUrl = lang === 'it' ? canonical : altUrl;
 
-const ogImage = new URL('/logo-horizontal.png', canonical).href;
+const ogImage = new URL('/og-image.png', canonical).href;
 ---
 
 <!DOCTYPE html>
@@ -38,7 +38,7 @@ const ogImage = new URL('/logo-horizontal.png', canonical).href;
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta name="theme-color" content="#0a0e17" />
+  <meta name="theme-color" content="#ffffff" />
   {altUrl && (
     <>
       <link rel="alternate" hreflang={lang} href={canonical} />
@@ -49,7 +49,7 @@ const ogImage = new URL('/logo-horizontal.png', canonical).href;
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/logo-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -57,6 +57,9 @@ const ogImage = new URL('/logo-horizontal.png', canonical).href;
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Agent Engineering Studio" />
   <meta property="og:site_name" content="Agent Engineering Studio" />
   <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'it_IT'} />
   {altUrl && <meta property="og:locale:alternate" content={lang === 'en' ? 'it_IT' : 'en_US'} />}
@@ -67,11 +70,11 @@ const ogImage = new URL('/logo-horizontal.png', canonical).href;
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
 
-  <!-- Google Fonts: JetBrains Mono + Outfit -->
+  <!-- Google Fonts: Sora, Public Sans, JetBrains Mono (codice) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -93,8 +96,8 @@ const ogImage = new URL('/logo-horizontal.png', canonical).href;
 
   <!-- Easter egg console message -->
   <script is:inline>
-    console.log('%c🔬 Agent Engineering Studio', 'font-size:16px;font-weight:bold;color:#2196F3');
-    console.log(document.documentElement.lang === 'en' ? '%cWant to contribute? → github.com/agent-engineering-studio' : '%cVuoi contribuire? → github.com/agent-engineering-studio', 'font-size:12px;color:#e0e6ed');
+    console.log('%c🔬 Agent Engineering Studio', 'font-size:16px;font-weight:bold;color:#0b4fb3');
+    console.log(document.documentElement.lang === 'en' ? '%cWant to contribute? → github.com/agent-engineering-studio' : '%cVuoi contribuire? → github.com/agent-engineering-studio', 'font-size:12px');
   </script>
 </body>
 </html>

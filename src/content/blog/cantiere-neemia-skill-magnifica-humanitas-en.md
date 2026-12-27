@@ -1,5 +1,6 @@
 ---
 title: "Cantiere Neemia: an operational tool for ethical discernment of AI projects"
+shortTitle: "Cantiere Neemia, ethical discernment for AI projects"
 description: "Lab notes on a skill built to pair the technical review of AI projects with a structured ethical verification, inspired by Pope Leo XIV's encyclical Magnifica Humanitas. Three applied cases: where the skill confirms, corrects, and where it recommends redesign."
 pubDate: 2026-05-25
 author: "Giuseppe Zileni"

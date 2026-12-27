@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://agentengineering.it',
+  markdown: { shikiConfig: { theme: 'github-dark-high-contrast' } },
   // Articoli pubblicati e poi fusi in un altro: il vecchio indirizzo porta al nuovo.
   redirects: {
     '/blog/novita-dpc-radar-dalla-prima-puntata': '/blog/frane-pericolo-idrogeologico-ispra-idrogeo#aggiornamento-del-30-novembre-la-pioggia-prima-della-frana',

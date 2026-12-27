@@ -1,5 +1,6 @@
 ---
 title: "Prenotare un impianto comunale in quattro passi: Spazio Comune"
+shortTitle: "Prenotare un impianto comunale in quattro passi"
 description: "In molti Comuni prenotare un campo, una palestra o una sala chiede più passaggi su portali diversi, e spesso si paga prima di sapere se l'orario è libero. Spazio Comune è un software open source, a riuso per qualsiasi Comune, per farlo dal telefono in quattro passi, con SPID, pagoPA, un QR code e un assistente IA che aiuta ma non decide."
 pubDate: 2026-12-09
 author: "Giuseppe Zileni"

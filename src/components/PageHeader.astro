@@ -1,0 +1,15 @@
+---
+/* PageHeader.astro — Titolo grande e una riga, per blog e rubriche. */
+interface Props { title: string; subtitle: string }
+const { title, subtitle } = Astro.props;
+---
+<header class="container">
+  <h1>{title}</h1>
+  <p>{subtitle}</p>
+</header>
+
+<style>
+  header { padding-top: clamp(3.5rem, 8vw, 7rem); padding-bottom: clamp(3.5rem, 8vw, 7rem); }
+  h1 { font-family: var(--font-heading); font-weight: 500; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -0.045em; }
+  p { margin-top: 1.1rem; font-size: 1.2rem; color: var(--color-text-muted); max-width: 34em; }
+</style>
