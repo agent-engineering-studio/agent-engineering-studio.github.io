@@ -57,7 +57,7 @@ Per questo il numero principale è una stima, fatta con un conto che chiunque pu
 
     emissioni = potenza IT × fattore di carico × PUE × 8760 ore × intensità della rete
 
-La **potenza IT** è quella dei server. Il **PUE** dice quanta energia in più serve per raffreddarli e alimentarli. L'intensità della rete italiana, secondo Ember, era di 284,78 grammi di CO2 per chilowattora nel 2025; ogni sito la riceve corretta per la sua regione con i fattori dell'ISPRA. Con i 609 MW di potenza IT installata stimati dal Politecnico di Milano, il totale italiano vale **1,36 milioni di tonnellate di CO2 l'anno**, con una forbice da 0,73 a 2,18. La forbice è larga perché le ipotesi sono incerte, e la pagina la mostra sempre accanto al numero.
+La **potenza IT** è quella dei server. Il **fattore di carico** dice quanto lavorano in media rispetto al massimo: qui si suppone la metà, con una forbice dal 35% al 70%. Il **PUE** dice quanta energia in più serve per raffreddarli e alimentarli. L'intensità della rete italiana, secondo Ember, era di 284,78 grammi di CO2 per chilowattora nel 2025; ogni sito la riceve corretta per la sua regione con i fattori dell'ISPRA. Con i 609 MW di potenza IT installata stimati dal Politecnico di Milano, il totale italiano vale **1,14 milioni di tonnellate di CO2 l'anno**, con una forbice da 0,64 a 1,92. La forbice è larga perché le ipotesi sono incerte, e la pagina la mostra sempre accanto al numero. Quanto contano lo dice un caso: fino al 26 dicembre 2026 il fattore di carico era 0,6 invece di 0,5, e lo stesso conto dava 1,36.
 
 Il satellite entra dopo, e controlla due ingredienti del conto.
 
@@ -73,7 +73,7 @@ Ogni sito finisce in uno di quattro stati: coerente, sottostimato, smentito, non
 
 **Un cantiere non è un data center.** L'NDVI distingue un campo da una superficie costruita. Non distingue un edificio finito da un cantiere o da un piazzale. A Noviglio la data che il satellite ricava, novembre 2023, è l'inizio dei lavori, non l'entrata in esercizio. Per questo il controllo può smentire un sito, ma non certificare che sia in funzione.
 
-**Un pixel di cinque chilometri non vede un edificio.** Il controllo NO2 è stato possibile su tre siti sopra i 20 MW e aperti nel periodo osservato. Variazione del rapporto fra sito e sfondo: +1%, −1%, +1%. Nessuna anomalia, come ci si aspetta da siti alimentati dalla rete. Ma «nessuna anomalia» non vuol dire «nessuna emissione diretta»: alla scala di Sentinel-5P un data center si confonde con quello che ha intorno.
+**Un pixel di cinque chilometri non vede un edificio.** Il controllo NO2 è stato possibile su tre siti sopra i 20 MW e aperti nel periodo osservato. Variazione del rapporto fra sito e sfondo: meno dell'1% in due casi, +3% nel terzo. Nessuna anomalia, come ci si aspetta da siti alimentati dalla rete. Ma «nessuna anomalia» non vuol dire «nessuna emissione diretta»: alla scala di Sentinel-5P un data center si confonde con quello che ha intorno.
 
 **Un punto sulla mappa non ha un'impronta.** Su 72 siti italiani, 24 sono mappati in OpenStreetMap come semplici punti e 14 hanno un'impronta sotto i 1000 metri quadrati, una decina di pixel di Sentinel-2. Per questi 38 siti il satellite non dice niente, e la pagina scrive «non verificabile», mai «coerente».
 
@@ -83,7 +83,7 @@ Ogni sito finisce in uno di quattro stati: coerente, sottostimato, smentito, non
 
 ## Che cosa ci costruisci
 
-Il risultato del 22 dicembre 2026 sui 72 siti italiani: **34 coerenti, 38 non verificabili**, nessuno smentito né sottostimato. Dei 34, 21 erano già costruiti nel luglio 2018 e 13 mostrano la scomparsa della vegetazione fra dicembre 2018 e maggio 2025.
+Il risultato del 27 dicembre 2026 sui 72 siti italiani: **34 coerenti, 38 non verificabili**, nessuno smentito né sottostimato. Dei 34, 21 erano già costruiti nel luglio 2018 e 13 mostrano la scomparsa della vegetazione fra dicembre 2018 e maggio 2025.
 
 Sopra questi numeri ci sono quattro cose.
 
@@ -91,7 +91,7 @@ Sopra questi numeri ci sono quattro cose.
 
 <!-- VIDEO: trenta secondi sulla mappa, dalla vista Italia alla scheda di un sito, con la sezione del satellite. -->
 
-**Una mappa che chiunque può aprire, e rifare.** Il sito del progetto mostra la mappa dell'Italia in sola lettura, con i risultati del 23 dicembre 2026. Chi vuole rifare il conto installa dc-monitor con Docker e usa le sue credenziali Copernicus, che sono personali e non si distribuiscono. Il registro tiene i mesi già letti: un secondo giro non fa nessuna richiesta.
+**Una mappa che chiunque può aprire, e rifare.** Il sito del progetto mostra la mappa dell'Italia in sola lettura, con i risultati del 27 dicembre 2026. Chi vuole rifare il conto installa dc-monitor con Docker e usa le sue credenziali Copernicus, che sono personali e non si distribuiscono. Il registro tiene i mesi già letti: un secondo giro non fa nessuna richiesta.
 
 **Soglie tarate su siti veri.** Le soglie dell'NDVI sono state confrontate con 14 data center dalla storia documentata, ciascuno con la sua fonte citata alla lettera, e con 12 controlli negativi: campi, parcheggi, capannoni. I siti veri arrivano al massimo a un NDVI di 0,22, i campi stanno fra 0,39 e 0,51. Dove il satellite può datare il cantiere, la data cade fra 11 e 39 mesi prima dell'entrata in esercizio. Sui controlli negativi gli esiti giusti sono 10 su 12: gli altri due, un campo e un parcheggio, sono finiti in «non verificabile», non in un verdetto sbagliato.
 
@@ -101,9 +101,9 @@ Sopra questi numeri ci sono quattro cose.
 
 **È una stima, non una misura.** Nessun dato Copernicus misura le emissioni di un sito. Il satellite può azzerare una stima o segnalarla come incompleta, mai confermarne il valore.
 
-**OpenStreetMap non vede tutto.** La geometria dei siti mappati dà 181,9 MW: per arrivare ai 609 nazionali le potenze vanno più che triplicate. La causa più probabile è che molti data center non siano mappati. Il totale resta giusto, ma la potenza di chi manca finisce su chi c'è.
+**OpenStreetMap non vede tutto.** La geometria dei siti mappati dà 182,4 MW: per arrivare ai 609 nazionali le potenze vanno più che triplicate. La causa più probabile è che molti data center non siano mappati. Così la potenza di chi manca finisce in gran parte su chi c'è. Non tutta: 151,4 MW restano nel totale nazionale senza essere assegnati a un sito. Di questi, 118,2 sono la quota che il conto darebbe a Noviglio: la stima si riferisce al 31 dicembre 2025, quando il data center non era ancora stato inaugurato, e per questo oggi la sua scheda segna zero.
 
-**La rete è una media.** L'intensità carbonica è annua e nazionale. Non distingue le ore, le zone, né chi compra energia rinnovabile.
+**La rete è una media.** L'intensità carbonica è un valore annuo, nazionale, corretto per regione. Non distingue le ore, né chi compra energia rinnovabile.
 
 **Non è un giudizio sugli operatori.** Un'anomalia di NO2, se arrivasse, sarebbe una domanda da approfondire, non un'accusa.
 
