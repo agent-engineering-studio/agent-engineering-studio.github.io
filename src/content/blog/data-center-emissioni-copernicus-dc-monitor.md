@@ -8,8 +8,7 @@ series: "opendata"
 project:
   name: "dc-monitor"
   repo: "https://github.com/agent-engineering-studio/dc-monitor"
-  # TODO: aggiungere docs quando il repository è pubblico e ha il suo sito GitHub Pages.
-  # docs: "https://agentengineering.it/dc-monitor/"
+  docs: "https://agentengineering.it/dc-monitor/"
 datasets:
   - name: "Sentinel-2 L2A (riflettanza al suolo, 10 m)"
     publisher: "Copernicus, Commissione europea e ESA"
@@ -58,7 +57,7 @@ Per questo il numero principale è una stima, fatta con un conto che chiunque pu
 
     emissioni = potenza IT × fattore di carico × PUE × 8760 ore × intensità della rete
 
-La **potenza IT** è quella dei server. Il **PUE** dice quanta energia in più serve per raffreddarli e alimentarli. L'intensità della rete italiana, secondo Ember, era di 284,78 grammi di CO2 per chilowattora nel 2025. Con i 609 MW di potenza IT installata stimati dal Politecnico di Milano, il totale italiano vale **1,37 milioni di tonnellate di CO2 l'anno**, con una forbice da 0,73 a 2,19. La forbice è larga perché le ipotesi sono incerte, e la pagina la mostra sempre accanto al numero.
+La **potenza IT** è quella dei server. Il **PUE** dice quanta energia in più serve per raffreddarli e alimentarli. L'intensità della rete italiana, secondo Ember, era di 284,78 grammi di CO2 per chilowattora nel 2025; ogni sito la riceve corretta per la sua regione con i fattori dell'ISPRA. Con i 609 MW di potenza IT installata stimati dal Politecnico di Milano, il totale italiano vale **1,36 milioni di tonnellate di CO2 l'anno**, con una forbice da 0,73 a 2,18. La forbice è larga perché le ipotesi sono incerte, e la pagina la mostra sempre accanto al numero.
 
 Il satellite entra dopo, e controlla due ingredienti del conto.
 
@@ -92,9 +91,9 @@ Sopra questi numeri ci sono quattro cose.
 
 <!-- VIDEO: trenta secondi sulla mappa, dalla vista Italia alla scheda di un sito, con la sezione del satellite. -->
 
-**Un pacchetto dei risultati per chi non ha le credenziali.** Le credenziali Copernicus sono personali e non si distribuiscono. Chi le ha produce un pacchetto con le serie mensili osservate: per l'Italia pesa 434 kB e contiene 37 serie. Chi installa dc-monitor senza credenziali lo scarica e ottiene gli stessi esiti su tutti i 72 siti, senza chiamare il servizio. Il pacchetto porta osservazioni, non verdetti: la classificazione si rifà sempre in locale, con le regole del codice installato.
+**Una mappa che chiunque può aprire, e rifare.** Il sito del progetto mostra la mappa dell'Italia in sola lettura, con i risultati del 23 dicembre 2026. Chi vuole rifare il conto installa dc-monitor con Docker e usa le sue credenziali Copernicus, che sono personali e non si distribuiscono. Il registro tiene i mesi già letti: un secondo giro non fa nessuna richiesta.
 
-**Soglie tarate su siti veri.** <!-- TODO: verificare prima di pubblicare, è il lavoro della issue #4 ancora in corso. --> Le soglie dell'NDVI sono state confrontate con 14 data center dalla storia documentata, ciascuno con la sua fonte citata alla lettera, e con 12 controlli negativi: campi, parcheggi, capannoni. I siti veri arrivano al massimo a un NDVI di 0,22, i campi stanno fra 0,39 e 0,51. Dove il satellite può datare il cantiere, la data cade fra 11 e 39 mesi prima dell'entrata in esercizio. Sui controlli negativi gli esiti giusti sono 10 su 12: gli altri due, un campo e un parcheggio, sono finiti in «non verificabile», non in un verdetto sbagliato.
+**Soglie tarate su siti veri.** Le soglie dell'NDVI sono state confrontate con 14 data center dalla storia documentata, ciascuno con la sua fonte citata alla lettera, e con 12 controlli negativi: campi, parcheggi, capannoni. I siti veri arrivano al massimo a un NDVI di 0,22, i campi stanno fra 0,39 e 0,51. Dove il satellite può datare il cantiere, la data cade fra 11 e 39 mesi prima dell'entrata in esercizio. Sui controlli negativi gli esiti giusti sono 10 su 12: gli altri due, un campo e un parcheggio, sono finiti in «non verificabile», non in un verdetto sbagliato.
 
 **Un modello che legge, una persona che decide.** Un modello linguistico può leggere un comunicato e proporre la potenza di un sito, con la frase copiata alla lettera. Se la citazione non compare nel documento, la proposta si scarta. Se compare, resta una proposta: entra nella stima solo dopo il controllo di una persona. Il motore del calcolo è deterministico.
 
@@ -118,8 +117,8 @@ Una proposta, agli operatori: pubblicare la potenza IT installata di ogni sito, 
 
 ---
 
-**Per approfondire:** il [codice su GitHub](https://github.com/agent-engineering-studio/dc-monitor), il [manifesto del progetto](https://github.com/agent-engineering-studio/dc-monitor/blob/main/MANIFESTO.md) e la [roadmap](https://github.com/agent-engineering-studio/dc-monitor/issues/15).
+**Per approfondire:** il [sito di dc-monitor](https://agentengineering.it/dc-monitor/), la [mappa](https://agentengineering.it/dc-monitor/mappa/), il [codice su GitHub](https://github.com/agent-engineering-studio/dc-monitor), il [manifesto del progetto](https://github.com/agent-engineering-studio/dc-monitor/blob/main/MANIFESTO.md) e la [roadmap](https://github.com/agent-engineering-studio/dc-monitor/issues/15).
 
 **Partecipa:** conosci la data di apertura o la potenza di un data center italiano, con una fonte pubblica? Raccontala nelle [discussioni su GitHub](https://github.com/orgs/agent-engineering-studio/discussions).
 
-*Contains modified Copernicus Sentinel data (2018-2026), elaborati con il Copernicus Data Space Ecosystem. Siti: © OpenStreetMap contributors, ODbL. Intensità della rete: Ember, CC BY 4.0, via Our World in Data. Potenza IT nazionale: Osservatorio Data Center del Politecnico di Milano.*
+*Contains modified Copernicus Sentinel data (2018-2026), elaborati con il Copernicus Data Space Ecosystem. Siti: © OpenStreetMap contributors, ODbL. Intensità della rete: Ember, CC BY 4.0, via Our World in Data; fattori regionali: ISPRA, Rapporti 430/2026. Potenza IT nazionale: Osservatorio Data Center del Politecnico di Milano.*

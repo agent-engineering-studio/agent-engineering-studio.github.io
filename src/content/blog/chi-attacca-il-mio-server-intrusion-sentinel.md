@@ -131,7 +131,9 @@ Buona parte del codice l'ho scritta con Claude Code. Su un progetto così la dom
 
 Il repository lo dice all'agente per iscritto, in un file `CLAUDE.md`: può toccare i file del repository e i container del laboratorio, nient'altro. Nessun server vero, nessun indirizzo pubblico, nessun exploit. Le impostazioni condivise accendono la sandbox di Claude Code: i comandi scrivono solo nel repository e raggiungono solo i pacchetti .NET e GitHub. Un controllo rifiuta i comandi che nominano un indirizzo fuori dal laboratorio e scrive ogni rifiuto in un registro.
 
-Uso Claude con l'accesso *Defense* del Cyber Verification Program di Anthropic, un programma che riduce i blocchi di Claude per chi fa sicurezza difensiva verificata. È un accesso personale: non passa a chi clona il progetto, e il progetto non è approvato da Anthropic. In cambio il programma chiede agenti tenuti corti: sola lettura, strumenti mediati, una persona che decide, tutto registrato. Sono le stesse regole del programma, e ci sono arrivato prima per un'altra strada.
+Anthropic ha un programma, il Cyber Verification Program, che riduce i blocchi di Claude per chi fa sicurezza difensiva verificata. A chi partecipa chiede di tenere gli agenti corti, e pubblica le buone pratiche per farlo. Intrusion Sentinel le segue: sola lettura; l'AI lavora solo attraverso gli strumenti del programma, con una chiave che legge e al massimo propone; ogni modifica la decide una persona; l'ambito è scritto, e i comandi fuori ambito vengono rifiutati; le decisioni sono registrate e le trascrizioni dell'AI conservate almeno 30 giorni; il laboratorio è isolato, senza uscita verso internet, e un controllo automatico lo verifica.
+
+Il progetto non dà accesso al programma, e non è approvato né certificato da Anthropic: chi vuole partecipare fa domanda per conto proprio. Ma le regole valgono per chiunque lavori con un agente su uno strumento di sicurezza, programma o no.
 
 ## I limiti, detti chiaramente
 
