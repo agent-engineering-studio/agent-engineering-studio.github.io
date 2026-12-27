@@ -11,13 +11,17 @@ const { lang = 'it' } = Astro.props;
 const it = lang === 'it';
 ---
 <header class="hero container">
-  <p class="eyebrow">{it ? 'Il laboratorio personale di Giuseppe Zileni' : 'Giuseppe Zileni’s personal lab'}</p>
-  <h1>{it ? 'Esperimenti e progetti open source' : 'Open-source experiments and projects'}</h1>
+  <p class="eyebrow">{it ? 'Un laboratorio aperto a tutti' : 'A lab open to everyone'}</p>
+  <h1>{it ? 'Civic hacking con l’AI' : 'Civic hacking with AI'}</h1>
+  <p class="subtitle">{it
+    ? 'Dati pubblici, codice aperto e intelligenza artificiale per capire il territorio e migliorare i servizi di tutti.'
+    : 'Public data, open code and artificial intelligence to understand our local areas and improve services for everyone.'}</p>
   <p class="intro">{it
-    ? 'Quanta pioggia è caduta prima di una frana? Dove si trova un bus se conosco solo gli orari? Qui condivido il codice, i dati e i passaggi per provare a rispondere insieme.'
-    : 'How much rain fell before a landslide? Where might a bus be if all I have is its timetable? I share the code, data and steps so you can try these experiments too.'}</p>
+    ? 'Quanta pioggia è caduta prima di una frana? Dove si trova un bus se conosco solo gli orari? Qui condividiamo il codice, i dati e i passaggi per provare a rispondere insieme.'
+    : 'How much rain fell before a landslide? Where might a bus be if all I have is its timetable? We share the code, data and steps so you can try these experiments too.'}</p>
   <div class="hero__cta">
     <a class="hero__btn hero__btn--primary" href={it ? '#progetti' : '#projects'}>{it ? 'Esplora i progetti' : 'Explore projects'} ↓</a>
+    <a class="hero__btn hero__btn--secondary" href={it ? '#partecipa' : '#take-part'}>{it ? 'Partecipa' : 'Take part'}</a>
     <a class="hero__btn hero__btn--secondary" href="#books">{it ? 'Pubblicazioni' : 'Publications'}</a>
     <a class="hero__btn hero__btn--secondary" href={NEWSLETTER_SUBSCRIBE_URL}>Newsletter</a>
   </div>
@@ -26,6 +30,7 @@ const it = lang === 'it';
   .hero { text-align:center; padding-block:clamp(2rem,6vw,4rem) 2rem; }
   .eyebrow { color:#f5b952; font-weight:600; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
   h1 { max-width:22ch; margin:1rem auto; font-size:clamp(2rem,5vw,3.55rem); line-height:1.1; color:#f6f9ff; letter-spacing:-.035em; text-wrap:balance; }
+  .subtitle { max-width:36ch; margin:0 auto 1.25rem; color:#f6f9ff; font-weight:600; font-size:clamp(1.15rem,2.5vw,1.4rem); line-height:1.4; text-wrap:balance; }
   .intro { max-width:650px; margin:0 auto 1.5rem; color:#c1cee1; line-height:1.55; font-size:1.1rem; }
   .hero__cta {
     display: flex;

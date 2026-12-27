@@ -1,5 +1,6 @@
 ---
 import featured from '../featured.json';
+import { PROPOSE_URL } from '../links';
 interface Props { lang: 'it' | 'en' }
 const { lang } = Astro.props;
 const it = lang === 'it';
@@ -27,11 +28,15 @@ const blog = it ? '/blog/' : '/en/blog/';
       </article>
     ))}
   </div>
-  <section class="collaboration">
-    <h2>{it ? 'Come collaborare' : 'How to contribute'}</h2>
+  <section id={it ? 'partecipa' : 'take-part'} class="collaboration">
+    <h2>{it ? 'Partecipa' : 'Take part'}</h2>
     <p>{it
-      ? 'Prova uno degli esempi e apri una issue nel progetto se trovi un errore. Per contribuire con codice, test o documentazione, puoi inviare una pull request.'
-      : 'Try an example and open an issue in the project if you spot a problem. To contribute code, tests or documentation, send a pull request.'}</p>
+      ? 'Non serve saper programmare. Raccontaci un problema del tuo Comune o segnala un dataset pubblico che meriterebbe uno strumento.'
+      : 'You don’t need to know how to code. Tell us about a problem in your town, or point us to a public dataset that deserves a tool.'}</p>
+    <p><a href={PROPOSE_URL}>{it ? 'Proponi un problema o un dataset' : 'Suggest a problem or a dataset'} →</a> {it ? '(serve un account GitHub gratuito)' : '(needs a free GitHub account)'}</p>
+    <p>{it
+      ? 'Se programmi, prova uno degli esempi e apri una issue nel progetto se trovi un errore. Per contribuire con codice, test o documentazione, puoi inviare una pull request.'
+      : 'If you code, try an example and open an issue in the project if you spot a problem. To contribute code, tests or documentation, send a pull request.'}</p>
   </section>
   <div class="founder">
     <img width="92" height="92" loading="lazy" src="https://raw.githubusercontent.com/gzileni/gzileni/main/assets/claude-certified-developer-foundations.png" alt="Claude Certified Developer — Foundations"/>
@@ -60,7 +65,8 @@ const blog = it ? '/blog/' : '/en/blog/';
   .links { display:flex; flex-wrap:wrap; gap:.4rem 1.3rem; margin-top:1rem; font-size:.95rem; }
   article:last-child:nth-child(odd) { grid-column:1/-1; }
   a:hover { color:var(--color-cta-hover); }
-  .collaboration { margin:2rem 0; }
+  .collaboration { margin:2rem 0; scroll-margin-top:10rem; }
+  .collaboration p + p { margin-top:.75rem; }
   .founder { display:flex; gap:1.3rem; align-items:center; border-top:1px solid #2b3a51; padding-top:2rem; margin-top:1rem; }
   .founder img { flex:none; }
   @media(max-width:650px) {
