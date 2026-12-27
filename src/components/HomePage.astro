@@ -11,6 +11,7 @@ import Mascot from './Mascot.astro';
 import ProjectPreview from './ProjectPreview.astro';
 import Footer from './Footer.astro';
 import { articleHref, formatDate } from '../articles';
+import { PROPOSE_URL } from '../links';
 
 interface Props { lang: 'it' | 'en' }
 const { lang } = Astro.props;
@@ -18,11 +19,16 @@ const LATEST = 6;
 
 const t = {
   it: {
-    metaTitle: 'Agent Engineering Studio — Il laboratorio personale di AI di Giuseppe Zileni',
-    metaDesc: 'Il laboratorio personale di Giuseppe Zileni: esperimenti con l’intelligenza artificiale, progetti open source e pubblicazioni.',
+    metaTitle: 'Agent Engineering Studio — Civic hacking con l’AI',
+    metaDesc: 'Un laboratorio aperto di civic hacking: dati pubblici, codice aperto e intelligenza artificiale per capire il territorio e migliorare i servizi di tutti.',
     canonical: 'https://agentengineering.it/', alt: '/en/',
     face: 'Il volto del laboratorio: un esagono con due occhi, tra parentesi graffe',
-    headline: 'Il mio laboratorio personale di AI',
+    headline: 'Civic hacking con l’AI',
+    subtitle: 'Dati pubblici, codice aperto e intelligenza artificiale per capire il territorio e migliorare i servizi di tutti.',
+    join: 'Partecipa', joinId: 'partecipa',
+    joinText: 'Non serve saper programmare. Raccontaci un problema del tuo Comune o segnala un dataset pubblico che meriterebbe uno strumento.',
+    joinLink: 'Proponi un problema o un dataset', joinNote: '(serve un account GitHub gratuito)',
+    joinCode: 'Se programmi, prova uno degli esempi e apri una issue nel progetto se trovi un errore. Per contribuire con codice, test o documentazione, puoi inviare una pull request.',
     projects: 'Progetti', projectsId: 'progetti', code: 'Codice',
     publications: 'Pubblicazioni',
     bookTitle: 'AI che Ragiona', bookHref: '/books/knowledge-graph/', cover: '/covers/ai-che-ragiona-it-760.webp',
@@ -32,11 +38,16 @@ const t = {
     credits: 'Dati nelle immagini: Dipartimento della Protezione Civile e ISPRA IdroGEO, CC BY-SA 4.0. Mappe © OpenStreetMap.',
   },
   en: {
-    metaTitle: 'Agent Engineering Studio — Giuseppe Zileni’s personal AI lab',
-    metaDesc: 'Giuseppe Zileni’s personal lab: experiments with artificial intelligence, open-source projects and publications.',
+    metaTitle: 'Agent Engineering Studio — Civic hacking with AI',
+    metaDesc: 'An open civic hacking lab: public data, open code and artificial intelligence to understand our local areas and improve services for everyone.',
     canonical: 'https://agentengineering.it/en/', alt: '/',
     face: 'The face of the lab: a hexagon with two eyes, between curly braces',
-    headline: 'My personal AI lab',
+    headline: 'Civic hacking with AI',
+    subtitle: 'Public data, open code and artificial intelligence to understand our local areas and improve services for everyone.',
+    join: 'Take part', joinId: 'take-part',
+    joinText: 'You don’t need to know how to code. Tell us about a problem in your town, or point us to a public dataset that deserves a tool.',
+    joinLink: 'Suggest a problem or a dataset', joinNote: '(needs a free GitHub account)',
+    joinCode: 'If you code, try an example and open an issue in the project if you spot a problem. To contribute code, tests or documentation, send a pull request.',
     projects: 'Projects', projectsId: 'projects', code: 'Code',
     publications: 'Publications',
     bookTitle: 'AI that Reasons', bookHref: '/en/books/knowledge-graph/', cover: '/covers/ai-che-ragiona-en-760.webp',
@@ -58,7 +69,11 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lan
     <Navbar lang={lang} altLangHref={t.alt} home />
     <section class="hero">
       <Mascot label={t.face} />
-      <h1>{t.headline}</h1>
+      <div class="intro">
+        <h1>{t.headline}</h1>
+        <p>{t.subtitle}</p>
+        <a class="button" href={`#${t.joinId}`}>{t.join}</a>
+      </div>
     </section>
   </div>
   <main>
@@ -99,6 +114,13 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lan
         </div>
       </div>
     </section>
+
+    <section id={t.joinId} class="block join">
+      <h2>{t.join}</h2>
+      <p>{t.joinText}</p>
+      <p><a href={PROPOSE_URL}>{t.joinLink}</a> {t.joinNote}</p>
+      <p>{t.joinCode}</p>
+    </section>
   </main>
   <Footer lang={lang} note={t.credits} />
 </BaseLayout>
@@ -116,6 +138,13 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lan
     display: flex; flex-direction: column; align-items: center; gap: var(--space-head);
     padding: clamp(2.5rem, 4.4vw, 4rem) var(--space-lg) var(--space-air);
   }
+  .intro { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; }
+  .intro p { max-width: 38em; color: #4a5870; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.5; text-wrap: balance; }
+  .button { padding: 0.75rem 1.75rem; border-radius: var(--border-radius); background: var(--color-cta); color: #fff; font-weight: 500; }
+  .button:hover { background: var(--color-cta-hover); color: #fff; }
+  .join { text-align: center; }
+  .join p { max-width: 38em; margin: 0 auto 1.25rem; color: #4a5870; font-size: 1.125rem; text-wrap: pretty; }
+  .join a { font-weight: 500; }
   .publications { padding: 0; }
   .block { max-width: var(--wide-width); margin: 0 auto; padding: var(--space-air) var(--space-lg); }
 
