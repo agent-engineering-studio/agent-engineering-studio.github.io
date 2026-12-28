@@ -107,7 +107,7 @@ The template can also be added to an existing project. The steps are in the [REA
 
 ## The limits, stated plainly
 
-**There are no measurements on real projects yet.** This is version 0.1.0. The 23 automatic tests check the gate and the consistency of the files, not the behaviour of the agents. We cannot say that it finds more bugs, or that it saves time.
+**It has been tried, but not measured.** I have already used it on real projects, including the XRCopilotLab web app. But there are no published numbers: I cannot say how many more bugs it finds, or how much time it saves. The 23 automatic tests in the repository check the gate and the consistency of the files, not the behaviour of the agents.
 
 **The gate knows that a review was recorded, not whether it was done well.** It checks that there were enough reviewers and that the code is exactly the same. The quality of the judgement is still up to the models.
 
@@ -129,6 +129,6 @@ For the cart, that means 45 euros. And a test that remembers it.
 
 **Learn more:** the [project site](https://gzileni.github.io/claude-spec-template/) (in Italian), the [code](https://github.com/gzileni/claude-spec-template), [GitHub's article on review with several agents](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) and [Spec Kit](https://github.com/github/spec-kit).
 
-**Take part:** if you try it on a real project, tell us where it goes wrong. Just [open an issue](https://github.com/gzileni/claude-spec-template/issues): right now it is the most useful contribution.
+**Take part:** if you try it on a project of your own, tell us how it goes and where it gets things wrong. Just [open an issue](https://github.com/gzileni/claude-spec-template/issues): right now it is the most useful contribution.
 
 *claude-spec-template is open source under the MIT licence. Spec Kit is by GitHub, MIT licence. An independent project, not affiliated with Anthropic or GitHub.*
