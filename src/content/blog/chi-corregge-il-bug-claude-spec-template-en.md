@@ -7,7 +7,7 @@ tags: ["lab-notes", "claude-spec-template", "claude-code", "spec-kit", "code-rev
 project:
   name: "claude-spec-template"
   repo: "https://github.com/gzileni/claude-spec-template"
-  docs: "https://gzileni.github.io/claude-spec-template/"
+  docs: "https://gzileni.github.io/claude-spec-template/en/"
 draft: false
 lang: "en"
 ---
@@ -122,7 +122,7 @@ claude "/project-setup Orders API, FastAPI"
 
 The last command adapts the template to the project: replace "Orders API, FastAPI" with what you want to build. The first time, Claude Code asks whether you trust the folder. Before saying yes, it is worth reading `.claude/settings.json`: it is the file that says which programs start by themselves.
 
-The template can also be added to an existing project. The steps are in the [README](https://github.com/gzileni/claude-spec-template#per-iniziare), in Italian.
+The template can also be added to an existing project. The steps are in the [README](https://github.com/gzileni/claude-spec-template/blob/main/README.en.md#getting-started).
 
 ## The limits, stated plainly
 
@@ -146,7 +146,7 @@ For the cart, that means 45 euros. And a test that remembers it.
 
 ---
 
-**Learn more:** the [project site](https://gzileni.github.io/claude-spec-template/) (in Italian), the [code](https://github.com/gzileni/claude-spec-template), [GitHub's article on review with several agents](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) and [Spec Kit](https://github.com/github/spec-kit).
+**Learn more:** the [project site](https://gzileni.github.io/claude-spec-template/en/), the [code](https://github.com/gzileni/claude-spec-template), [GitHub's article on review with several agents](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) and [Spec Kit](https://github.com/github/spec-kit).
 
 **Take part:** if you try it on a project of your own, tell us how it goes and where it gets things wrong. Just [open an issue](https://github.com/gzileni/claude-spec-template/issues): right now it is the most useful contribution.
 
