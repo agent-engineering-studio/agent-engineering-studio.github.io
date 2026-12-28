@@ -23,7 +23,7 @@ Questa Lab Note racconta **claude-spec-template**, un punto di partenza per i pr
   <source src="/videos/claude-spec-template-it.mp4" type="video/mp4">
 </video>
 
-*Il template in 70 secondi, senza audio: il percorso di un bug, il controllo di fine turno, le funzioni nuove. I messaggi nei riquadri rosso e verde vengono da una prova vera, sul carrello dell'esempio.*
+*Il template in 85 secondi, senza audio: la logica del repository, il percorso di un bug, il controllo di fine turno, le funzioni nuove. I messaggi nei riquadri rosso e verde vengono da una prova vera, sul carrello dell'esempio.*
 
 ## Il problema in breve
 
@@ -36,6 +36,25 @@ Il template prova a rimettere il collega al suo posto. Ha tre obiettivi:
 - **dividere i compiti**, così chi scrive non è chi giudica;
 - **rendere automatico il controllo**, così non dipende dalla buona volontà del modello;
 - **partire da una specifica** quando si costruisce qualcosa di nuovo.
+
+## La logica del repository
+
+Il repository non contiene un'applicazione. Contiene le regole, i ruoli e i controlli che Claude Code trova quando si apre la cartella. Funziona così.
+
+**Una frase in ingresso.** Si scrive che cosa serve, con parole normali. Il file `CLAUDE.md`, che Claude legge all'inizio, dice quale strada prendere:
+
+- un **errore** va dimostrato: prima la causa, poi un test che fallisce, poi la correzione;
+- una **funzione nuova** va progettata: prima la specifica, poi il piano, poi il codice;
+- una **modifica piccola** e chiara si fa subito;
+- una **domanda** riceve una risposta, senza altri passaggi.
+
+**Ognuno al suo posto.** Le strade sono descritte in `.claude/skills/`, una cartella di procedure. Chi le percorre è descritto in `.claude/agents/`: per ogni agente c'è scritto che cosa fa e che cosa non può toccare.
+
+**Un'unica uscita.** Se il codice è cambiato, da qualunque strada arrivi, passa dallo stesso controllo: prima i test, poi la revisione. Che cosa vuol dire «funziona» è scritto in un posto solo, il file `scripts/check`. Lo usano gli agenti, il controllo automatico e GitHub.
+
+**Una memoria.** Quando un errore potrebbe ripetersi, una riga finisce in `.claude/review-context.md`. Chi cerca le cause e chi rivede il codice la leggono ogni volta. Così il progetto impara dai propri sbagli, anche se la conversazione è finita da un pezzo.
+
+Il resto dell'articolo guarda da vicino i singoli pezzi.
 
 ## Dividere i compiti
 
@@ -106,7 +125,7 @@ Il template si può aggiungere anche a un progetto che esiste già. I passi sono
 
 ## I limiti, detti chiaramente
 
-**È provato, ma non misurato.** L'ho già usato su progetti veri, tra cui la webapp di XRCopilotLab. Non ci sono però numeri pubblicati: non posso dire quanti bug in più trovi, né quanto tempo faccia risparmiare. I 23 test automatici del repository controllano il gate e la coerenza dei file, non il comportamento degli agenti.
+**È provato, ma non misurato.** L'ho già usato su progetti veri. Non ci sono però numeri pubblicati: non posso dire quanti bug in più trovi, né quanto tempo faccia risparmiare. I 23 test automatici del repository controllano il gate e la coerenza dei file, non il comportamento degli agenti.
 
 **Il gate sa che una revisione è stata registrata, non se è stata fatta bene.** Controlla che i revisori siano abbastanza e che il codice sia proprio quello. La qualità del giudizio resta affidata ai modelli.
 

@@ -24,7 +24,7 @@ This Lab Note is about **claude-spec-template**, a starting point for projects w
   <source src="/videos/claude-spec-template-en.mp4" type="video/mp4">
 </video>
 
-*The template in 70 seconds, with no audio: the path of a bug, the check at the end of a turn, new features. The messages in the red and green boxes come from a real run, on the cart in the example.*
+*The template in 85 seconds, with no audio: the logic of the repository, the path of a bug, the check at the end of a turn, new features. The messages in the red and green boxes come from a real run, on the cart in the example.*
 
 ## The problem in short
 
@@ -37,6 +37,25 @@ The template tries to put the colleague back. It has three goals:
 - **split the jobs**, so that the one who writes is not the one who judges;
 - **make the check automatic**, so that it does not depend on the model's good will;
 - **start from a specification** when building something new.
+
+## The logic of the repository
+
+The repository does not contain an application. It contains the rules, the roles and the checks that Claude Code finds when you open the folder. It works like this.
+
+**A sentence goes in.** You write what you need, in normal words. The `CLAUDE.md` file, which Claude reads at the start, says which path to take:
+
+- an **error** must be proven: first the cause, then a test that fails, then the fix;
+- a **new feature** must be designed: first the specification, then the plan, then the code;
+- a **small, clear change** is made straight away;
+- a **question** gets an answer, with no other steps.
+
+**Everyone in their place.** The paths are described in `.claude/skills/`, a folder of procedures. Those who follow them are described in `.claude/agents/`: for each agent it says what it does and what it cannot touch.
+
+**One way out.** If the code has changed, whichever path it comes from, it goes through the same check: first the tests, then the review. What "it works" means is written in one place only, the `scripts/check` file. The agents, the automatic check and GitHub all use it.
+
+**A memory.** When a mistake could happen again, a line goes into `.claude/review-context.md`. The agent that looks for causes and the ones that review the code read it every time. So the project learns from its own mistakes, even when the conversation is long over.
+
+The rest of the article looks at the single pieces up close.
 
 ## Splitting the jobs
 
@@ -107,7 +126,7 @@ The template can also be added to an existing project. The steps are in the [REA
 
 ## The limits, stated plainly
 
-**It has been tried, but not measured.** I have already used it on real projects, including the XRCopilotLab web app. But there are no published numbers: I cannot say how many more bugs it finds, or how much time it saves. The 23 automatic tests in the repository check the gate and the consistency of the files, not the behaviour of the agents.
+**It has been tried, but not measured.** I have already used it on real projects. But there are no published numbers: I cannot say how many more bugs it finds, or how much time it saves. The 23 automatic tests in the repository check the gate and the consistency of the files, not the behaviour of the agents.
 
 **The gate knows that a review was recorded, not whether it was done well.** It checks that there were enough reviewers and that the code is exactly the same. The quality of the judgement is still up to the models.
 
