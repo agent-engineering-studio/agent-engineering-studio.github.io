@@ -1,6 +1,6 @@
 ---
 title: "Whoever fixes the bug doesn't get to grade the fix"
-description: "Lab Notes. claude-spec-template is an open source starting point for projects written with Claude Code. It splits the work between different agents: one finds the cause, one writes the test, one makes the fix, others review. At the end of each turn an automatic check runs the tests. The goals, where the ideas come from, and the limits."
+description: "Lab Notes. claude-spec-template is an open source starting point for projects written with Claude Code. It splits the work between different agents: one finds the cause, one writes the test, one makes the fix, others review. At the end of each turn an automatic check runs the tests, looks for secrets and asks for a security review where it is needed. The goals, where the ideas come from, and the limits."
 pubDate: 2026-12-28
 author: "Giuseppe Zileni"
 tags: ["lab-notes", "claude-spec-template", "claude-code", "spec-kit", "code-review", "ai-agents", "english"]
@@ -24,7 +24,7 @@ This Lab Note is about **claude-spec-template**, a starting point for projects w
   <source src="/videos/claude-spec-template-en.mp4" type="video/mp4">
 </video>
 
-*The template in 85 seconds, with no audio: the logic of the repository, the path of a bug, the check at the end of a turn, new features. The messages in the red and green boxes come from a real run, on the cart in the example.*
+*The template in 95 seconds, with no audio: the logic of the repository, the path of a bug, the check at the end of a turn, security, new features. The messages in the coloured boxes are the ones the check writes.*
 
 ## The problem in short
 
@@ -59,11 +59,11 @@ The rest of the article looks at the single pieces up close.
 
 ## Splitting the jobs
 
-A **subagent** is an agent that is given one part of the work: it receives a task, works on its own and reports the result. It does not see the main conversation, so it does not inherit its beliefs. The template has six.
+A **subagent** is an agent that is given one part of the work: it receives a task, works on its own and reports the result. It does not see the main conversation, so it does not inherit its beliefs. The template has seven.
 
 When a bug is reported, the first one looks for the cause and proves it with evidence, but fixes nothing. The second writes a test that must fail: if it passes, the diagnosis was wrong and the work starts again. The third makes the smallest possible fix, and cannot edit the tests. The fourth runs the checks and reports the result.
 
-Then comes the review. Several reviewers read the same code, on different models, without seeing each other. The last agent takes their findings and checks them one by one in the code. If a defect is real, the work goes back to the fix.
+Then comes the review. Several reviewers read the same code, on different models, without seeing each other. The last agent takes their findings and checks them one by one in the code. If a defect is real, the work goes back to the fix. The seventh agent only comes in when the change touches delicate parts, and we meet it further on.
 
 All this starts from a normal sentence, such as "login fails after refreshing the page". At the end the project has one more test, which stays there and keeps watch.
 
@@ -102,13 +102,41 @@ Passing tests are not enough. And if the code changes after the review, the revi
 
 After five failed attempts the gate gives up and warns that the check has **not** passed. It is better to know than to stay stuck, or to believe that everything is fine.
 
+## Security goes through the same check
+
+*Update of 31 December 2026.*
+
+At first, security was one line among the instructions: "do not write secrets in the code". A recommendation, in other words. Version 0.2 treats it like the tests: one part stays written in the rules, the part that matters is verified by the gate.
+
+**Secrets.** A **secret** is a key, a token or a password: whoever reads it can get in as you. The gate looks for them in the added lines, at three moments: when Claude is about to write a file, at the end of the turn and on GitHub. If it finds one, it answers like this:
+
+```
+Possible secret in the change: src/conf.py:2 (AWS access key).
+Remove it and read the value from the environment or the secret store. [...]
+```
+
+The message says where it is and what kind of secret it is. It never repeats the value.
+
+**The delicate parts.** When a change touches logins, permissions, payments or infrastructure, one more reviewer joins the others: `security-reviewer`. It reads the code as an attacker would: where each piece of data comes from, who can control it, where it ends up. Without it, the gate does not record the review:
+
+```
+This change touches sensitive files: run the security-reviewer
+on the same diff, then record with --security.
+```
+
+**Libraries.** The `scripts/check` file also checks whether the libraries the project uses have known security defects. It uses the tool of the language, for example `npm audit` or `pip-audit`. If the tool is not installed it says so, with the word `SKIPPED`: a check that was skipped does not count as passed.
+
+**Specifications.** The constitution gets one more principle, "secure by default". A plan that handles personal data, credentials or money must list its **abuse cases**: what someone who wants to take advantage would try. Each case becomes a test.
+
+I tried it on the template itself. The change that adds these checks was reviewed six times, each time by three or five reviewers plus the security one. They found real defects in the new checks themselves. The most instructive: on a computer set to Italian, the audit of .NET libraries said "all fine" even with a vulnerable library, because it looked for a sentence in English. It is the problem this article starts from, seen from another side: a check, too, needs to be checked by someone else.
+
 ## New features start from a specification
 
 A bug has a right answer. A new feature does not: first someone has to decide what it should do.
 
 That is why the template includes [**Spec Kit**](https://github.com/github/spec-kit), GitHub's open source project for *spec-driven development*: first you write what you want, then the code. You ask "add a CSV export" and the work moves in stages. First the specification, with the doubts cleared up. Then the plan, the list of tasks and the code. At the end, a check of what is missing.
 
-The template adds one rule. In Spec Kit's templates tests are optional, here they are mandatory and are written before the code. It is one of the five principles in the project's **constitution**, the document that every plan must respect. The other four: find the cause before fixing, have someone else verify, choose the simplest solution, report the results honestly.
+The template adds one rule. In Spec Kit's templates tests are optional, here they are mandatory and are written before the code. It is one of the six principles in the project's **constitution**, the document that every plan must respect. The other five: find the cause before fixing, have someone else verify, choose the simplest solution, report the results honestly, be secure by default.
 
 ## Trying it
 
@@ -126,7 +154,7 @@ The template can also be added to an existing project. The steps are in the [REA
 
 ## The limits, stated plainly
 
-**It has been tried, but not measured.** I have already used it on real projects. But there are no published numbers: I cannot say how many more bugs it finds, or how much time it saves. The 23 automatic tests in the repository check the gate and the consistency of the files, not the behaviour of the agents.
+**It has been tried, but not measured.** I have already used it on real projects. But there are no published numbers: I cannot say how many more bugs it finds, or how much time it saves. The automatic tests in the repository check the gate and the consistency of the files, not the behaviour of the agents.
 
 **The gate knows that a review was recorded, not whether it was done well.** It checks that there were enough reviewers and that the code is exactly the same. The quality of the judgement is still up to the models.
 
@@ -134,7 +162,9 @@ The template can also be added to an existing project. The steps are in the [REA
 
 **The limits on the agents are not a safe.** The agent that makes the fix cannot edit the tests with the normal tools, but a shell command could. They are there to reduce mistakes, not to stop someone who wants to get around them.
 
-**It costs more.** Every code change uses two to five reviewers, so more tokens. For a quick experiment the gate can be turned off.
+**The secret scan knows the common formats, not all of them.** It recognises the keys of the most widespread services and passwords written in plain text, with simple rules. It can be wrong both ways: miss a secret in an unusual format, or take an ordinary name for a secret. It does not replace the scanning GitHub does on the server.
+
+**It costs more.** Every code change uses two to five reviewers, so more tokens. On the delicate parts one more is added. For a quick experiment the gate can be turned off.
 
 ## Why it is worth it
 

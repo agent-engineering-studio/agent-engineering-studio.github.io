@@ -1,6 +1,6 @@
 ---
 title: "Chi corregge il bug non si dà ragione da solo"
-description: "Lab Notes. claude-spec-template è un punto di partenza open source per i progetti scritti con Claude Code. Divide il lavoro tra agenti diversi: chi cerca la causa, chi scrive il test, chi corregge, chi rivede. E a fine turno un controllo automatico esegue i test. Gli obiettivi, da dove vengono le idee, e i limiti."
+description: "Lab Notes. claude-spec-template è un punto di partenza open source per i progetti scritti con Claude Code. Divide il lavoro tra agenti diversi: chi cerca la causa, chi scrive il test, chi corregge, chi rivede. E a fine turno un controllo automatico esegue i test, cerca i segreti e chiede una revisione di sicurezza dove serve. Gli obiettivi, da dove vengono le idee, e i limiti."
 pubDate: 2026-12-28
 author: "Giuseppe Zileni"
 tags: ["lab-notes", "claude-spec-template", "claude-code", "spec-kit", "code-review", "agenti-ai"]
@@ -23,7 +23,7 @@ Questa Lab Note racconta **claude-spec-template**, un punto di partenza per i pr
   <source src="/videos/claude-spec-template-it.mp4" type="video/mp4">
 </video>
 
-*Il template in 85 secondi, senza audio: la logica del repository, il percorso di un bug, il controllo di fine turno, le funzioni nuove. I messaggi nei riquadri rosso e verde vengono da una prova vera, sul carrello dell'esempio.*
+*Il template in 95 secondi, senza audio: la logica del repository, il percorso di un bug, il controllo di fine turno, la sicurezza, le funzioni nuove. I messaggi nei riquadri colorati sono quelli che scrive il controllo.*
 
 ## Il problema in breve
 
@@ -58,11 +58,11 @@ Il resto dell'articolo guarda da vicino i singoli pezzi.
 
 ## Dividere i compiti
 
-Un **subagent** è un agente a cui se ne affida una parte: riceve un compito, lavora per conto suo e riporta il risultato. Non vede la conversazione principale, quindi non ne eredita le convinzioni. Il template ne ha sei.
+Un **subagent** è un agente a cui se ne affida una parte: riceve un compito, lavora per conto suo e riporta il risultato. Non vede la conversazione principale, quindi non ne eredita le convinzioni. Il template ne ha sette.
 
 Quando si segnala un bug, il primo cerca la causa e la dimostra con delle prove, ma non corregge niente. Il secondo scrive un test che deve fallire: se passa, la diagnosi era sbagliata e si ricomincia. Il terzo fa la correzione più piccola possibile, e i test non li può modificare. Il quarto esegue i controlli e riferisce il risultato.
 
-Poi tocca alla revisione. Più revisori leggono lo stesso codice, su modelli diversi, senza vedersi tra loro. L'ultimo agente prende le loro segnalazioni e va a controllarle una per una nel codice. Se un difetto è vero, si torna alla correzione.
+Poi tocca alla revisione. Più revisori leggono lo stesso codice, su modelli diversi, senza vedersi tra loro. L'ultimo agente prende le loro segnalazioni e va a controllarle una per una nel codice. Se un difetto è vero, si torna alla correzione. Il settimo agente entra in gioco solo quando la modifica tocca parti delicate, e lo incontriamo più avanti.
 
 Tutto questo parte da una frase normale, come «il login dà errore dopo l'aggiornamento della pagina». Alla fine il progetto ha un test in più, che resta lì a fare la guardia.
 
@@ -101,13 +101,41 @@ Non basta che i test passino. E se il codice cambia dopo la revisione, la revisi
 
 Dopo cinque tentativi a vuoto il gate si arrende e avverte che il controllo **non** è passato. Meglio saperlo che restare bloccati, o credere che sia tutto a posto.
 
+## Anche la sicurezza passa dal controllo
+
+*Aggiornamento del 31 dicembre 2026.*
+
+All'inizio la sicurezza era una riga tra le istruzioni: «non scrivere segreti nel codice». Una raccomandazione, appunto. La versione 0.2 la tratta come i test: una parte resta scritta nelle regole, la parte che conta la verifica il gate.
+
+**I segreti.** Un **segreto** è una chiave, un token o una password: chi lo legge può entrare al posto tuo. Il gate li cerca nelle righe aggiunte, in tre momenti: quando Claude sta per scrivere un file, a fine turno e su GitHub. Se ne trova uno, risponde così:
+
+```
+Possible secret in the change: src/conf.py:2 (AWS access key).
+Remove it and read the value from the environment or the secret store. [...]
+```
+
+Il messaggio dice dove e che tipo di segreto è. Il valore non lo ripete mai.
+
+**Le parti delicate.** Quando la modifica tocca accessi, permessi, pagamenti o infrastruttura, ai revisori se ne aggiunge uno: `security-reviewer`. Legge il codice come farebbe chi vuole attaccarlo: da dove arriva ogni dato, chi può controllarlo, dove finisce. Se manca, il gate non registra la revisione:
+
+```
+This change touches sensitive files: run the security-reviewer
+on the same diff, then record with --security.
+```
+
+**Le librerie.** Il file `scripts/check` controlla anche se le librerie usate dal progetto hanno difetti di sicurezza già noti. Usa lo strumento del linguaggio, per esempio `npm audit` o `pip-audit`. Se lo strumento non è installato lo scrive, con la parola `SKIPPED`: un controllo saltato non vale come superato.
+
+**Le specifiche.** Alla costituzione si aggiunge un principio, «sicuro per impostazione predefinita». Un piano che tratta dati personali, credenziali o denaro deve elencare i **casi di abuso**: che cosa proverebbe a fare chi vuole approfittarne. Ogni caso diventa un test.
+
+L'ho provato sul template stesso. La modifica che aggiunge questi controlli è stata rivista sei volte, ogni volta da tre o cinque revisori più quello di sicurezza. Hanno trovato difetti veri proprio nei controlli nuovi. Il più istruttivo: su un computer in italiano l'esame delle librerie .NET dava «tutto a posto» anche con una libreria vulnerabile, perché cercava una frase in inglese. È il problema da cui parte questo articolo, visto da un'altra parte: anche un controllo va controllato da qualcun altro.
+
 ## Le funzioni nuove partono da una specifica
 
 Un bug ha una risposta giusta. Una funzione nuova no: bisogna prima decidere che cosa deve fare.
 
 Per questo il template include [**Spec Kit**](https://github.com/github/spec-kit), il progetto open source di GitHub per lo *spec-driven development*: prima si scrive che cosa si vuole, poi il codice. Si chiede «aggiungi l'esportazione in CSV» e il lavoro procede a tappe. Prima la specifica, con i dubbi chiariti. Poi il piano, l'elenco dei compiti e il codice. Alla fine, un controllo di quello che manca.
 
-Il template aggiunge una regola. Nei modelli di Spec Kit i test sono facoltativi, qui sono obbligatori e si scrivono prima del codice. È uno dei cinque principi scritti nella **costituzione** del progetto, il documento che ogni piano deve rispettare. Gli altri quattro: trovare la causa prima di correggere, far verificare a qualcun altro, scegliere la soluzione più semplice, raccontare i risultati con onestà.
+Il template aggiunge una regola. Nei modelli di Spec Kit i test sono facoltativi, qui sono obbligatori e si scrivono prima del codice. È uno dei sei principi scritti nella **costituzione** del progetto, il documento che ogni piano deve rispettare. Gli altri cinque: trovare la causa prima di correggere, far verificare a qualcun altro, scegliere la soluzione più semplice, raccontare i risultati con onestà, essere sicuro per impostazione predefinita.
 
 ## Provarlo
 
@@ -125,7 +153,7 @@ Il template si può aggiungere anche a un progetto che esiste già. I passi sono
 
 ## I limiti, detti chiaramente
 
-**È provato, ma non misurato.** L'ho già usato su progetti veri. Non ci sono però numeri pubblicati: non posso dire quanti bug in più trovi, né quanto tempo faccia risparmiare. I 23 test automatici del repository controllano il gate e la coerenza dei file, non il comportamento degli agenti.
+**È provato, ma non misurato.** L'ho già usato su progetti veri. Non ci sono però numeri pubblicati: non posso dire quanti bug in più trovi, né quanto tempo faccia risparmiare. I test automatici del repository controllano il gate e la coerenza dei file, non il comportamento degli agenti.
 
 **Il gate sa che una revisione è stata registrata, non se è stata fatta bene.** Controlla che i revisori siano abbastanza e che il codice sia proprio quello. La qualità del giudizio resta affidata ai modelli.
 
@@ -133,7 +161,9 @@ Il template si può aggiungere anche a un progetto che esiste già. I passi sono
 
 **I divieti non sono una cassaforte.** L'agente che corregge non può modificare i test con gli strumenti normali, ma un comando di shell potrebbe farlo. Servono a ridurre gli errori, non a fermare chi vuole aggirarli.
 
-**Costa di più.** Ogni modifica al codice usa da due a cinque revisori, quindi più token. Per una prova veloce il gate si può spegnere.
+**La ricerca dei segreti conosce i formati comuni, non tutti.** Riconosce le chiavi dei servizi più diffusi e le password scritte in chiaro, con regole semplici. Può sbagliare in tutti e due i sensi: non vedere un segreto dal formato insolito, o scambiare per segreto un nome qualunque. Non sostituisce la scansione che fa GitHub sul server.
+
+**Costa di più.** Ogni modifica al codice usa da due a cinque revisori, quindi più token. Sulle parti delicate se ne aggiunge uno. Per una prova veloce il gate si può spegnere.
 
 ## Perché ne vale la pena
 
